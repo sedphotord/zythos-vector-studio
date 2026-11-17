@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-15T22:08:32.958Z",
+        "reason": "Verified both matches: the side-by-side viewer uses its background as a one-pixel divider, and the AI panel already applies 0.6rem of logical top padding."
+      }
+    ]
+  }
+}

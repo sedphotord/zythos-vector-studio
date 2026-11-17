@@ -1,0 +1,23 @@
+{
+  "name": "zythos-vector-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vectorizador de imágenes de alta calidad con comparador Antes/Después y estética Apple Minimalist Light.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.11.0",
+    "@upscalerjs/esrgan-medium": "^1.0.0",
+    "@upscalerjs/esrgan-slim": "^1.0.0",
+    "invokers-polyfill": "^0.5.3",
+    "upscaler": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

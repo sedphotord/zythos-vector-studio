@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.claude/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+*.log

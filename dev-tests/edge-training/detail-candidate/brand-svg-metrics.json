@@ -1,0 +1,292 @@
+{
+  "summary": {
+    "activeMae": 2.0696234809027785,
+    "candidateMae": 2.0327189127604166,
+    "activeNodes": 189.55,
+    "candidateNodes": 192.75,
+    "improved": 13,
+    "verifiedCases": 20
+  },
+  "cases": [
+    {
+      "name": "adidas",
+      "size": 48,
+      "active": {
+        "mae": 0.856689453125,
+        "nodes": 94,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 1.0514051649305556,
+        "nodes": 99,
+        "refined": true
+      }
+    },
+    {
+      "name": "adidas",
+      "size": 80,
+      "active": {
+        "mae": 0.4256184895833333,
+        "nodes": 136,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 0.4229058159722222,
+        "nodes": 139,
+        "refined": true
+      }
+    },
+    {
+      "name": "audi",
+      "size": 48,
+      "active": {
+        "mae": 3.1586100260416665,
+        "nodes": 150,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 2.7851019965277777,
+        "nodes": 156,
+        "refined": true
+      }
+    },
+    {
+      "name": "audi",
+      "size": 80,
+      "active": {
+        "mae": 0.9536675347222222,
+        "nodes": 212,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 0.9851888020833334,
+        "nodes": 220,
+        "refined": true
+      }
+    },
+    {
+      "name": "cocacola",
+      "size": 48,
+      "active": {
+        "mae": 7.728624131944445,
+        "nodes": 282,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 7.360731336805555,
+        "nodes": 267,
+        "refined": true
+      }
+    },
+    {
+      "name": "cocacola",
+      "size": 80,
+      "active": {
+        "mae": 2.799289279513889,
+        "nodes": 428,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 2.7262641059027777,
+        "nodes": 442,
+        "refined": true
+      }
+    },
+    {
+      "name": "dell",
+      "size": 48,
+      "active": {
+        "mae": 2.1509874131944446,
+        "nodes": 128,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 2.1429578993055554,
+        "nodes": 144,
+        "refined": true
+      }
+    },
+    {
+      "name": "dell",
+      "size": 80,
+      "active": {
+        "mae": 1.3111979166666667,
+        "nodes": 242,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 1.2359754774305556,
+        "nodes": 247,
+        "refined": true
+      }
+    },
+    {
+      "name": "fedex",
+      "size": 48,
+      "active": {
+        "mae": 4.306342230902778,
+        "nodes": 193,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 4.300157335069445,
+        "nodes": 199,
+        "refined": true
+      }
+    },
+    {
+      "name": "fedex",
+      "size": 80,
+      "active": {
+        "mae": 2.236083984375,
+        "nodes": 270,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 2.1922471788194446,
+        "nodes": 274,
+        "refined": true
+      }
+    },
+    {
+      "name": "github",
+      "size": 48,
+      "active": {
+        "mae": 1.564208984375,
+        "nodes": 117,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 1.5438368055555556,
+        "nodes": 120,
+        "refined": true
+      }
+    },
+    {
+      "name": "github",
+      "size": 80,
+      "active": {
+        "mae": 0.7542860243055556,
+        "nodes": 180,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 0.7685004340277778,
+        "nodes": 187,
+        "refined": true
+      }
+    },
+    {
+      "name": "ikea",
+      "size": 48,
+      "active": {
+        "mae": 3.2147894965277777,
+        "nodes": 196,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 3.2518717447916665,
+        "nodes": 189,
+        "refined": true
+      }
+    },
+    {
+      "name": "ikea",
+      "size": 80,
+      "active": {
+        "mae": 1.6278483072916667,
+        "nodes": 273,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 1.6576063368055556,
+        "nodes": 277,
+        "refined": true
+      }
+    },
+    {
+      "name": "intel",
+      "size": 48,
+      "active": {
+        "mae": 2.136257595486111,
+        "nodes": 141,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 2.1219618055555554,
+        "nodes": 141,
+        "refined": true
+      }
+    },
+    {
+      "name": "intel",
+      "size": 80,
+      "active": {
+        "mae": 1.0779622395833333,
+        "nodes": 194,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 1.0741102430555556,
+        "nodes": 195,
+        "refined": true
+      }
+    },
+    {
+      "name": "nike",
+      "size": 48,
+      "active": {
+        "mae": 0.6999782986111112,
+        "nodes": 64,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 0.7060275607638888,
+        "nodes": 65,
+        "refined": true
+      }
+    },
+    {
+      "name": "nike",
+      "size": 80,
+      "active": {
+        "mae": 0.3004286024305556,
+        "nodes": 102,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 0.2900933159722222,
+        "nodes": 101,
+        "refined": true
+      }
+    },
+    {
+      "name": "samsung",
+      "size": 48,
+      "active": {
+        "mae": 2.996826171875,
+        "nodes": 157,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 2.9283582899305554,
+        "nodes": 154,
+        "refined": true
+      }
+    },
+    {
+      "name": "samsung",
+      "size": 80,
+      "active": {
+        "mae": 1.0927734375,
+        "nodes": 232,
+        "refined": true
+      },
+      "candidate": {
+        "mae": 1.1090766059027777,
+        "nodes": 239,
+        "refined": true
+      }
+    }
+  ]
+}

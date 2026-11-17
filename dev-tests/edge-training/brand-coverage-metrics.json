@@ -1,0 +1,197 @@
+{
+  "version": "16.38.0",
+  "names": [
+    "adidas",
+    "audi",
+    "cocacola",
+    "dell",
+    "fedex",
+    "github",
+    "ikea",
+    "intel",
+    "nike",
+    "samsung"
+  ],
+  "cases": [
+    {
+      "brand": "adidas",
+      "size": 32,
+      "bicubicEdgeMAE": 0.18899282813072205,
+      "modelEdgeMAE": 0.120759978890419
+    },
+    {
+      "brand": "adidas",
+      "size": 48,
+      "bicubicEdgeMAE": 0.18784858286380768,
+      "modelEdgeMAE": 0.08940650522708893
+    },
+    {
+      "brand": "adidas",
+      "size": 80,
+      "bicubicEdgeMAE": 0.14591097831726074,
+      "modelEdgeMAE": 0.05422712117433548
+    },
+    {
+      "brand": "audi",
+      "size": 32,
+      "bicubicEdgeMAE": 0.20365136861801147,
+      "modelEdgeMAE": 0.2217642068862915
+    },
+    {
+      "brand": "audi",
+      "size": 48,
+      "bicubicEdgeMAE": 0.19410450756549835,
+      "modelEdgeMAE": 0.15362967550754547
+    },
+    {
+      "brand": "audi",
+      "size": 80,
+      "bicubicEdgeMAE": 0.1339520514011383,
+      "modelEdgeMAE": 0.06377158313989639
+    },
+    {
+      "brand": "cocacola",
+      "size": 32,
+      "bicubicEdgeMAE": 0.21137318015098572,
+      "modelEdgeMAE": 0.23053064942359924
+    },
+    {
+      "brand": "cocacola",
+      "size": 48,
+      "bicubicEdgeMAE": 0.20942869782447815,
+      "modelEdgeMAE": 0.21758857369422913
+    },
+    {
+      "brand": "cocacola",
+      "size": 80,
+      "bicubicEdgeMAE": 0.16341927647590637,
+      "modelEdgeMAE": 0.11492754518985748
+    },
+    {
+      "brand": "dell",
+      "size": 32,
+      "bicubicEdgeMAE": 0.170600026845932,
+      "modelEdgeMAE": 0.16693535447120667
+    },
+    {
+      "brand": "dell",
+      "size": 48,
+      "bicubicEdgeMAE": 0.18382547795772552,
+      "modelEdgeMAE": 0.10797087848186493
+    },
+    {
+      "brand": "dell",
+      "size": 80,
+      "bicubicEdgeMAE": 0.13482554256916046,
+      "modelEdgeMAE": 0.05690643936395645
+    },
+    {
+      "brand": "fedex",
+      "size": 32,
+      "bicubicEdgeMAE": 0.19759096205234528,
+      "modelEdgeMAE": 0.1961888074874878
+    },
+    {
+      "brand": "fedex",
+      "size": 48,
+      "bicubicEdgeMAE": 0.19422079622745514,
+      "modelEdgeMAE": 0.18780407309532166
+    },
+    {
+      "brand": "fedex",
+      "size": 80,
+      "bicubicEdgeMAE": 0.15660728514194489,
+      "modelEdgeMAE": 0.12055960297584534
+    },
+    {
+      "brand": "github",
+      "size": 32,
+      "bicubicEdgeMAE": 0.18124376237392426,
+      "modelEdgeMAE": 0.10952556133270264
+    },
+    {
+      "brand": "github",
+      "size": 48,
+      "bicubicEdgeMAE": 0.18138858675956726,
+      "modelEdgeMAE": 0.09747933596372604
+    },
+    {
+      "brand": "github",
+      "size": 80,
+      "bicubicEdgeMAE": 0.13394370675086975,
+      "modelEdgeMAE": 0.05785815045237541
+    },
+    {
+      "brand": "ikea",
+      "size": 32,
+      "bicubicEdgeMAE": 0.17860540747642517,
+      "modelEdgeMAE": 0.18314944207668304
+    },
+    {
+      "brand": "ikea",
+      "size": 48,
+      "bicubicEdgeMAE": 0.1645822376012802,
+      "modelEdgeMAE": 0.14259465038776398
+    },
+    {
+      "brand": "ikea",
+      "size": 80,
+      "bicubicEdgeMAE": 0.11109155416488647,
+      "modelEdgeMAE": 0.09771519154310226
+    },
+    {
+      "brand": "intel",
+      "size": 32,
+      "bicubicEdgeMAE": 0.15719887614250183,
+      "modelEdgeMAE": 0.13150478899478912
+    },
+    {
+      "brand": "intel",
+      "size": 48,
+      "bicubicEdgeMAE": 0.14749188721179962,
+      "modelEdgeMAE": 0.11479055881500244
+    },
+    {
+      "brand": "intel",
+      "size": 80,
+      "bicubicEdgeMAE": 0.1267826110124588,
+      "modelEdgeMAE": 0.0775066614151001
+    },
+    {
+      "brand": "nike",
+      "size": 32,
+      "bicubicEdgeMAE": 0.17615629732608795,
+      "modelEdgeMAE": 0.13800960779190063
+    },
+    {
+      "brand": "nike",
+      "size": 48,
+      "bicubicEdgeMAE": 0.18107420206069946,
+      "modelEdgeMAE": 0.1229136511683464
+    },
+    {
+      "brand": "nike",
+      "size": 80,
+      "bicubicEdgeMAE": 0.1367558389902115,
+      "modelEdgeMAE": 0.06264972686767578
+    },
+    {
+      "brand": "samsung",
+      "size": 32,
+      "bicubicEdgeMAE": 0.22596850991249084,
+      "modelEdgeMAE": 0.21896296739578247
+    },
+    {
+      "brand": "samsung",
+      "size": 48,
+      "bicubicEdgeMAE": 0.1798851639032364,
+      "modelEdgeMAE": 0.15830205380916595
+    },
+    {
+      "brand": "samsung",
+      "size": 80,
+      "bicubicEdgeMAE": 0.13705947995185852,
+      "modelEdgeMAE": 0.08545869588851929
+    }
+  ]
+}

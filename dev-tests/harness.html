@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Zythos low-res harness</title>
+<style>
+  body { font: 12px system-ui; margin: 12px; background: #eee; }
+  .row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 14px; background: #fff; padding: 8px; }
+  .row img, .row canvas, .row .svgbox { width: 300px; border: 1px solid #ccc; image-rendering: pixelated; }
+  .svgbox svg { width: 100%; height: auto; display: block; }
+  pre { margin: 0; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module" src="./harness.ts"></script>
+</body>
+</html>

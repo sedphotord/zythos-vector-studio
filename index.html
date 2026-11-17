@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zythos Vector Studio — Vectorizador de Imágenes de Alta Calidad</title>
+    <meta
+      name="description"
+      content="Convierte imágenes rasterizadas en vectores SVG limpios con cuantización OKLab, curvas de Bézier cúbicas y comparador interactivo Antes y Después."
+    />
+    <link rel="preconnect" href="https://applesocial.s3.amazonaws.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="preload"
+      href="https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscotext-regular-webfont.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      body {
+        margin: 0;
+        background-color: #f5f5f7;
+        color: #1d1d1f;
+        font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sf-font@1.0.0/stylesheet.min.css"
+      media="print"
+      onload="this.onload=null;this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sf-font@1.0.0/stylesheet.min.css" />
+    </noscript>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Header Minimalista Cupertino Studio -->
+      <header class="studio-header">
+        <div class="brand-cluster">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <rect width="32" height="32" rx="8" fill="#1D1D1F" />
+              <path
+                d="M9 10.5H23L10.5 21.5H23"
+                stroke="#FFFFFF"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="9" cy="10.5" r="2.2" fill="#0066CC" stroke="#FFFFFF" stroke-width="1.2" />
+              <circle cx="23" cy="21.5" r="2.2" fill="#0066CC" stroke="#FFFFFF" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <div class="brand-name-row">
+              <h1 class="brand-name">Zythos</h1>
+              <span class="brand-badge">Vector Studio</span>
+            </div>
+            <p class="brand-tagline">
+              PNG, JPG, GIF y WebP → SVG, PDF, EPS y DXF listos para imprimir
+            </p>
+          </div>
+        </div>
+
+        <nav class="samples-nav" aria-label="Muestras de estudio integradas">
+          <span class="samples-label">Muestras:</span>
+          <div class="samples-pill-group" id="sample-buttons">
+            <button type="button" class="sample-chip is-active" data-sample="hummingbird">
+              Colibrí Prisma
+            </button>
+            <button type="button" class="sample-chip" data-sample="cupertino">
+              Isotipo Cupertino
+            </button>
+            <button type="button" class="sample-chip" data-sample="botanical">
+              Botánica Zen
+            </button>
+            <button type="button" class="sample-chip" data-sample="badge">
+              Sello Tipográfico
+            </button>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <label for="image-file-input" class="btn btn-secondary file-upload-trigger">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path
+                d="M10 3.5V12.5M10 3.5L6.5 7M10 3.5L13.5 7M4 13.5V15C4 15.8284 4.67157 16.5 5.5 16.5H14.5C15.3284 16.5 16 15.8284 16 15V13.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Subir PNG/JPG/GIF/WebP</span>
+          </label>
+          <input
+            type="file"
+            id="image-file-input"
+            class="sr-only"
+            accept="image/png,image/jpeg,image/gif,image/webp,image/bmp,image/svg+xml"
+          />
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            commandfor="svg-code-dialog"
+            command="show-modal"
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path
+                d="M7 6L3 10L7 14M13 6L17 10L13 14M11 4.5L9 15.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Código SVG</span>
+          </button>
+
+          <button type="button" id="header-download-svg" class="btn btn-primary">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path
+                d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 13.5V15C4 15.8284 4.67157 16.5 5.5 16.5H14.5C15.3284 16.5 16 15.8284 16 15V13.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Descargar SVG</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Espacio de Trabajo Principal -->
+      <main class="studio-workspace">
+        <!-- Columna Central: Escenario de Comparación Antes / Después -->
+        <section class="stage-column" aria-label="Visor comparativo Antes y Después">
+          <!-- Barra Flotante Superior -->
+          <div class="stage-toolbar">
+            <fieldset class="segmented-control">
+              <legend class="sr-only">Modo de visualización del lienzo</legend>
+              <label class="segment-pill">
+                <input type="radio" name="view-mode" value="compare" class="sr-only" checked />
+                <span>Antes / Después</span>
+              </label>
+              <label class="segment-pill">
+                <input type="radio" name="view-mode" value="side-by-side" class="sr-only" />
+                <span>Lado a Lado</span>
+              </label>
+              <label class="segment-pill">
+                <input type="radio" name="view-mode" value="vector-only" class="sr-only" />
+                <span>Solo Vector</span>
+              </label>
+              <label class="segment-pill">
+                <input type="radio" name="view-mode" value="wireframe" class="sr-only" />
+                <span>Nodos (Rayos X)</span>
+              </label>
+            </fieldset>
+
+            <div class="zoom-controls" role="group" aria-label="Controles de aumento de inspección">
+              <button type="button" id="zoom-out-btn" class="icon-btn" aria-label="Reducir zoom">
+                −
+              </button>
+              <button
+                type="button"
+                id="zoom-reset-btn"
+                class="zoom-readout-btn"
+                title="Restablecer zoom al 100%"
+              >
+                100%
+              </button>
+              <button type="button" id="zoom-in-btn" class="icon-btn" aria-label="Aumentar zoom">
+                +
+              </button>
+              <button
+                type="button"
+                id="zoom-hd-btn"
+                class="zoom-preset-btn"
+                title="Inspeccionar píxeles vs vector al 400%"
+              >
+                400% HD
+              </button>
+              <button
+                type="button"
+                id="zoom-max-btn"
+                class="zoom-preset-btn"
+                title="Inspección máxima al 2000%"
+              >
+                2000%
+              </button>
+            </div>
+          </div>
+
+          <!-- Viewport Principal -->
+          <div
+            id="comparison-stage"
+            class="comparison-stage checkerboard-stage"
+            data-view-mode="compare"
+          >
+            <!-- Drop Overlay -->
+            <div id="drop-overlay" class="drop-overlay" hidden>
+              <div class="drop-overlay-card">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 4V16M12 4L7 9M12 4L17 9M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <p class="drop-title">Suelta tu imagen aquí</p>
+                <p class="drop-subtitle">PNG, JPG, WebP o SVG se vectorizarán al instante</p>
+              </div>
+            </div>
+
+            <!-- Estado de Procesamiento -->
+            <div id="processing-badge" class="processing-pill" hidden role="status" aria-live="polite">
+              <span class="processing-dot" aria-hidden="true"></span>
+              <span id="processing-text">Vectorizando curvas…</span>
+            </div>
+
+            <!-- Escena Única / Comparador Cortina / Rayos X -->
+            <div id="single-viewport" class="stage-viewport">
+              <div id="stage-transform-layer" class="stage-transform-layer">
+                <div id="artboard-frame" class="artboard-frame">
+                  <!-- Capa Después: Vector SVG -->
+                  <div id="vector-after-layer" class="vector-after-layer" aria-label="Resultado Vector SVG">
+                    <div id="svg-render-container" class="svg-render-container"></div>
+                    <svg id="wireframe-overlay" class="wireframe-overlay" aria-hidden="true"></svg>
+                  </div>
+
+                  <!-- Capa Antes: Raster Original Recortado -->
+                  <div id="raster-before-layer" class="raster-before-layer" aria-label="Imagen Original Raster">
+                    <canvas id="raster-preview-canvas" class="raster-preview-canvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Línea Divisoria Interactiva Antes / Después (Tamaño fijo y altura completa sin cortes) -->
+              <div id="split-divider-line" class="split-divider-line">
+                <div class="split-handle-pill" title="Arrastra para comparar Antes y Después">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                    <path
+                      d="M7 6L3 10L7 14M13 6L17 10L13 14"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Etiquetas Flotantes de Estado -->
+              <div class="stage-badges-row" aria-hidden="true">
+                <span id="badge-before" class="stage-corner-badge badge-before">
+                  ANTES · RASTER ORIGINAL
+                </span>
+                <span id="badge-after" class="stage-corner-badge badge-after">
+                  DESPUÉS · VECTOR SVG ∞
+                </span>
+              </div>
+            </div>
+
+            <!-- Vista Lado a Lado -->
+            <div id="side-by-side-viewport" class="side-by-side-viewport" hidden>
+              <figure class="split-pane">
+                <figcaption class="pane-caption">Antes · Mapa de Bits (Raster)</figcaption>
+                <div class="pane-canvas-box">
+                  <canvas id="sbs-raster-canvas" class="sbs-media"></canvas>
+                </div>
+              </figure>
+              <figure class="split-pane">
+                <figcaption class="pane-caption pane-caption-accent">
+                  Después · Vector SVG Infinito
+                </figcaption>
+                <div class="pane-canvas-box">
+                  <div id="sbs-svg-container" class="sbs-media"></div>
+                </div>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Control Nativo de Cortina Antes / Después (Accessible Range Slider) -->
+          <div id="split-control-bar" class="split-control-bar">
+            <label for="compare-split-slider" class="split-slider-label">
+              <span>Cortina Antes / Después</span>
+              <output id="compare-split-output" for="compare-split-slider" class="mono-value">
+                50%
+              </output>
+            </label>
+            <input
+              type="range"
+              id="compare-split-slider"
+              class="apple-slider"
+              min="0"
+              max="100"
+              step="0.5"
+              value="50"
+            />
+          </div>
+
+          <!-- Barra de Telemetría Vectorial y Primitivas Geométricas -->
+          <div class="telemetry-bar" aria-label="Métricas del resultado vectorial y primitivas ajustadas">
+            <ul class="telemetry-list">
+              <li class="telemetry-item">
+                <span class="telemetry-key">Resolución</span>
+                <strong id="stat-dimensions" class="telemetry-val mono-value">512 × 512 px</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Capas</span>
+                <strong id="stat-colors" class="telemetry-val mono-value">0 colores</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Círculos Reales</span>
+                <strong id="stat-circles" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Elipses / Arcos / Rect. Red.</span>
+                <strong id="stat-shapes" class="telemetry-val mono-value">0 / 0 / 0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Rectas Exactas</span>
+                <strong id="stat-lines" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Esquinas Nítidas</span>
+                <strong id="stat-corners" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Curvas Bézier</span>
+                <strong id="stat-curves" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Trazos / Nodos</span>
+                <strong id="stat-paths" class="telemetry-val mono-value">0 / 0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Peso / Tiempo</span>
+                <strong id="stat-size" class="telemetry-val mono-value">0 KB · 0 ms</strong>
+              </li>
+            </ul>
+            <p class="drop-hint">
+              Motor geométrico meticuloso: ajusta círculos reales, esquinas nítidas y curvas suaves para PNG, JPG, GIF y WebP — arrastra o pega (<kbd>Ctrl</kbd>+<kbd>V</kbd>).
+            </p>
+          </div>
+        </section>
+
+        <!-- Columna Derecha: Inspector de Precisión -->
+        <aside class="inspector-panel" aria-label="Inspector de parámetros de vectorización">
+          <!-- Sección 1: Presets de Estudio -->
+          <section class="inspector-section">
+            <div class="section-header">
+              <h2 class="section-title">Perfil de Estudio</h2>
+              <span class="section-meta">1 clic</span>
+            </div>
+            <fieldset class="presets-grid" id="presets-fieldset">
+              <legend class="sr-only">Selecciona un perfil preconfigurado de vectorización</legend>
+              <label class="preset-card">
+                <input type="radio" name="studio-preset" value="logo" class="sr-only" />
+                <span class="preset-name">Logo Nítido</span>
+                <span class="preset-desc">Bordes afilados</span>
+              </label>
+              <label class="preset-card">
+                <input type="radio" name="studio-preset" value="illustration" class="sr-only" checked />
+                <span class="preset-name">Ilustración Pro</span>
+                <span class="preset-desc">Alta fidelidad</span>
+              </label>
+              <label class="preset-card">
+                <input type="radio" name="studio-preset" value="monochrome" class="sr-only" />
+                <span class="preset-name">Tinta Monocromo</span>
+                <span class="preset-desc">Silueta / Stencil</span>
+              </label>
+              <label class="preset-card">
+                <input type="radio" name="studio-preset" value="poster" class="sr-only" />
+                <span class="preset-name">Póster Pop</span>
+                <span class="preset-desc">Colores audaces</span>
+              </label>
+              <label class="preset-card">
+                <input type="radio" name="studio-preset" value="lineart" class="sr-only" />
+                <span class="preset-name">Contorno Técnico</span>
+                <span class="preset-desc">Máximo detalle</span>
+              </label>
+            </fieldset>
+          </section>
+
+          <!-- Sección 2: Parámetros del Motor -->
+          <section class="inspector-section">
+            <div class="section-header">
+              <h2 class="section-title">Ajuste Geométrico &amp; OKLab</h2>
+              <button type="button" id="reset-params-btn" class="text-link-btn">Restablecer</button>
+            </div>
+
+            <div class="sliders-stack">
+              <div class="slider-field">
+                <div class="slider-label-row">
+                  <label for="param-colors">Colores de Paleta</label>
+                  <output id="val-colors" for="param-colors" class="mono-value">16</output>
+                </div>
+                <input
+                  type="range"
+                  id="param-colors"
+                  class="apple-slider"
+                  min="2"
+                  max="25"
+                  step="1"
+                  value="25"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-label-row">
+                  <label for="param-curve-smoothing">Suavizado de Curvas Bézier</label>
+                  <output id="val-curve-smoothing" for="param-curve-smoothing" class="mono-value">
+                    75%
+                  </output>
+                </div>
+                <input
+                  type="range"
+                  id="param-curve-smoothing"
+                  class="apple-slider"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value="75"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-label-row">
+                  <label for="param-precision">Precisión de Trazado</label>
+                  <output id="val-precision" for="param-precision" class="mono-value">9 / 10</output>
+                </div>
+                <input
+                  type="range"
+                  id="param-precision"
+                  class="apple-slider"
+                  min="1"
+                  max="10"
+                  step="1"
+                  value="9"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-label-row">
+                  <label for="param-min-area">Filtro Anti-Motas (Ruido)</label>
+                  <output id="val-min-area" for="param-min-area" class="mono-value">4 px</output>
+                </div>
+                <input
+                  type="range"
+                  id="param-min-area"
+                  class="apple-slider"
+                  min="1"
+                  max="64"
+                  step="1"
+                  value="4"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-label-row">
+                  <label for="param-corner-angle">Umbral de Esquinas Agudas</label>
+                  <output id="val-corner-angle" for="param-corner-angle" class="mono-value">85°</output>
+                </div>
+                <input
+                  type="range"
+                  id="param-corner-angle"
+                  class="apple-slider"
+                  min="30"
+                  max="135"
+                  step="5"
+                  value="85"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-label-row">
+                  <label for="param-pre-blur">Suavizado Previo Anti-JPEG</label>
+                  <output id="val-pre-blur" for="param-pre-blur" class="mono-value">1</output>
+                </div>
+                <input
+                  type="range"
+                  id="param-pre-blur"
+                  class="apple-slider"
+                  min="0"
+                  max="4"
+                  step="1"
+                  value="1"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- Sección 3: Fondo y Geometría -->
+          <section class="inspector-section">
+            <div class="section-header">
+              <h2 class="section-title">Fondo y Renderizado</h2>
+            </div>
+
+            <form class="toggles-form" onsubmit="return false;">
+              <label for="opt-remove-bg" class="checkbox-row">
+                <input type="checkbox" id="opt-remove-bg" class="visually-hidden" />
+                <span>Sin fondo (eliminar fondo exterior)</span>
+              </label>
+
+              <label for="opt-anti-gap" class="checkbox-row">
+                <input type="checkbox" id="opt-anti-gap" class="visually-hidden" checked />
+                <span>Unión sin costuras entre capas (Anti-gap)</span>
+              </label>
+
+              <label for="opt-checkerboard" class="checkbox-row">
+                <input type="checkbox" id="opt-checkerboard" class="visually-hidden" checked />
+                <span>Mostrar damero de transparencia</span>
+              </label>
+
+              <label for="opt-ai-upscale" class="checkbox-row">
+                <input type="checkbox" id="opt-ai-upscale" class="visually-hidden" checked />
+                <span>Super-Resolución IA local (ESRGAN)</span>
+              </label>
+            </form>
+
+            <div class="ai-sr-controls" id="ai-sr-controls">
+              <div class="ai-sr-row">
+                <label for="param-ai-model" class="ai-sr-label">Modelo neuronal local</label>
+                <select id="param-ai-model" class="apple-select">
+                  <option value="auto" selected>Auto (Restauración low-res)</option>
+                  <option value="coverage">Bordes de logo (48–80 px)</option>
+                  <option value="slim-2x">Slim 2× (Rápido)</option>
+                  <option value="medium-2x">Medium 2× (Detalle)</option>
+                  <option value="slim-4x">Slim 4× (Micro-logo)</option>
+                </select>
+              </div>
+              <p id="ai-sr-status" class="ai-sr-status" aria-live="polite">
+                En espera · Muestra vectorial nativa
+              </p>
+            </div>
+          </section>
+
+          <!-- Sección 4: Paleta Vectorial Editable en Vivo -->
+          <section class="inspector-section">
+            <div class="section-header">
+              <h2 class="section-title">Paleta Vectorial</h2>
+              <button type="button" id="reset-palette-btn" class="text-link-btn" hidden>
+                Restaurar tonos
+              </button>
+            </div>
+            <ul id="palette-list" class="palette-list" aria-live="polite"></ul>
+          </section>
+
+          <!-- Sección 5: Exportación Multi-Formato Lista para Imprimir -->
+          <section class="inspector-section export-section">
+            <div class="section-header">
+              <h2 class="section-title">Exportación Lista para Imprimir</h2>
+              <span class="section-meta">Vector puro</span>
+            </div>
+            <div class="export-formats-grid">
+              <button type="button" id="export-svg-btn" class="btn btn-primary">
+                .SVG
+              </button>
+              <button type="button" id="export-pdf-btn" class="btn btn-secondary">
+                .PDF
+              </button>
+              <button type="button" id="export-eps-btn" class="btn btn-secondary">
+                .EPS
+              </button>
+              <button type="button" id="export-dxf-btn" class="btn btn-secondary">
+                .DXF
+              </button>
+            </div>
+            <div class="export-buttons-grid">
+              <button type="button" id="export-png-btn" class="btn btn-subtle btn-full">
+                Descargar .PNG Ultra HD (4×)
+              </button>
+              <button
+                type="button"
+                class="btn btn-subtle btn-full"
+                commandfor="svg-code-dialog"
+                command="show-modal"
+              >
+                Inspeccionar Código SVG / React
+              </button>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Modal Nativo de Código Vectorial (Sin role="dialog" ni aria-modal según modern-web-guidance) -->
+    <dialog id="svg-code-dialog" class="code-dialog" closedby="any" aria-labelledby="svg-dialog-title">
+      <div class="dialog-surface">
+        <header class="dialog-header">
+          <div>
+            <h2 id="svg-dialog-title" class="dialog-title">Código Vectorial Generado</h2>
+            <p class="dialog-subtitle">Listo para producción web, Figma o componentes React</p>
+          </div>
+          <button
+            type="button"
+            class="dialog-close-btn"
+            commandfor="svg-code-dialog"
+            command="close"
+            aria-label="Cerrar diálogo de código"
+            autofocus
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="dialog-tabs" role="tablist" aria-label="Formato de código">
+          <button
+            type="button"
+            id="tab-svg-code"
+            class="dialog-tab is-active"
+            role="tab"
+            aria-selected="true"
+          >
+            SVG Limpio (.svg)
+          </button>
+          <button
+            type="button"
+            id="tab-react-code"
+            class="dialog-tab"
+            role="tab"
+            aria-selected="false"
+          >
+            Componente React (.tsx)
+          </button>
+        </div>
+
+        <div class="dialog-code-wrapper">
+          <pre class="code-pre"><code id="code-preview-content"></code></pre>
+        </div>
+
+        <footer class="dialog-footer">
+          <div id="copy-status-msg" class="copy-status-msg" role="status" aria-live="polite"></div>
+          <div class="dialog-footer-actions">
+            <button type="button" class="btn btn-secondary" commandfor="svg-code-dialog" command="close">
+              Cerrar
+            </button>
+            <button type="button" id="copy-code-btn" class="btn btn-primary">
+              Copiar Código
+            </button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

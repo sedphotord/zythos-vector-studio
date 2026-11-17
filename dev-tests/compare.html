@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Comparador de vectorización</title>
+<style>body{margin:8px;background:#ddd;font:14px system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}.pair{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.pair>*{width:min(610px,100%);background:#fff;border:1px solid #aaa}.pair svg{display:block;width:100%;height:auto}.pair canvas{display:block;height:auto}#atlas{margin-bottom:12px}#atlas table{border-collapse:collapse;margin-top:12px;text-align:left}#atlas td,#atlas th{padding:4px 12px;border-bottom:1px solid #aaa}.preview-label{margin:4px 0}</style></head>
+<body><pre id="info"></pre><div id="out"></div>
+<script type="module">
+import { vectorizeSourceCanvas } from '../src/engine/vectorizer.ts';
+import { STUDIO_PRESETS } from '../src/engine/presets.ts';
+import { LOGO_GRID, PREVIOUS_LOGO_ERROR } from './logo-grid.ts';
+const q = new URLSearchParams(location.search);
+const atlas = q.has('atlas');
+const audit = atlas && q.has('audit');
+const xray = q.has('xray');
+const preset = STUDIO_PRESETS.find(p => p.id === (q.get('preset') ?? 'logo'));
+const img = new Image(); img.src = q.get('src') ?? (atlas ? '/av_28077.webp' : './vai/1.webp'); await img.decode();
+const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+c.getContext('2d').drawImage(img, 0, 0);
+const grid = q.has('grid') || atlas;
+const logos = LOGO_GRID.map(([name, x0, y0, x1, y1]) => {
+  const sx = img.width / 650, sy = img.height / 366;
+  return {name, x: Math.round(x0 * sx), y: Math.round(y0 * sy), w: Math.round((x1 - x0) * sx), h: Math.round((y1 - y0) * sy)};
+});
+const t0 = performance.now();
+const prm = { presetId: preset.id, ...preset.params }; if (q.get('colors') !== null) prm.colorCount = +q.get('colors');
+if (q.has('legacy')) prm.sharedBoundaries = false;
+if (q.has('original-tones')) prm.neutralMetalTones = false;
+if (q.has('original-nodes')) prm.simplifyContours = false;
+if (q.has('no-gap')) prm.antiGap = false;
+const res = vectorizeSourceCanvas(c, prm, 1);
+const ms = Math.round(performance.now() - t0);
+window.__svg = res.svgString;
+const report = { ms, ...res.stats };
+let renderedSheet;
+if (grid) {
+  // Compare over white so an intentional transparent background does not count as error.
+  const raster = document.createElement('canvas');
+  renderedSheet = raster;
+  raster.width = img.width;
+  raster.height = img.height;
+  const ctx = raster.getContext('2d');
+  const vector = new Image();
+  const url = URL.createObjectURL(new Blob([res.svgString], { type: 'image/svg+xml' }));
+  try {
+    vector.src = url;
+    await vector.decode();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, img.width, img.height);
+    ctx.drawImage(vector, 0, 0, img.width, img.height);
+    const source = c.getContext('2d').getImageData(0, 0, img.width, img.height).data;
+    const rendered = ctx.getImageData(0, 0, img.width, img.height).data;
+    let error = 0, strongError = 0;
+    for (let i = 0; i < source.length; i += 4) {
+      const difference = (Math.abs(source[i] - rendered[i]) + Math.abs(source[i + 1] - rendered[i + 1]) + Math.abs(source[i + 2] - rendered[i + 2])) / 3;
+      error += difference;
+      if (difference > 64) strongError++;
+    }
+    report.mae = +(error / (img.width * img.height)).toFixed(2);
+    report.strongErrorPct = +(100 * strongError / (img.width * img.height)).toFixed(2);
+    if (atlas) {
+      const circles = res.layers.filter(layer => layer.visible).flatMap(layer => layer.circles);
+      for (const logo of logos) {
+        logo.nodes = res.nodes.filter(p => p.x >= logo.x && p.x <= logo.x + logo.w &&
+          p.y >= logo.y && p.y <= logo.y + logo.h).length;
+        logo.circles = circles.filter(p => p.cx >= logo.x && p.cx <= logo.x + logo.w &&
+          p.cy >= logo.y && p.cy <= logo.y + logo.h).length;
+        let error = 0, count = 0, strong = 0, neutral = 0, tinted = 0;
+        for (let y = logo.y; y < Math.min(img.height, logo.y + logo.h); y++) {
+          for (let x = logo.x; x < Math.min(img.width, logo.x + logo.w); x++) {
+            const i = (y * img.width + x) * 4;
+            if (Math.min(source[i], source[i + 1], source[i + 2], rendered[i], rendered[i + 1], rendered[i + 2]) >= 245) continue;
+            const difference = (Math.abs(source[i] - rendered[i]) + Math.abs(source[i + 1] - rendered[i + 1]) + Math.abs(source[i + 2] - rendered[i + 2])) / 3;
+            error += difference;
+            count++;
+            if (difference > 64) strong++;
+            const sourceMin = Math.min(source[i], source[i + 1], source[i + 2]);
+            const sourceMax = Math.max(source[i], source[i + 1], source[i + 2]);
+            if (sourceMax <= 230 && sourceMax - sourceMin <= 12) {
+              neutral++;
+              const spread = Math.max(rendered[i], rendered[i + 1], rendered[i + 2]) -
+                Math.min(rendered[i], rendered[i + 1], rendered[i + 2]);
+              if (spread > 18) tinted++;
+            }
+          }
+        }
+        logo.mae = +(error / Math.max(1, count)).toFixed(2);
+        logo.strongErrorPct = +(100 * strong / Math.max(1, count)).toFixed(2);
+        logo.tintPct = neutral === 0 ? null : +(100 * tinted / neutral).toFixed(2);
+      }
+      window.__logos = logos;
+    }
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+document.getElementById('info').textContent = JSON.stringify(report);
+// crops in source px: [x,y,w,h, vai ref]
+const crops = [[275,405,370,150,'2.png'],[5,10,440,150,'3.png'],[1215,180,260,95,'4.png']];
+if (grid) crops.splice(0, crops.length, [0, 0, img.width, img.height]);
+const only = q.get('crop');
+if (q.get('box')) {
+  const bounds = q.get('box').split(',').map(Number);
+  crops.splice(0, crops.length, [...bounds, q.get('ref')]);
+}
+function renderCrop([x,y,w,h,ref], target) {
+  const d = document.createElement('div'); d.className = 'pair';
+  const box = document.createElement('div');
+  box.innerHTML = res.svgString.replace(/viewBox="[^"]+"/, `viewBox="${x} ${y} ${w} ${h}"`).replace(/ width="\d+" height="\d+"/, '');
+  if (xray) {
+    const svg = box.querySelector('svg');
+    for (const path of svg.querySelectorAll('path')) {
+      path.setAttribute('fill-opacity', '0.13');
+      path.setAttribute('stroke', '#1762a3');
+      path.setAttribute('stroke-width', String(w / 950));
+    }
+    const ns = 'http://www.w3.org/2000/svg';
+    for (const {x: nx, y: ny, isCorner} of res.nodes) {
+      if (nx < x || nx > x + w || ny < y || ny > y + h) continue;
+      const marker = document.createElementNS(ns, 'circle');
+      marker.setAttribute('cx', String(nx));
+      marker.setAttribute('cy', String(ny));
+      marker.setAttribute('r', String(w / 530));
+      marker.setAttribute('fill', isCorner ? '#c44326' : '#1762a3');
+      svg.append(marker);
+    }
+  }
+  const useSource = grid || !ref;
+  const r = useSource ? document.createElement('canvas') : document.createElement('img');
+  if (useSource) {
+    r.width = 610;
+    r.height = Math.round(610 * h / w);
+    r.getContext('2d').drawImage(img, x, y, w, h, 0, 0, r.width, r.height);
+  } else {
+    r.src = './vai/' + ref;
+  }
+  if (useSource) {
+    const svgLabel = document.createElement('p');
+    svgLabel.className = 'preview-label';
+    svgLabel.textContent = 'Vector de Zythos';
+    const sourceLabel = svgLabel.cloneNode();
+    sourceLabel.textContent = 'Imagen original';
+    d.append(svgLabel, box, sourceLabel, r);
+  } else {
+    d.append(box, r);
+  }
+  target.append(d);
+}
+const out = document.getElementById('out');
+if (audit) {
+  let auditResult = renderedSheet;
+  if (xray) {
+    auditResult = document.createElement('canvas');
+    auditResult.width = img.width;
+    auditResult.height = img.height;
+    const context = auditResult.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, img.width, img.height);
+    for (const layer of res.layers) {
+      const path = new Path2D(layer.pathData);
+      context.globalAlpha = 0.12;
+      context.fillStyle = layer.hex;
+      context.fill(path, 'evenodd');
+      context.globalAlpha = 1;
+      context.strokeStyle = '#1762a3';
+      context.lineWidth = 1;
+      context.stroke(path);
+    }
+    for (const node of res.nodes) {
+      context.fillStyle = node.isCorner ? '#c44326' : '#1762a3';
+      context.fillRect(node.x - 1.6, node.y - 1.6, 3.2, 3.2);
+    }
+  }
+  const page = document.createElement('select');
+  page.setAttribute('aria-label', 'Fila de la lámina');
+  page.replaceChildren(...Array.from({length: 8}, (_, i) => new Option('Fila ' + (i + 1), i)));
+  const gallery = document.createElement('div');
+  gallery.style.cssText = 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px';
+  const show = () => {
+    const first = Number(page.value) * 8;
+    gallery.replaceChildren(...logos.slice(first, first + 8).map(({name,x,y,w,h}) => {
+      const card = document.createElement('section');
+      card.style.cssText = 'background:white;padding:6px;min-width:0';
+      const title = document.createElement('strong');
+      title.textContent = name;
+      card.append(title);
+      for (const [label, image] of [['WebP', img], [xray ? 'Rayos X' : 'Zythos', auditResult]]) {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.style.cssText = 'display:block;width:100%;height:92px;object-fit:contain';
+        canvas.setAttribute('aria-label', label + ': ' + name);
+        canvas.getContext('2d').drawImage(image,x,y,w,h,0,0,w,h);
+        card.append(canvas);
+      }
+      return card;
+    }));
+  };
+  const legend = document.createElement('span');
+  legend.textContent = xray ? '  Arriba: WebP original · Abajo: Rayos X de Zythos' :
+    '  Arriba: WebP original · Abajo: SVG de Zythos';
+  out.append(page, legend, gallery);
+  page.addEventListener('change', show);
+  show();
+} else if (atlas) {
+  const panel = document.createElement('div');
+  panel.id = 'atlas';
+  const label = document.createElement('label');
+  label.textContent = 'Elegir marca ';
+  const select = document.createElement('select');
+  select.replaceChildren(...logos.map(({name}, index) => new Option(name, index)));
+  label.append(select);
+  const preview = document.createElement('div');
+  const show = () => {
+    const {x, y, w, h} = logos[Number(select.value)];
+    preview.replaceChildren();
+    renderCrop([x, y, w, h], preview);
+  };
+  const table = document.createElement('table');
+  const hasBaseline = !q.has('src') && !q.has('no-gap') && preset.id === 'logo' && prm.colorCount === 0;
+  table.innerHTML = '<caption>Error de color frente al original en píxeles visibles (menor es mejor)</caption><thead><tr><th>Marca</th>' +
+    (hasBaseline ? '<th>Error anterior</th>' : '') +
+    '<th>Error actual</th><th>Error alto (%)</th><th>Tinte añadido (%)</th><th>Nodos</th><th>Círculos</th></tr></thead>';
+  const rows = table.createTBody();
+  for (const logo of logos) {
+    const row = rows.insertRow();
+    const button = document.createElement('button');
+    button.textContent = logo.name;
+    button.onclick = () => { select.value = String(logos.indexOf(logo)); show(); panel.scrollIntoView(); };
+    row.insertCell().append(button);
+    if (hasBaseline) row.insertCell().textContent = PREVIOUS_LOGO_ERROR[logo.name].toFixed(2);
+    row.insertCell().textContent = logo.mae.toFixed(2);
+    row.insertCell().textContent = logo.strongErrorPct.toFixed(2);
+    row.insertCell().textContent = logo.tintPct === null ? '—' : logo.tintPct.toFixed(2);
+    row.insertCell().textContent = String(logo.nodes);
+    row.insertCell().textContent = String(logo.circles);
+  }
+  const idx = logos.findIndex(({name}) => name === q.get('logo'));
+  if (idx >= 0) select.value = String(idx);
+  select.addEventListener('change', show);
+  panel.append(label, preview, table);
+  out.append(panel);
+  show();
+} else {
+  crops.forEach((crop, i) => {
+    if (only === null || q.get('box') || +only === i) renderCrop(crop, out);
+  });
+}
+window.__done = true;
+</script></body></html>

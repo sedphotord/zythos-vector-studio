@@ -1,0 +1,1363 @@
+import {
+  SAMPLE_ARTWORKS,
+  STUDIO_PRESETS,
+  generateSampleRaster,
+  type PresetId,
+  type VectorizerParams,
+} from './engine/presets';
+import {
+  buildReactComponentCode,
+  buildSvgDocument,
+  type VectorizationResult,
+} from './engine/vectorizer';
+import { vectorizeInBackground } from './engine/vectorizeClient';
+import {
+  exportToDxf,
+  exportToEps,
+  exportToPdf,
+  exportToSvg,
+} from './engine/exporters';
+import type { AiModelVariant, AiUpscaleMode } from './engine/superRes';
+import {
+  canRestoreArtwork,
+  LOW_RES_RESTORE_MAX_DIM,
+  artworkWorkingScale,
+} from './engine/lowResRestore';
+
+/** Last stop of the colors slider means "Auto" (palette size detected from the image). */
+const AUTO_COLORS_SLIDER_VALUE = 25;
+const MAX_ZOOM_SCALE = 20;
+
+// Mandatory progressive polyfill feature-detection for Invoker Commands API (modern-web-guidance)
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+  import('invokers-polyfill');
+}
+
+type ViewMode = 'compare' | 'side-by-side' | 'vector-only' | 'wireframe';
+type CodeTab = 'svg' | 'react';
+
+interface AiUpscaleCache {
+  sourceRevision: number;
+  variant: AiModelVariant;
+  canvas: HTMLCanvasElement;
+  elapsedMs: number;
+  backend: string;
+}
+
+interface AppState {
+  sourceName: string;
+  sourceCanvas: HTMLCanvasElement;
+  sourceRevision: number;
+  isSampleArtwork: boolean;
+  params: VectorizerParams;
+  aiEnabled: boolean;
+  aiMode: AiUpscaleMode;
+  aiCache: AiUpscaleCache | null;
+  viewMode: ViewMode;
+  splitPercent: number;
+  zoomScale: number;
+  panX: number;
+  panY: number;
+  showCheckerboard: boolean;
+  activeCodeTab: CodeTab;
+  paletteCustomized: boolean;
+  result: VectorizationResult | null;
+}
+
+function getEl<T extends Element>(id: string): T {
+  const el = document.getElementById(id);
+  if (!el) throw new Error(`Elemento requerido no encontrado: #${id}`);
+  return el as unknown as T;
+}
+
+// DOM References
+const sampleButtonsContainer = getEl<HTMLDivElement>('sample-buttons');
+const fileInput = getEl<HTMLInputElement>('image-file-input');
+const headerDownloadBtn = getEl<HTMLButtonElement>('header-download-svg');
+
+const comparisonStage = getEl<HTMLDivElement>('comparison-stage');
+const singleViewport = getEl<HTMLDivElement>('single-viewport');
+const sideBySideViewport = getEl<HTMLDivElement>('side-by-side-viewport');
+const artboardFrame = getEl<HTMLDivElement>('artboard-frame');
+const svgRenderContainer = getEl<HTMLDivElement>('svg-render-container');
+const wireframeOverlay = getEl<SVGSVGElement>('wireframe-overlay');
+const rasterPreviewCanvas = getEl<HTMLCanvasElement>('raster-preview-canvas');
+const sbsRasterCanvas = getEl<HTMLCanvasElement>('sbs-raster-canvas');
+const sbsSvgContainer = getEl<HTMLDivElement>('sbs-svg-container');
+const dropOverlay = getEl<HTMLDivElement>('drop-overlay');
+const processingBadge = getEl<HTMLDivElement>('processing-badge');
+const processingText = getEl<HTMLSpanElement>('processing-text');
+
+const splitControlBar = getEl<HTMLDivElement>('split-control-bar');
+const compareSplitSlider = getEl<HTMLInputElement>('compare-split-slider');
+const compareSplitOutput = getEl<HTMLOutputElement>('compare-split-output');
+
+const zoomOutBtn = getEl<HTMLButtonElement>('zoom-out-btn');
+const zoomResetBtn = getEl<HTMLButtonElement>('zoom-reset-btn');
+const zoomInBtn = getEl<HTMLButtonElement>('zoom-in-btn');
+const zoomHdBtn = getEl<HTMLButtonElement>('zoom-hd-btn');
+const zoomMaxBtn = getEl<HTMLButtonElement>('zoom-max-btn');
+const splitDividerLine = getEl<HTMLDivElement>('split-divider-line');
+
+// Telemetry DOM
+const statDimensions = getEl<HTMLElement>('stat-dimensions');
+const statColors = getEl<HTMLElement>('stat-colors');
+const statCircles = getEl<HTMLElement>('stat-circles');
+const statShapes = getEl<HTMLElement>('stat-shapes');
+const statLines = getEl<HTMLElement>('stat-lines');
+const statCorners = getEl<HTMLElement>('stat-corners');
+const statCurves = getEl<HTMLElement>('stat-curves');
+const statPaths = getEl<HTMLElement>('stat-paths');
+const statSize = getEl<HTMLElement>('stat-size');
+
+// Parameter Controls
+const paramColors = getEl<HTMLInputElement>('param-colors');
+const valColors = getEl<HTMLOutputElement>('val-colors');
+
+const paramCurveSmoothing = getEl<HTMLInputElement>('param-curve-smoothing');
+const valCurveSmoothing = getEl<HTMLOutputElement>('val-curve-smoothing');
+
+const paramPrecision = getEl<HTMLInputElement>('param-precision');
+const valPrecision = getEl<HTMLOutputElement>('val-precision');
+
+const paramMinArea = getEl<HTMLInputElement>('param-min-area');
+const valMinArea = getEl<HTMLOutputElement>('val-min-area');
+
+const paramCornerAngle = getEl<HTMLInputElement>('param-corner-angle');
+const valCornerAngle = getEl<HTMLOutputElement>('val-corner-angle');
+
+const paramPreBlur = getEl<HTMLInputElement>('param-pre-blur');
+const valPreBlur = getEl<HTMLOutputElement>('val-pre-blur');
+
+const optRemoveBg = getEl<HTMLInputElement>('opt-remove-bg');
+const optAntiGap = getEl<HTMLInputElement>('opt-anti-gap');
+const optCheckerboard = getEl<HTMLInputElement>('opt-checkerboard');
+const optAiUpscale = getEl<HTMLInputElement>('opt-ai-upscale');
+const paramAiModel = getEl<HTMLSelectElement>('param-ai-model');
+const aiSrStatus = getEl<HTMLParagraphElement>('ai-sr-status');
+
+const resetParamsBtn = getEl<HTMLButtonElement>('reset-params-btn');
+const resetPaletteBtn = getEl<HTMLButtonElement>('reset-palette-btn');
+const paletteList = getEl<HTMLUListElement>('palette-list');
+
+const exportSvgBtn = getEl<HTMLButtonElement>('export-svg-btn');
+const exportPdfBtn = getEl<HTMLButtonElement>('export-pdf-btn');
+const exportEpsBtn = getEl<HTMLButtonElement>('export-eps-btn');
+const exportDxfBtn = getEl<HTMLButtonElement>('export-dxf-btn');
+const exportPngBtn = getEl<HTMLButtonElement>('export-png-btn');
+
+// Dialog DOM
+const svgCodeDialog = getEl<HTMLDialogElement>('svg-code-dialog');
+const tabSvgCode = getEl<HTMLButtonElement>('tab-svg-code');
+const tabReactCode = getEl<HTMLButtonElement>('tab-react-code');
+const codePreviewContent = getEl<HTMLElement>('code-preview-content');
+const copyCodeBtn = getEl<HTMLButtonElement>('copy-code-btn');
+const copyStatusMsg = getEl<HTMLDivElement>('copy-status-msg');
+
+// Initial Preset
+const defaultPreset = STUDIO_PRESETS.find((p) => p.id === 'logo') ?? STUDIO_PRESETS[0];
+
+const state: AppState = {
+  sourceName: 'colibri-prisma',
+  sourceCanvas: generateSampleRaster('hummingbird'),
+  sourceRevision: 1,
+  isSampleArtwork: true,
+  params: {
+    presetId: defaultPreset.id,
+    ...defaultPreset.params,
+  },
+  aiEnabled: true,
+  aiMode: 'auto',
+  aiCache: null,
+  viewMode: 'compare',
+  splitPercent: 50,
+  zoomScale: 1,
+  panX: 0,
+  panY: 0,
+  showCheckerboard: true,
+  activeCodeTab: 'svg',
+  paletteCustomized: false,
+  result: null,
+};
+
+// ---------- Slider Sync Helper (modern-web-guidance: slider) ----------
+
+function syncSliderValue(slider: HTMLInputElement, formattedValueText: string): void {
+  slider.style.setProperty('--attr-min', slider.min || '0');
+  slider.style.setProperty('--attr-max', slider.max || '100');
+  slider.style.setProperty('--control-value', slider.value);
+  slider.setAttribute('aria-valuetext', formattedValueText);
+}
+
+function syncAllParameterInputsToDOM(): void {
+  const p = state.params;
+
+  const autoColors = p.colorCount <= 0;
+  paramColors.value = autoColors ? String(AUTO_COLORS_SLIDER_VALUE) : String(p.colorCount);
+  valColors.textContent = p.monochromeMode ? '2 (Tinta)' : autoColors ? 'Auto' : String(p.colorCount);
+  paramColors.disabled = p.monochromeMode;
+  syncSliderValue(paramColors, autoColors ? 'Automático' : `${paramColors.value} colores`);
+
+  paramCurveSmoothing.value = String(p.curveSmoothing);
+  valCurveSmoothing.textContent = `${p.curveSmoothing}%`;
+  syncSliderValue(paramCurveSmoothing, `${p.curveSmoothing}% de suavizado`);
+
+  paramPrecision.value = String(p.pathPrecision);
+  valPrecision.textContent = `${p.pathPrecision} / 10`;
+  syncSliderValue(paramPrecision, `Nivel ${p.pathPrecision} de 10`);
+
+  paramMinArea.value = String(p.minArea);
+  valMinArea.textContent = `${p.minArea} px`;
+  syncSliderValue(paramMinArea, `${p.minArea} píxeles mínimos`);
+
+  paramCornerAngle.value = String(p.cornerAngle);
+  valCornerAngle.textContent = `${p.cornerAngle}°`;
+  syncSliderValue(paramCornerAngle, `${p.cornerAngle} grados`);
+
+  paramPreBlur.value = String(p.preBlur);
+  valPreBlur.textContent = String(p.preBlur);
+  syncSliderValue(paramPreBlur, `Suavizado nivel ${p.preBlur}`);
+
+  optRemoveBg.checked = p.removeBg;
+  comparisonStage.dataset.removeBg = String(p.removeBg);
+  optAntiGap.checked = p.antiGap;
+  optCheckerboard.checked = state.showCheckerboard;
+  optAiUpscale.checked = state.aiEnabled;
+  paramAiModel.value = state.aiMode;
+  paramAiModel.disabled = !state.aiEnabled;
+
+  const presetRadios = document.querySelectorAll<HTMLInputElement>('input[name="studio-preset"]');
+  for (const radio of presetRadios) {
+    radio.checked = radio.value === p.presetId;
+  }
+}
+
+// ---------- Stage & Comparison Updates ----------
+
+let wireframeBaseFrameWidth = 520;
+
+function getSplitSweepBounds(): {
+  vpLeft: number;
+  vpWidth: number;
+  artLeft: number;
+  artWidth: number;
+  rangeLeft: number;
+  rangeRight: number;
+} {
+  const vpRect = singleViewport.getBoundingClientRect();
+  const vpLeft = vpRect.left + singleViewport.clientLeft;
+  const vpWidth = singleViewport.clientWidth || vpRect.width;
+  const artRect = artboardFrame.getBoundingClientRect();
+  const artLeft = artRect.left - vpLeft;
+  const artRight = artRect.right - vpLeft;
+  const margin = Math.min(20, vpWidth * 0.1);
+  const clampedLeft = Math.max(margin, artLeft);
+  const clampedRight = Math.min(vpWidth - margin, artRight);
+
+  if (clampedRight - clampedLeft > 40) {
+    return {
+      vpLeft,
+      vpWidth,
+      artLeft,
+      artWidth: artRect.width,
+      rangeLeft: clampedLeft,
+      rangeRight: clampedRight,
+    };
+  }
+
+  return {
+    vpLeft,
+    vpWidth,
+    artLeft,
+    artWidth: artRect.width,
+    rangeLeft: margin,
+    rangeRight: Math.max(margin + 40, vpWidth - margin),
+  };
+}
+
+function syncSplitOverlayPosition(): void {
+  if (singleViewport.hidden || singleViewport.clientWidth <= 0) {
+    comparisonStage.style.setProperty('--divider-x', `${state.splitPercent}%`);
+    comparisonStage.style.setProperty('--art-split-percent', `${state.splitPercent}%`);
+    return;
+  }
+
+  const { artLeft, artWidth, rangeLeft, rangeRight } = getSplitSweepBounds();
+  const dividerX = rangeLeft + ((rangeRight - rangeLeft) * state.splitPercent) / 100;
+  const artSplitPct =
+    artWidth > 1
+      ? Math.max(0, Math.min(100, ((dividerX - artLeft) / artWidth) * 100))
+      : state.splitPercent;
+
+  comparisonStage.style.setProperty('--divider-x', `${dividerX.toFixed(2)}px`);
+  comparisonStage.style.setProperty('--art-split-percent', `${artSplitPct.toFixed(4)}%`);
+}
+
+function updateWireframeScale(): void {
+  const currentFrameWidth = artboardFrame.clientWidth || wireframeBaseFrameWidth;
+  const widthCompensation = wireframeBaseFrameWidth / Math.max(120, currentFrameWidth);
+  const invZoom = widthCompensation / Math.max(0.75, state.zoomScale);
+  comparisonStage.style.setProperty('--xray-inv-zoom', invZoom.toFixed(4));
+  comparisonStage.style.setProperty('--xray-node-scale', invZoom.toFixed(4));
+  scheduleVisibleWireframeNodes();
+}
+
+function updateSplitVisuals(percent: number): void {
+  const clamped = Math.max(0, Math.min(100, percent));
+  state.splitPercent = clamped;
+  comparisonStage.style.setProperty('--split-percent', `${clamped}%`);
+  compareSplitSlider.value = String(clamped);
+  const roundedLabel = `${Math.round(clamped)}%`;
+  compareSplitOutput.textContent = roundedLabel;
+  syncSliderValue(compareSplitSlider, `${roundedLabel} de imagen original visible`);
+  syncSplitOverlayPosition();
+}
+
+function updateZoomVisuals(): void {
+  comparisonStage.style.setProperty('--zoom-scale', String(state.zoomScale));
+  comparisonStage.style.setProperty('--pan-x', `${state.panX}px`);
+  comparisonStage.style.setProperty('--pan-y', `${state.panY}px`);
+  comparisonStage.dataset.highZoom = state.zoomScale >= 2 ? 'true' : 'false';
+  zoomResetBtn.textContent = `${Math.round(state.zoomScale * 100)}%`;
+  updateWireframeScale();
+  syncSplitOverlayPosition();
+}
+
+function setViewMode(mode: ViewMode): void {
+  state.viewMode = mode;
+  comparisonStage.dataset.viewMode = mode;
+
+  const isSideBySide = mode === 'side-by-side';
+  singleViewport.hidden = isSideBySide;
+  sideBySideViewport.hidden = !isSideBySide;
+  splitControlBar.hidden = mode !== 'compare';
+  splitDividerLine.hidden = mode !== 'compare';
+
+  const modeRadios = document.querySelectorAll<HTMLInputElement>('input[name="view-mode"]');
+  for (const radio of modeRadios) {
+    radio.checked = radio.value === mode;
+  }
+
+  if (!isSideBySide) {
+    updateWireframeScale();
+    syncSplitOverlayPosition();
+    requestAnimationFrame(() => {
+      updateWireframeScale();
+      syncSplitOverlayPosition();
+    });
+  }
+}
+
+function drawSourceCanvases(): void {
+  const src = state.sourceCanvas;
+  const targets = [rasterPreviewCanvas, sbsRasterCanvas];
+
+  // For crisp synthetic studio samples, render the "Before (Raster)" preview through a
+  // 160x160 bitmap buffer so genuine pixel steps are immediately visible against the vector.
+  let visualSource: HTMLCanvasElement = src;
+  if (state.isSampleArtwork) {
+    const previewMax = 160;
+    const previewScale = Math.min(1, previewMax / Math.max(src.width, src.height));
+    const bw = Math.max(16, Math.round(src.width * previewScale));
+    const bh = Math.max(16, Math.round(src.height * previewScale));
+    const bitmapBuffer = document.createElement('canvas');
+    bitmapBuffer.width = bw;
+    bitmapBuffer.height = bh;
+    const bctx = bitmapBuffer.getContext('2d');
+    if (bctx) {
+      bctx.imageSmoothingEnabled = true;
+      bctx.imageSmoothingQuality = 'medium';
+      bctx.drawImage(src, 0, 0, bw, bh);
+      visualSource = bitmapBuffer;
+    }
+  }
+
+  for (const canvas of targets) {
+    canvas.width = visualSource.width;
+    canvas.height = visualSource.height;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(visualSource, 0, 0);
+    }
+  }
+
+  artboardFrame.style.setProperty('--art-aspect', `${src.width} / ${src.height}`);
+  artboardFrame.style.setProperty('--art-ratio', String(src.width / src.height));
+  comparisonStage.style.setProperty('--art-aspect', `${src.width} / ${src.height}`);
+  syncSplitOverlayPosition();
+  updateWireframeScale();
+  requestAnimationFrame(() => {
+    syncSplitOverlayPosition();
+    updateWireframeScale();
+  });
+}
+
+function renderWireframeOverlay(res: VectorizationResult): void {
+  const { width } = res.stats;
+  wireframeOverlay.setAttribute('viewBox', `0 0 ${width} ${res.stats.height}`);
+
+  wireframeBaseFrameWidth = artboardFrame.clientWidth || Math.max(240, Math.min(640, width));
+  const unit = width / Math.max(120, wireframeBaseFrameWidth);
+  const baseStroke = unit * 0.8;
+
+  wireframeOverlay.style.setProperty('--xray-stroke-unit', `${baseStroke.toFixed(4)}px`);
+  updateWireframeScale();
+
+  const pathNodes = res.wireframePaths
+    .map(
+      (d) =>
+        `<path class="xray-path" d="${d}" fill="none" stroke="#0066CC" stroke-width="${baseStroke.toFixed(4)}" stroke-linejoin="round"/>`
+    )
+    .join('');
+
+  // Mark real circle centers with green precision crosshairs
+  const circleMarkers: string[] = [];
+  for (const layer of res.layers) {
+    if (!layer.visible) continue;
+    for (const c of layer.circles) {
+      const crossArm = Math.min(unit * 2, c.r * 0.55);
+      circleMarkers.push(
+        '<g class="xray-center">',
+        `<line class="xray-cross" x1="${(c.cx - crossArm).toFixed(2)}" y1="${c.cy.toFixed(2)}" x2="${(c.cx + crossArm).toFixed(2)}" y2="${c.cy.toFixed(2)}" stroke="#34C759" stroke-width="${baseStroke.toFixed(4)}"/>`,
+        `<line class="xray-cross" x1="${c.cx.toFixed(2)}" y1="${(c.cy - crossArm).toFixed(2)}" x2="${c.cx.toFixed(2)}" y2="${(c.cy + crossArm).toFixed(2)}" stroke="#34C759" stroke-width="${baseStroke.toFixed(4)}"/>`,
+        '</g>'
+      );
+    }
+  }
+
+  wireframeOverlay.innerHTML = `${pathNodes}${circleMarkers.join('')}<g class="xray-anchors"></g>`;
+  scheduleVisibleWireframeNodes();
+}
+
+let wireframeNodesFrame = 0;
+function scheduleVisibleWireframeNodes(): void {
+  if (wireframeNodesFrame || state.viewMode !== 'wireframe' || !state.result) return;
+  wireframeNodesFrame = requestAnimationFrame(() => {
+    wireframeNodesFrame = 0;
+    const res = state.result;
+    const layer = wireframeOverlay.querySelector('.xray-anchors');
+    if (!res || !layer || state.viewMode !== 'wireframe') return;
+    const stage = comparisonStage.getBoundingClientRect();
+    const art = wireframeOverlay.getBoundingClientRect();
+    if (art.width < 1 || art.height < 1) return;
+    const { width, height } = res.stats;
+    const x0 = (stage.left - art.left - 6) * width / art.width;
+    const x1 = (stage.right - art.left + 6) * width / art.width;
+    const y0 = (stage.top - art.top - 6) * height / art.height;
+    const y1 = (stage.bottom - art.top + 6) * height / art.height;
+    const visible = res.nodes.filter(p => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1);
+    const step = Math.max(1, Math.ceil(visible.length / 1400));
+    const unit = width / Math.max(120, wireframeBaseFrameWidth);
+    const stroke = (unit * 0.45).toFixed(3);
+    const glyphs: string[] = [];
+    for (let i = 0; i < visible.length; i += step) {
+      const { x, y, isCorner, isCircleNode } = visible[i];
+      if (isCorner) {
+        const size = (unit * 2).toFixed(3);
+        glyphs.push(`<rect class="xray-node xray-corner" x="${(x - unit).toFixed(2)}" y="${(y - unit).toFixed(2)}" width="${size}" height="${size}" fill="#FF3B30" stroke="#FFFFFF" stroke-width="${stroke}"/>`);
+      } else {
+        const r = (unit * (isCircleNode ? 1.25 : 1.05)).toFixed(3);
+        glyphs.push(`<circle class="xray-node ${isCircleNode ? 'xray-circle' : 'xray-smooth'}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}" fill="${isCircleNode ? '#34C759' : '#FFFFFF'}" stroke="${isCircleNode ? '#FFFFFF' : '#0066CC'}" stroke-width="${stroke}"/>`);
+      }
+    }
+    layer.innerHTML = glyphs.join('');
+  });
+}
+
+function renderSvgAndTelemetry(res: VectorizationResult): void {
+  svgRenderContainer.innerHTML = res.svgString;
+  sbsSvgContainer.innerHTML = res.svgString;
+  renderWireframeOverlay(res);
+
+  const visibleLayers = res.layers.filter((l) => l.visible);
+  const activePaths = visibleLayers.reduce((acc, l) => acc + l.pathCount, 0);
+  const activeNodes = visibleLayers.reduce((acc, l) => acc + l.nodeCount, 0);
+  const bytes = new Blob([res.svgString]).size;
+  const sizeLabel = bytes >= 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+
+  statDimensions.textContent = `${res.stats.width} × ${res.stats.height} px`;
+  statColors.textContent = `${visibleLayers.length} ${visibleLayers.length === 1 ? 'color' : 'colores'}`;
+  statCircles.textContent = String(res.stats.circlesCount);
+  statShapes.textContent = `${res.stats.ellipsesCount} / ${res.stats.ellipticArcsCount} / ${res.stats.roundRectsCount}`;
+  statLines.textContent = String(res.stats.linesCount);
+  statCorners.textContent = String(res.stats.cornersCount);
+  statCurves.textContent = String(res.stats.curvesCount);
+  statPaths.textContent = `${activePaths} / ${activeNodes}`;
+  statSize.textContent = `${sizeLabel} · ${res.stats.elapsedMs} ms`;
+
+  updateCodePreview();
+}
+
+function renderPaletteList(res: VectorizationResult): void {
+  paletteList.innerHTML = '';
+  resetPaletteBtn.hidden = !state.paletteCustomized;
+
+  if (res.layers.length === 0) {
+    const empty = document.createElement('li');
+    empty.className = 'palette-pct';
+    empty.textContent = 'Sin capas visibles con los parámetros actuales.';
+    paletteList.appendChild(empty);
+    return;
+  }
+
+  for (const layer of res.layers) {
+    const li = document.createElement('li');
+    li.className = `palette-chip${layer.visible ? '' : ' is-hidden'}`;
+
+    const swatchWrap = document.createElement('div');
+    swatchWrap.className = 'palette-swatch-trigger';
+    swatchWrap.style.backgroundColor = layer.hex;
+
+    const colorInput = document.createElement('input');
+    colorInput.type = 'color';
+    colorInput.className = 'palette-color-input';
+    colorInput.value = layer.hex;
+    colorInput.setAttribute('aria-label', `Editar color de capa ${layer.hex}`);
+
+    colorInput.addEventListener('input', () => {
+      const nextHex = colorInput.value.toUpperCase();
+      layer.hex = nextHex;
+      swatchWrap.style.backgroundColor = nextHex;
+      hexSpan.textContent = nextHex;
+      state.paletteCustomized = true;
+      resetPaletteBtn.hidden = false;
+      refreshSvgFromEditedLayers();
+    });
+
+    swatchWrap.appendChild(colorInput);
+
+    const meta = document.createElement('div');
+    meta.className = 'palette-meta';
+
+    const hexSpan = document.createElement('span');
+    hexSpan.className = 'palette-hex';
+    hexSpan.textContent = layer.hex;
+
+    const pctSpan = document.createElement('span');
+    pctSpan.className = 'palette-pct';
+    pctSpan.textContent = `${layer.areaPercentage.toFixed(1)}% · ${layer.pathCount}t`;
+
+    meta.append(hexSpan, pctSpan);
+
+    const visBtn = document.createElement('button');
+    visBtn.type = 'button';
+    visBtn.className = 'palette-vis-btn';
+    visBtn.setAttribute('aria-pressed', String(layer.visible));
+    visBtn.title = layer.visible ? 'Ocultar capa' : 'Mostrar capa';
+    visBtn.textContent = layer.visible ? '◉' : '○';
+
+    visBtn.addEventListener('click', () => {
+      layer.visible = !layer.visible;
+      li.classList.toggle('is-hidden', !layer.visible);
+      visBtn.setAttribute('aria-pressed', String(layer.visible));
+      visBtn.textContent = layer.visible ? '◉' : '○';
+      visBtn.title = layer.visible ? 'Ocultar capa' : 'Mostrar capa';
+      state.paletteCustomized = true;
+      resetPaletteBtn.hidden = false;
+      refreshSvgFromEditedLayers();
+    });
+
+    li.append(swatchWrap, meta, visBtn);
+    paletteList.appendChild(li);
+  }
+}
+
+function refreshSvgFromEditedLayers(): void {
+  if (!state.result) return;
+  const { width, height } = state.result.stats;
+  const updatedSvg = buildSvgDocument(width, height, state.result.layers, state.params.antiGap);
+  state.result.svgString = updatedSvg;
+  state.result.stats.svgBytes = new Blob([updatedSvg]).size;
+  renderSvgAndTelemetry(state.result);
+}
+
+// ---------- Vectorization Scheduler (60 FPS requestAnimationFrame Coalescing + Local AI SR) ----------
+
+let rafId: number | null = null;
+let aiAbortController: AbortController | null = null;
+let activeAiToken = 0;
+
+function cancelActiveAiRun(): void {
+  activeAiToken++;
+  if (aiAbortController) {
+    aiAbortController.abort();
+    aiAbortController = null;
+  }
+}
+
+function resolveTargetAiVariant(): AiModelVariant | null {
+  if (!state.aiEnabled || state.aiMode === 'off' || state.aiMode === 'coverage') return null;
+  if (state.aiMode === 'auto') {
+    // Small / compressed images go through the deterministic low-res restoration inside
+    // the vectorizer: on logos it beats ESRGAN (pure flat colors, no amplified JPEG
+    // artifacts) and is an order of magnitude faster. ESRGAN stays available manually.
+    return null;
+  }
+  return state.aiMode;
+}
+
+function updateAiIdleStatus(): void {
+  aiSrStatus.classList.remove('is-active');
+  if (!state.aiEnabled || state.aiMode === 'off') {
+    aiSrStatus.textContent = 'Desactivada · Solo motor geométrico';
+    return;
+  }
+  if (state.isSampleArtwork) {
+    aiSrStatus.textContent = 'En espera · Muestra vectorial nativa';
+    return;
+  }
+  const w = state.sourceCanvas.width;
+  const h = state.sourceCanvas.height;
+  if (state.aiMode === 'auto' && canRestoreArtwork(w, h)) {
+    const kind = Math.max(w, h) <= LOW_RES_RESTORE_MAX_DIM ? 'low-res' : 'HD';
+    aiSrStatus.classList.add('is-active');
+    aiSrStatus.textContent = `Activo: Restauración ${kind} (${w}×${h} px · paleta pura + bordes sub-píxel)`;
+    return;
+  }
+  aiSrStatus.textContent = `En espera · Imagen HD (${w}×${h} px)`;
+}
+
+let vectorizeToken = 0;
+
+/**
+ * Vectorizes in a Web Worker so the UI never freezes; the processing badge stays visible
+ * until the latest request finishes. Stale or superseded results are ignored.
+ */
+function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
+  const token = ++vectorizeToken;
+  processingBadge.hidden = false;
+  processingText.textContent = 'Vectorizando curvas…';
+  const aiKey =
+    aiCanvas && state.aiCache ? `${state.aiCache.sourceRevision}:${state.aiCache.variant}` : null;
+  const coverageRefinement = state.aiEnabled && state.aiMode === 'coverage';
+  vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey)
+    .then((result) => {
+      if (!result || token !== vectorizeToken) return;
+      state.result = result;
+      state.paletteCustomized = false;
+      renderSvgAndTelemetry(result);
+      renderPaletteList(result);
+      if (coverageRefinement) {
+        aiSrStatus.classList.toggle('is-active', result.stats.coverageRefined);
+        aiSrStatus.textContent = result.stats.coverageRefined
+          ? 'Activo: refinamiento local de bordes'
+          : 'Motor geométrico · El modelo requiere un logo oscuro sobre blanco, cuadrado, de 48–80 px y sin suavizado previo';
+      }
+      processingBadge.hidden = true;
+    })
+    .catch((err) => {
+      if (token !== vectorizeToken) return;
+      console.error('Error al vectorizar:', err);
+      processingText.textContent = 'Error al vectorizar';
+      processingBadge.hidden = true;
+    });
+}
+
+async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> {
+  cancelActiveAiRun();
+  const token = activeAiToken;
+  const startRevision = state.sourceRevision;
+  const srcW = state.sourceCanvas.width;
+  const srcH = state.sourceCanvas.height;
+
+  const controller = new AbortController();
+  aiAbortController = controller;
+
+  processingBadge.hidden = false;
+  processingText.textContent = 'Cargando IA local (ESRGAN)…';
+  aiSrStatus.classList.add('is-active');
+  aiSrStatus.textContent = 'Ejecutando Super-Resolución neuronal local…';
+
+  try {
+    const { runLocalSuperResolution, getAiVariantLabel } = await import('./engine/superRes');
+    if (token !== activeAiToken || state.sourceRevision !== startRevision) return;
+
+    const aiRes = await runLocalSuperResolution(state.sourceCanvas, targetVariant, {
+      signal: controller.signal,
+      onProgress: (pct) => {
+        if (token !== activeAiToken || state.sourceRevision !== startRevision) return;
+        processingText.textContent = `IA Super-Resolución… ${Math.round(pct * 100)}%`;
+      },
+    });
+
+    if (token !== activeAiToken || state.sourceRevision !== startRevision) return;
+
+    state.aiCache = {
+      sourceRevision: startRevision,
+      variant: aiRes.variant,
+      canvas: aiRes.canvas,
+      elapsedMs: aiRes.elapsedMs,
+      backend: aiRes.backend,
+    };
+
+    aiSrStatus.classList.add('is-active');
+    aiSrStatus.textContent = `Activo: ${getAiVariantLabel(aiRes.variant)} (${srcW}×${srcH} → ${aiRes.canvas.width}×${aiRes.canvas.height} px · ${aiRes.elapsedMs} ms · ${aiRes.backend})`;
+
+    processingText.textContent = 'Vectorizando curvas…';
+    finalizeVectorizationPass(aiRes.canvas);
+  } catch (err) {
+    if (controller.signal.aborted || token !== activeAiToken || state.sourceRevision !== startRevision) {
+      return;
+    }
+    console.warn('Super-Resolución IA local omitida (fallback determinista):', err);
+    aiSrStatus.classList.remove('is-active');
+    aiSrStatus.textContent = 'IA local omitida · Fallback determinista activo';
+    processingText.textContent = 'Vectorizando curvas…';
+    finalizeVectorizationPass(null);
+  } finally {
+    if (token === activeAiToken) {
+      aiAbortController = null;
+    }
+  }
+}
+
+function scheduleVectorization(): void {
+  if (rafId !== null) return;
+  processingBadge.hidden = false;
+  rafId = window.requestAnimationFrame(() => {
+    rafId = null;
+    runVectorizationNow();
+  });
+}
+
+function runVectorizationNow(): void {
+  const targetVariant = resolveTargetAiVariant();
+  if (!targetVariant) {
+    cancelActiveAiRun();
+    updateAiIdleStatus();
+    finalizeVectorizationPass(null);
+    return;
+  }
+
+  if (
+    state.aiCache &&
+    state.aiCache.sourceRevision === state.sourceRevision &&
+    state.aiCache.variant === targetVariant
+  ) {
+    cancelActiveAiRun();
+    aiSrStatus.classList.add('is-active');
+    finalizeVectorizationPass(state.aiCache.canvas);
+    return;
+  }
+
+  void runAiThenVectorize(targetVariant);
+}
+
+// ---------- Image Loading (Samples, File Upload, Drag & Drop, Paste) ----------
+
+function loadSample(sampleId: string): void {
+  cancelActiveAiRun();
+  const sampleMeta = SAMPLE_ARTWORKS.find((s) => s.id === sampleId);
+  state.sourceName = sampleId;
+  state.sourceCanvas = generateSampleRaster(sampleId);
+  state.sourceRevision++;
+  state.aiCache = null;
+  state.isSampleArtwork = true;
+  state.zoomScale = 1;
+  state.panX = 0;
+  state.panY = 0;
+
+  if (sampleMeta) {
+    applyPreset(sampleMeta.recommendedPreset, false);
+  }
+
+  for (const btn of sampleButtonsContainer.querySelectorAll<HTMLButtonElement>('.sample-chip')) {
+    btn.classList.toggle('is-active', btn.dataset.sample === sampleId);
+  }
+
+  updateZoomVisuals();
+  drawSourceCanvases();
+  runVectorizationNow();
+}
+
+async function loadImageFile(file: File): Promise<void> {
+  if (!file.type.startsWith('image/')) return;
+  const url = URL.createObjectURL(file);
+
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+
+    const scale = artworkWorkingScale(img.naturalWidth, img.naturalHeight);
+    const targetW = Math.max(16, Math.round((img.naturalWidth || 512) * scale));
+    const targetH = Math.max(16, Math.round((img.naturalHeight || 512) * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.imageSmoothingQuality = 'high';
+
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+    cancelActiveAiRun();
+    state.sourceCanvas = canvas;
+    state.sourceRevision++;
+    state.aiCache = null;
+    state.isSampleArtwork = false;
+    state.sourceName = file.name.replace(/\.[^.]+$/, '') || 'imagen-vectorizada';
+    state.zoomScale = 1;
+    state.panX = 0;
+    state.panY = 0;
+
+    for (const btn of sampleButtonsContainer.querySelectorAll<HTMLButtonElement>('.sample-chip')) {
+      btn.classList.remove('is-active');
+    }
+
+    updateZoomVisuals();
+    drawSourceCanvases();
+    runVectorizationNow();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function applyPreset(presetId: PresetId, triggerVectorize = true): void {
+  const preset = STUDIO_PRESETS.find((p) => p.id === presetId);
+  if (!preset) return;
+  state.params = {
+    presetId: preset.id,
+    ...preset.params,
+  };
+  syncAllParameterInputsToDOM();
+  if (triggerVectorize) {
+    scheduleVectorization();
+  }
+}
+
+// ---------- Exports & Code Preview ----------
+
+function updateCodePreview(): void {
+  if (!state.result) {
+    codePreviewContent.textContent = '';
+    return;
+  }
+
+  if (state.activeCodeTab === 'svg') {
+    codePreviewContent.textContent = state.result.svgString;
+  } else {
+    codePreviewContent.textContent = buildReactComponentCode(
+      state.result.stats.width,
+      state.result.stats.height,
+      state.result.layers,
+      state.params.antiGap
+    );
+  }
+}
+
+function downloadBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportSvgFile(): void {
+  if (!state.result) return;
+  const svg = exportToSvg(state.result, state.params.antiGap);
+  const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+  downloadBlob(blob, `${state.sourceName}-zythos.svg`);
+}
+
+function exportPdfFile(): void {
+  if (!state.result) return;
+  const pdfText = exportToPdf(state.result);
+  const blob = new Blob([pdfText], { type: 'application/pdf' });
+  downloadBlob(blob, `${state.sourceName}-zythos.pdf`);
+}
+
+function exportEpsFile(): void {
+  if (!state.result) return;
+  const epsText = exportToEps(state.result);
+  const blob = new Blob([epsText], { type: 'application/postscript;charset=utf-8' });
+  downloadBlob(blob, `${state.sourceName}-zythos.eps`);
+}
+
+function exportDxfFile(): void {
+  if (!state.result) return;
+  const dxfText = exportToDxf(state.result);
+  const blob = new Blob([dxfText], { type: 'application/dxf;charset=utf-8' });
+  downloadBlob(blob, `${state.sourceName}-zythos.dxf`);
+}
+
+async function exportPng4xFile(): Promise<void> {
+  if (!state.result) return;
+  const { width, height } = state.result.stats;
+  const multiplier = Math.min(4, Math.max(1, Math.floor(3840 / Math.max(width, height))));
+  const outW = width * multiplier;
+  const outH = height * multiplier;
+
+  const svgBlob = new Blob([state.result.svgString], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+
+    const canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.drawImage(img, 0, 0, outW, outH);
+    const pngBlob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((b) => resolve(b), 'image/png')
+    );
+    if (pngBlob) {
+      downloadBlob(pngBlob, `${state.sourceName}-zythos-${multiplier}x.png`);
+    }
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+// ---------- Interactive Stage Dragging (Before/After Split & Pan) ----------
+
+function setupStageInteractions(): void {
+  let dragMode: 'none' | 'split' | 'pan' = 'none';
+  let startX = 0;
+  let startY = 0;
+  let startPanX = 0;
+  let startPanY = 0;
+  let splitDragOffset = 0;
+
+  const updateSplitFromClientX = (clientX: number) => {
+    const { vpLeft, rangeLeft, rangeRight } = getSplitSweepBounds();
+    const pct = ((clientX - vpLeft - rangeLeft) / (rangeRight - rangeLeft)) * 100;
+    updateSplitVisuals(pct);
+  };
+
+  singleViewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    singleViewport.setPointerCapture(e.pointerId);
+    startX = e.clientX;
+    startY = e.clientY;
+    startPanX = state.panX;
+    startPanY = state.panY;
+
+    const clickedDivider =
+      e.target instanceof Element && e.target.closest('#split-divider-line') !== null;
+
+    if (state.viewMode === 'compare' && (clickedDivider || !e.shiftKey)) {
+      const { vpLeft, rangeLeft, rangeRight } = getSplitSweepBounds();
+      const dividerClientX =
+        vpLeft + rangeLeft + ((rangeRight - rangeLeft) * state.splitPercent) / 100;
+      const nearDivider = clickedDivider || Math.abs(e.clientX - dividerClientX) <= 32;
+
+      // Drag divider handle at any zoom, or scrub anywhere at 1x zoom; otherwise pan
+      if (nearDivider || state.zoomScale <= 1.05) {
+        dragMode = 'split';
+        splitDragOffset = nearDivider ? e.clientX - dividerClientX : 0;
+        singleViewport.style.cursor = 'ew-resize';
+        updateSplitFromClientX(e.clientX - splitDragOffset);
+        return;
+      }
+    }
+
+    dragMode = 'pan';
+    singleViewport.style.cursor = 'grabbing';
+  });
+
+  singleViewport.addEventListener('pointermove', (e) => {
+    if (dragMode === 'split') {
+      updateSplitFromClientX(e.clientX - splitDragOffset);
+    } else if (dragMode === 'pan') {
+      state.panX = startPanX + (e.clientX - startX);
+      state.panY = startPanY + (e.clientY - startY);
+      updateZoomVisuals();
+    } else if (state.viewMode === 'compare') {
+      const { vpLeft, rangeLeft, rangeRight } = getSplitSweepBounds();
+      const dividerClientX =
+        vpLeft + rangeLeft + ((rangeRight - rangeLeft) * state.splitPercent) / 100;
+      const nearDivider =
+        (e.target instanceof Element && e.target.closest('#split-divider-line') !== null) ||
+        Math.abs(e.clientX - dividerClientX) <= 28;
+      singleViewport.style.cursor =
+        nearDivider || state.zoomScale <= 1.05 ? 'ew-resize' : 'grab';
+    } else {
+      singleViewport.style.cursor = state.zoomScale > 1.05 ? 'grab' : 'default';
+    }
+  });
+
+  const endDrag = () => {
+    dragMode = 'none';
+    splitDragOffset = 0;
+    singleViewport.style.cursor = '';
+  };
+  singleViewport.addEventListener('pointerup', endDrag);
+  singleViewport.addEventListener('pointercancel', endDrag);
+
+  singleViewport.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaY) < 0.5) return;
+      e.preventDefault();
+      const oldZoom = state.zoomScale;
+      const factor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+      const nextZoom = Math.max(0.5, Math.min(MAX_ZOOM_SCALE, Math.round(oldZoom * factor * 100) / 100));
+      if (nextZoom === oldZoom) return;
+
+      if (nextZoom <= 1) {
+        state.zoomScale = nextZoom;
+        state.panX = 0;
+        state.panY = 0;
+      } else {
+        const artRect = artboardFrame.getBoundingClientRect();
+        const artCenterX = artRect.left + artRect.width / 2;
+        const artCenterY = artRect.top + artRect.height / 2;
+        const ratio = nextZoom / oldZoom;
+        state.zoomScale = nextZoom;
+        state.panX = state.panX + (1 - ratio) * (e.clientX - artCenterX);
+        state.panY = state.panY + (1 - ratio) * (e.clientY - artCenterY);
+      }
+      updateZoomVisuals();
+    },
+    { passive: false }
+  );
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const stageResizeObserver = new ResizeObserver(() => {
+      updateWireframeScale();
+      syncSplitOverlayPosition();
+    });
+    stageResizeObserver.observe(singleViewport);
+  }
+
+  // Drag & Drop File Upload
+  let dragCounter = 0;
+  comparisonStage.addEventListener('dragenter', (e) => {
+    e.preventDefault();
+    dragCounter++;
+    dropOverlay.hidden = false;
+  });
+
+  comparisonStage.addEventListener('dragover', (e) => {
+    e.preventDefault();
+  });
+
+  comparisonStage.addEventListener('dragleave', () => {
+    dragCounter = Math.max(0, dragCounter - 1);
+    if (dragCounter === 0) dropOverlay.hidden = true;
+  });
+
+  comparisonStage.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dragCounter = 0;
+    dropOverlay.hidden = true;
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      void loadImageFile(file);
+    }
+  });
+
+  // Clipboard Paste Support (Ctrl+V)
+  window.addEventListener('paste', (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) {
+          void loadImageFile(file);
+          break;
+        }
+      }
+    }
+  });
+}
+
+// ---------- Native Dialog Fallback & Lifecycle (modern-web-guidance: dialog + light-dismiss) ----------
+
+function setupDialogBehavior(): void {
+  // Mandatory light-dismiss fallback for browsers without <dialog closedby="any">
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    svgCodeDialog.addEventListener('click', (event) => {
+      if (event.target !== svgCodeDialog) return;
+      const rect = svgCodeDialog.getBoundingClientRect();
+      const isDialogContent =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (isDialogContent) return;
+      svgCodeDialog.close();
+    });
+  }
+
+  // Always reset returnValue on close per modern-web-guidance dialog guide
+  svgCodeDialog.addEventListener('close', () => {
+    svgCodeDialog.returnValue = '';
+    copyStatusMsg.innerHTML = '';
+  });
+
+  tabSvgCode.addEventListener('click', () => {
+    state.activeCodeTab = 'svg';
+    tabSvgCode.classList.add('is-active');
+    tabReactCode.classList.remove('is-active');
+    tabSvgCode.setAttribute('aria-selected', 'true');
+    tabReactCode.setAttribute('aria-selected', 'false');
+    updateCodePreview();
+  });
+
+  tabReactCode.addEventListener('click', () => {
+    state.activeCodeTab = 'react';
+    tabReactCode.classList.add('is-active');
+    tabSvgCode.classList.remove('is-active');
+    tabReactCode.setAttribute('aria-selected', 'true');
+    tabSvgCode.setAttribute('aria-selected', 'false');
+    updateCodePreview();
+  });
+
+  copyCodeBtn.addEventListener('click', async () => {
+    const text = codePreviewContent.textContent ?? '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyStatusMsg.innerHTML =
+        '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copiado al portapapeles</span>';
+    } catch {
+      copyStatusMsg.innerHTML =
+        '<span aria-hidden="true">⚠</span><span>No se pudo copiar automáticamente; selecciona el código manualmente.</span>';
+    }
+  });
+}
+
+// ---------- Event Listeners Wiring ----------
+
+function wireEvents(): void {
+  // Sample selector
+  sampleButtonsContainer.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sample]');
+    if (!btn?.dataset.sample) return;
+    loadSample(btn.dataset.sample);
+  });
+
+  // File picker
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (file) {
+      void loadImageFile(file);
+      fileInput.value = '';
+    }
+  });
+
+  // View mode segmented control
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="view-mode"]')) {
+    radio.addEventListener('change', () => {
+      if (radio.checked) {
+        setViewMode(radio.value as ViewMode);
+      }
+    });
+  }
+
+  // Native accessible Before/After range slider
+  compareSplitSlider.addEventListener('input', () => {
+    updateSplitVisuals(Number(compareSplitSlider.value));
+  });
+
+  // Zoom controls
+  const setZoom = (nextZoom: number) => {
+    const oldZoom = state.zoomScale;
+    const clampedZoom = Math.max(0.5, Math.min(MAX_ZOOM_SCALE, Math.round(nextZoom * 100) / 100));
+    if (clampedZoom <= 1) {
+      state.panX = 0;
+      state.panY = 0;
+    } else if (oldZoom > 0 && clampedZoom !== oldZoom) {
+      const ratio = clampedZoom / oldZoom;
+      state.panX *= ratio;
+      state.panY *= ratio;
+    }
+    state.zoomScale = clampedZoom;
+    updateZoomVisuals();
+  };
+
+  zoomOutBtn.addEventListener('click', () => {
+    const step = state.zoomScale > 2 ? 1 : 0.5;
+    setZoom(state.zoomScale - step);
+  });
+  zoomInBtn.addEventListener('click', () => {
+    const step = state.zoomScale >= 2 ? 1 : 0.5;
+    setZoom(state.zoomScale + step);
+  });
+  zoomResetBtn.addEventListener('click', () => {
+    state.panX = 0;
+    state.panY = 0;
+    setZoom(1);
+  });
+  zoomHdBtn.addEventListener('click', () => {
+    state.panX = 0;
+    state.panY = 0;
+    setZoom(4);
+  });
+  zoomMaxBtn.addEventListener('click', () => {
+    setZoom(MAX_ZOOM_SCALE);
+  });
+
+  // Studio Presets
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="studio-preset"]')) {
+    radio.addEventListener('change', () => {
+      if (radio.checked) {
+        applyPreset(radio.value as PresetId, true);
+      }
+    });
+  }
+
+  // Parameter Range Sliders (60 FPS live updates)
+  paramColors.addEventListener('input', () => {
+    const v = Number(paramColors.value);
+    const isAuto = v >= AUTO_COLORS_SLIDER_VALUE;
+    // 0 = automatic palette: as many colors as the artwork really has
+    state.params.colorCount = isAuto ? 0 : v;
+    valColors.textContent = isAuto ? 'Auto' : String(v);
+    syncSliderValue(paramColors, isAuto ? 'Automático' : `${v} colores`);
+    scheduleVectorization();
+  });
+
+  paramCurveSmoothing.addEventListener('input', () => {
+    const v = Number(paramCurveSmoothing.value);
+    state.params.curveSmoothing = v;
+    valCurveSmoothing.textContent = `${v}%`;
+    syncSliderValue(paramCurveSmoothing, `${v}% de suavizado`);
+    scheduleVectorization();
+  });
+
+  paramPrecision.addEventListener('input', () => {
+    const v = Number(paramPrecision.value);
+    state.params.pathPrecision = v;
+    valPrecision.textContent = `${v} / 10`;
+    syncSliderValue(paramPrecision, `Nivel ${v} de 10`);
+    scheduleVectorization();
+  });
+
+  paramMinArea.addEventListener('input', () => {
+    const v = Number(paramMinArea.value);
+    state.params.minArea = v;
+    valMinArea.textContent = `${v} px`;
+    syncSliderValue(paramMinArea, `${v} píxeles mínimos`);
+    scheduleVectorization();
+  });
+
+  paramCornerAngle.addEventListener('input', () => {
+    const v = Number(paramCornerAngle.value);
+    state.params.cornerAngle = v;
+    valCornerAngle.textContent = `${v}°`;
+    syncSliderValue(paramCornerAngle, `${v} grados`);
+    scheduleVectorization();
+  });
+
+  paramPreBlur.addEventListener('input', () => {
+    const v = Number(paramPreBlur.value);
+    state.params.preBlur = v;
+    valPreBlur.textContent = String(v);
+    syncSliderValue(paramPreBlur, `Suavizado nivel ${v}`);
+    scheduleVectorization();
+  });
+
+  // Checkboxes
+  optRemoveBg.addEventListener('change', () => {
+    state.params.removeBg = optRemoveBg.checked;
+    comparisonStage.dataset.removeBg = String(state.params.removeBg);
+    scheduleVectorization();
+  });
+
+  optAntiGap.addEventListener('change', () => {
+    state.params.antiGap = optAntiGap.checked;
+    refreshSvgFromEditedLayers();
+  });
+
+  optCheckerboard.addEventListener('change', () => {
+    state.showCheckerboard = optCheckerboard.checked;
+    comparisonStage.classList.toggle('no-checkerboard', !state.showCheckerboard);
+  });
+
+  optAiUpscale.addEventListener('change', () => {
+    state.aiEnabled = optAiUpscale.checked;
+    paramAiModel.disabled = !state.aiEnabled;
+    scheduleVectorization();
+  });
+
+  paramAiModel.addEventListener('change', () => {
+    state.aiMode = paramAiModel.value as AiUpscaleMode;
+    scheduleVectorization();
+  });
+
+  resetParamsBtn.addEventListener('click', () => {
+    applyPreset(state.params.presetId, true);
+  });
+
+  resetPaletteBtn.addEventListener('click', () => {
+    if (!state.result) return;
+    for (const layer of state.result.layers) {
+      layer.hex = layer.originalHex;
+      layer.visible = true;
+    }
+    state.paletteCustomized = false;
+    renderPaletteList(state.result);
+    refreshSvgFromEditedLayers();
+  });
+
+  // Exports
+  headerDownloadBtn.addEventListener('click', exportSvgFile);
+  exportSvgBtn.addEventListener('click', exportSvgFile);
+  exportPdfBtn.addEventListener('click', exportPdfFile);
+  exportEpsBtn.addEventListener('click', exportEpsFile);
+  exportDxfBtn.addEventListener('click', exportDxfFile);
+  exportPngBtn.addEventListener('click', () => {
+    void exportPng4xFile();
+  });
+}
+
+// ---------- App Bootstrap ----------
+
+const TEST_LOGO_ASSETS: Record<string, { file: string; mime: string }> = {
+  aurora: { file: 'aurora_logo.jpg', mime: 'image/jpeg' },
+  images: { file: 'images.png', mime: 'image/png' },
+  rd_al_dia: { file: 'rd_al_dia.webp', mime: 'image/webp' },
+  symbols: { file: 'symbol-pictorial-logo-examples.webp', mime: 'image/webp' },
+  av: { file: 'av_28077.webp', mime: 'image/webp' },
+  brand_grid: { file: 'brand_grid.webp', mime: 'image/webp' },
+};
+
+function init(): void {
+  syncAllParameterInputsToDOM();
+  updateSplitVisuals(state.splitPercent);
+  updateZoomVisuals();
+  setViewMode('compare');
+  drawSourceCanvases();
+  setupStageInteractions();
+  setupDialogBehavior();
+  wireEvents();
+  const query = new URLSearchParams(window.location.search);
+  const presetParam = query.get('preset') as PresetId | null;
+  if (presetParam && STUDIO_PRESETS.some((p) => p.id === presetParam)) {
+    applyPreset(presetParam, false);
+  }
+  const testKey = query.get('test') ?? query.get('sample');
+  const testAsset = testKey ? TEST_LOGO_ASSETS[testKey] : undefined;
+  if (testAsset) {
+    void fetch(`/${testAsset.file}`)
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (blob) {
+          void loadImageFile(new File([blob], testAsset.file, { type: testAsset.mime }));
+        } else {
+          runVectorizationNow();
+        }
+      })
+      .catch(() => runVectorizationNow());
+    return;
+  }
+  runVectorizationNow();
+}
+
+init();

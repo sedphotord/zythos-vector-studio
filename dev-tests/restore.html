@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>restore debug</title>
+<style>body{margin:8px;background:#ddd;font:12px system-ui} canvas{display:block;background:#fff;image-rendering:pixelated}</style></head>
+<body><pre id="info"></pre><div id="out"></div>
+<script type="module">
+import { restoreLowResArtwork } from '../src/engine/lowResRestore.ts';
+const q = new URLSearchParams(location.search);
+const src = q.get('src') ?? ('./lowres/' + (q.get('img') ?? 'aurora_120') + '.jpg');
+const img = new Image(); img.src = src; await img.decode();
+const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+c.getContext('2d').drawImage(img, 0, 0);
+let r, best = Infinity;
+for (let k = 0; k < +(q.get('bench') ?? 1); k++) {
+  const t0 = performance.now();
+  r = restoreLowResArtwork(c, { maxColors: +(q.get('colors') ?? 12), monochrome: false });
+  best = Math.min(best, performance.now() - t0);
+}
+document.getElementById('info').textContent = JSON.stringify({ ms: Math.round(best), scale: r?.scale, n: r?.palette.length });
+let view = r.canvas;
+if (q.get('box')) {
+  const [x,y,w,h] = q.get('box').split(',').map(Number); const s = r.scale;
+  const z = +(q.get('zoom') ?? 3);
+  const v = document.createElement('canvas'); v.width = w*z; v.height = h*z*2+4;
+  const vc = v.getContext('2d'); vc.imageSmoothingEnabled = false;
+  vc.drawImage(r.canvas, x*s, y*s, w*s, h*s, 0, 0, w*z, h*z);
+  vc.drawImage(c, x, y, w, h, 0, h*z+4, w*z, h*z);
+  view = v;
+} else view.style.width = '780px';
+document.getElementById('out').append(view);
+window.__done = true;
+</script></body></html>
