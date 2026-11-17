@@ -119,9 +119,9 @@
             <span>Código SVG</span>
           </button>
 
-          <details class="download-control" id="download-control">
-            <summary class="btn btn-primary">Descarga <span aria-hidden="true">⌄</span></summary>
-            <div class="download-menu" role="group" aria-label="Formatos de descarga">
+          <div class="download-control">
+            <button type="button" class="btn btn-primary download-trigger" id="download-toggle" popovertarget="download-menu" aria-expanded="false" aria-controls="download-menu">Descarga <span aria-hidden="true">⌄</span></button>
+            <div class="download-menu" id="download-menu" popover="auto" role="group" aria-label="Formatos de descarga">
               <button type="button" id="export-svg-btn" data-export disabled><span>SVG</span><small>Vector editable</small></button>
               <button type="button" id="export-pdf-btn" data-export disabled><span>PDF</span><small>Documento vectorial</small></button>
               <button type="button" id="export-eps-btn" data-export disabled><span>EPS</span><small>Impresión y edición</small></button>
@@ -130,7 +130,7 @@
               <button type="button" id="export-dxf-btn" data-export disabled><span>DXF</span><small>Corte y CAD</small></button>
               <button type="button" id="export-png-btn" data-export disabled><span>PNG</span><small>Imagen de hasta 4×</small></button>
             </div>
-          </details>
+          </div>
         </div>
       </aside>
 

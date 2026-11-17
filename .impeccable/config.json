@@ -11,15 +11,6 @@
         ],
         "createdAt": "2026-11-15T22:08:32.958Z",
         "reason": "Verified both matches: the side-by-side viewer uses its background as a one-pixel divider, and the AI panel already applies 0.6rem of logical top padding."
-      },
-      {
-        "rule": "nested-cards",
-        "value": "*",
-        "files": [
-          "index.html"
-        ],
-        "createdAt": "2026-11-17T23:36:16.163Z",
-        "reason": "The summary is the requested Download dropdown trigger inside the sidebar. It is a native disclosure button, and the popup contains format actions."
       }
     ]
   }

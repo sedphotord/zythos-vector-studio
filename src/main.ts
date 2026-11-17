@@ -11,6 +11,7 @@ import {
   type VectorizationResult,
 } from './engine/vectorizer';
 import { vectorizeInBackground } from './engine/vectorizeClient';
+import { downloadPosition } from './downloadPosition';
 import {
   exportToDxf,
   exportToEps,
@@ -73,7 +74,8 @@ function getEl<T extends Element>(id: string): T {
 // DOM References
 const sampleButtonsContainer = getEl<HTMLDivElement>('sample-buttons');
 const fileInput = getEl<HTMLInputElement>('image-file-input');
-const downloadControl = getEl<HTMLDetailsElement>('download-control');
+const downloadMenu = getEl<HTMLDivElement>('download-menu');
+const downloadToggle = getEl<HTMLButtonElement>('download-toggle');
 const sidebarToggle = getEl<HTMLButtonElement>('sidebar-toggle');
 
 const comparisonStage = getEl<HTMLDivElement>('comparison-stage');
@@ -1312,20 +1314,37 @@ function wireEvents(): void {
   });
 
   // Exports
+  const positionDownloadMenu = () => {
+    if (!downloadMenu.matches(':popover-open')) return;
+    const anchor = downloadToggle.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const width = viewport?.width ?? window.innerWidth;
+    const height = viewport?.height ?? window.innerHeight;
+    const left = viewport?.offsetLeft ?? 0;
+    const top = viewport?.offsetTop ?? 0;
+    const gutter = 12;
+    downloadMenu.style.maxHeight = `${Math.max(0, height - gutter * 2)}px`;
+    downloadMenu.style.width = `${Math.min(252, Math.max(0, width - gutter * 2))}px`;
+    const menu = downloadMenu.getBoundingClientRect();
+    const position = downloadPosition(anchor, menu, { width, height, left, top });
+    downloadMenu.style.left = `${position.left}px`;
+    downloadMenu.style.top = `${position.top}px`;
+  };
   sidebarToggle.addEventListener('click', () => {
+    downloadMenu.hidePopover();
     sidebarToggle.setAttribute('aria-expanded', String(sidebarToggle.getAttribute('aria-expanded') !== 'true'));
   });
-  downloadControl.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('button[data-export]')) downloadControl.open = false;
+  downloadMenu.addEventListener('toggle', () => {
+    downloadToggle.setAttribute('aria-expanded', String(downloadMenu.matches(':popover-open')));
+    positionDownloadMenu();
   });
-  document.addEventListener('click', (event) => {
-    if (!downloadControl.contains(event.target as Node)) downloadControl.open = false;
+  downloadMenu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('button[data-export]')) downloadMenu.hidePopover();
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !downloadControl.open) return;
-    downloadControl.open = false;
-    downloadControl.querySelector('summary')?.focus();
-  });
+  window.addEventListener('resize', positionDownloadMenu);
+  window.addEventListener('scroll', positionDownloadMenu, true);
+  window.visualViewport?.addEventListener('resize', positionDownloadMenu);
+  window.visualViewport?.addEventListener('scroll', positionDownloadMenu);
   exportSvgBtn.addEventListener('click', exportSvgFile);
   exportPdfBtn.addEventListener('click', exportPdfFile);
   exportEpsBtn.addEventListener('click', exportEpsFile);

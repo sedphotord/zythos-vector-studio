@@ -1382,6 +1382,78 @@ function regularizeLabelsByLocalSupport(
   labels.set(nextLabels);
 }
 
+/** Preserve distinct solid fills in small, already-flat artwork. */
+function quantizeFlatArtwork(
+  rgba: Uint8ClampedArray, w: number, h: number,
+  transparentMask: Uint8Array, bgInfo: BackgroundInfo | null
+): QuantizedResult | null {
+  if (w * h > 1_000_000 || w < 8 || h < 8) return null;
+  const keyAt = (p: number) => (rgba[p * 4] << 16) | (rgba[p * 4 + 1] << 8) | rgba[p * 4 + 2];
+  const interiors = new Map<number, number>();
+  let flat = 0;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const p = y * w + x;
+      if (rgba[p * 4 + 3] !== 255) return null;
+      const color = keyAt(p);
+      if (keyAt(p - 1) !== color || keyAt(p + 1) !== color || keyAt(p - w) !== color || keyAt(p + w) !== color) continue;
+      interiors.set(color, (interiors.get(color) ?? 0) + 1);
+      flat++;
+    }
+  }
+  if (flat < w * h * 0.82) return null;
+  const colors = [...interiors].filter(([, count]) => count >= 8).sort((a, b) => b[1] - a[1]);
+  if (colors.length < 2 || colors.length > 24) return null;
+  const keys = new Map(colors.map(([color], index) => [color, index]));
+  const palette: [number, number, number][] = colors.map(([color]) => [color >> 16, (color >> 8) & 255, color & 255]);
+  const labels = new Int32Array(w * h);
+  let foreground = 0, supported = 0;
+  for (let p = 0; p < labels.length; p++) {
+    if (rgba[p * 4 + 3] !== 255) return null;
+    const key = keyAt(p);
+    const exact = keys.get(key);
+    if (key !== colors[0][0]) {
+      foreground++;
+      if (exact !== undefined) supported++;
+    }
+    if (exact !== undefined) { labels[p] = exact; continue; }
+    let best = 0, difference = Infinity;
+    for (let c = 0; c < palette.length; c++) {
+      const rgb = palette[c], i = p * 4;
+      const distance = (rgba[i] - rgb[0]) ** 2 + (rgba[i + 1] - rgb[1]) ** 2 + (rgba[i + 2] - rgb[2]) ** 2;
+      if (distance < difference) { difference = distance; best = c; }
+    }
+    labels[p] = best;
+  }
+  if (supported < foreground * 0.82) return null;
+  // The exterior background is removed by connectivity. Identical colors in
+  // enclosed rings or lettering remain separate, intentional fills.
+  transparentMask.fill(0);
+  if (bgInfo) {
+    const background = palette.findIndex(rgb => rgb.every((channel, i) => Math.abs(channel - bgInfo.rgb[i]) <= 3));
+    if (background >= 0) {
+      const queue = new Int32Array(labels.length);
+      let head = 0, size = 0;
+      const visit = (p: number) => {
+        if (labels[p] !== background) return;
+        labels[p] = -1;
+        transparentMask[p] = 1;
+        queue[size++] = p;
+      };
+      for (let x = 0; x < w; x++) { visit(x); visit((h - 1) * w + x); }
+      for (let y = 1; y < h - 1; y++) { visit(y * w); visit(y * w + w - 1); }
+      while (head < size) {
+        const p = queue[head++], x = p % w;
+        if (x > 0) visit(p - 1);
+        if (x < w - 1) visit(p + 1);
+        if (p >= w) visit(p - w);
+        if (p < labels.length - w) visit(p + w);
+      }
+    }
+  }
+  return { labels, palette };
+}
+
 function quantizeColors(
   rgba: Uint8ClampedArray,
   w: number,
@@ -1390,6 +1462,10 @@ function quantizeColors(
   params: VectorizerParams,
   bgInfo: BackgroundInfo | null = null
 ): QuantizedResult {
+  if (!params.monochromeMode && params.colorCount === 0 && params.preBlur === 0) {
+    const flat = quantizeFlatArtwork(rgba, w, h, transparentMask, bgInfo);
+    if (flat) return flat;
+  }
   const totalPixels = w * h;
   const opaqueIndices: number[] = [];
   for (let i = 0; i < totalPixels; i++) {
