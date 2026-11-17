@@ -264,32 +264,11 @@
     flex-shrink: 0;
   }
 
-  .brand-name-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
   .brand-name {
     font-size: 1.125rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink-primary);
-  }
-
-  .brand-badge {
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.15rem 0.5rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--brand-tint-subtle);
-    color: var(--brand-color);
-    border: 1px solid rgba(0, 102, 204, 0.25);
-  }
-
-  .brand-tagline {
-    font-size: 0.78rem;
-    color: var(--ink-secondary);
   }
 
   .samples-nav {
@@ -1030,7 +1009,7 @@
   }
 
   .preset-desc {
-    font-size: 0.71rem;
+    font-size: 0.75rem;
     color: var(--ink-secondary);
   }
 
@@ -1256,14 +1235,14 @@
   }
 
   .ai-sr-label {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     color: var(--ink-secondary);
     font-weight: 500;
   }
 
   .apple-select {
     font-family: inherit;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 500;
     color: var(--ink-primary);
     background-color: var(--surface-elevated);
@@ -1281,7 +1260,7 @@
 
   .ai-sr-status {
     margin: 0;
-    font-size: 0.71rem;
+    font-size: 0.75rem;
     color: var(--ink-secondary);
     font-variant-numeric: tabular-nums;
   }

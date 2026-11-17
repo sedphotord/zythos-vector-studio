@@ -155,7 +155,8 @@ const copyCodeBtn = getEl<HTMLButtonElement>('copy-code-btn');
 const copyStatusMsg = getEl<HTMLDivElement>('copy-status-msg');
 
 // Initial Preset
-const defaultPreset = STUDIO_PRESETS.find((p) => p.id === 'logo') ?? STUDIO_PRESETS[0];
+const defaultSample = SAMPLE_ARTWORKS.find((sample) => sample.id === 'hummingbird')!;
+const defaultPreset = STUDIO_PRESETS.find((preset) => preset.id === defaultSample.recommendedPreset)!;
 
 const state: AppState = {
   sourceName: 'colibri-prisma',
@@ -1345,6 +1346,7 @@ function init(): void {
   const testKey = query.get('test') ?? query.get('sample');
   const testAsset = testKey ? TEST_LOGO_ASSETS[testKey] : undefined;
   if (testAsset) {
+    if (!presetParam) applyPreset('logo', false);
     void fetch(`/${testAsset.file}`)
       .then((res) => (res.ok ? res.blob() : null))
       .then((blob) => {

@@ -94,7 +94,7 @@ export function exportToEps(result: VectorizationResult): string {
 
   const header = [
     '%!PS-Adobe-3.0 EPSF-3.0',
-    '%%Creator: Zythos Vector Studio',
+    '%%Creator: Zythos',
     '%%Title: Zythos Vector Output',
     `%%BoundingBox: 0 0 ${Math.ceil(width)} ${Math.ceil(height)}`,
     `%%HiResBoundingBox: 0 0 ${fmtNum(width)} ${fmtNum(height)}`,

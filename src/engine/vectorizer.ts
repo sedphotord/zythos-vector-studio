@@ -3356,7 +3356,7 @@ export function buildSvgDocument(
     })
     .join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Imagen vectorizada con Zythos Vector Studio">\n${pathElements}\n</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Imagen vectorizada con Zythos">\n${pathElements}\n</svg>`;
 }
 
 export function buildReactComponentCode(
