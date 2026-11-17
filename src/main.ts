@@ -73,7 +73,8 @@ function getEl<T extends Element>(id: string): T {
 // DOM References
 const sampleButtonsContainer = getEl<HTMLDivElement>('sample-buttons');
 const fileInput = getEl<HTMLInputElement>('image-file-input');
-const headerDownloadBtn = getEl<HTMLButtonElement>('header-download-svg');
+const downloadControl = getEl<HTMLDetailsElement>('download-control');
+const sidebarToggle = getEl<HTMLButtonElement>('sidebar-toggle');
 
 const comparisonStage = getEl<HTMLDivElement>('comparison-stage');
 const singleViewport = getEl<HTMLDivElement>('single-viewport');
@@ -145,6 +146,8 @@ const exportPdfBtn = getEl<HTMLButtonElement>('export-pdf-btn');
 const exportEpsBtn = getEl<HTMLButtonElement>('export-eps-btn');
 const exportDxfBtn = getEl<HTMLButtonElement>('export-dxf-btn');
 const exportPngBtn = getEl<HTMLButtonElement>('export-png-btn');
+const exportIllustratorBtn = getEl<HTMLButtonElement>('export-illustrator-btn');
+const exportCorelBtn = getEl<HTMLButtonElement>('export-corel-btn');
 
 // Dialog DOM
 const svgCodeDialog = getEl<HTMLDialogElement>('svg-code-dialog');
@@ -468,6 +471,7 @@ function scheduleVisibleWireframeNodes(): void {
 }
 
 function renderSvgAndTelemetry(res: VectorizationResult): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-export]').forEach(button => { button.disabled = false; });
   svgRenderContainer.innerHTML = res.svgString;
   sbsSvgContainer.innerHTML = res.svgString;
   renderWireframeOverlay(res);
@@ -1308,11 +1312,26 @@ function wireEvents(): void {
   });
 
   // Exports
-  headerDownloadBtn.addEventListener('click', exportSvgFile);
+  sidebarToggle.addEventListener('click', () => {
+    sidebarToggle.setAttribute('aria-expanded', String(sidebarToggle.getAttribute('aria-expanded') !== 'true'));
+  });
+  downloadControl.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('button[data-export]')) downloadControl.open = false;
+  });
+  document.addEventListener('click', (event) => {
+    if (!downloadControl.contains(event.target as Node)) downloadControl.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !downloadControl.open) return;
+    downloadControl.open = false;
+    downloadControl.querySelector('summary')?.focus();
+  });
   exportSvgBtn.addEventListener('click', exportSvgFile);
   exportPdfBtn.addEventListener('click', exportPdfFile);
   exportEpsBtn.addEventListener('click', exportEpsFile);
   exportDxfBtn.addEventListener('click', exportDxfFile);
+  exportIllustratorBtn.addEventListener('click', exportPdfFile);
+  exportCorelBtn.addEventListener('click', exportSvgFile);
   exportPngBtn.addEventListener('click', () => {
     void exportPng4xFile();
   });

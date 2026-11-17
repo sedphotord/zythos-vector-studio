@@ -43,7 +43,7 @@
   <body>
     <div class="app-shell">
       <!-- Header Minimalista Cupertino Studio -->
-      <header class="studio-header">
+      <aside class="studio-header" aria-label="Menú principal">
         <div class="brand-cluster">
           <div class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
@@ -61,8 +61,9 @@
           </div>
           <h1 class="brand-name">Zythos</h1>
         </div>
+        <button type="button" id="sidebar-toggle" class="btn btn-secondary sidebar-toggle" aria-expanded="false" aria-controls="sample-buttons sidebar-actions">Menú</button>
 
-        <nav class="samples-nav" aria-label="Muestras de estudio integradas">
+        <nav class="samples-nav" aria-label="Muestras">
           <span class="samples-label">Muestras:</span>
           <div class="samples-pill-group" id="sample-buttons">
             <button type="button" class="sample-chip is-active" data-sample="hummingbird">
@@ -80,7 +81,7 @@
           </div>
         </nav>
 
-        <div class="header-actions">
+        <div class="header-actions" id="sidebar-actions">
           <label for="image-file-input" class="btn btn-secondary file-upload-trigger">
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
               <path
@@ -91,7 +92,7 @@
                 stroke-linejoin="round"
               />
             </svg>
-            <span>Subir PNG/JPG/GIF/WebP</span>
+            <span>Subir imagen</span>
           </label>
           <input
             type="file"
@@ -118,20 +119,20 @@
             <span>Código SVG</span>
           </button>
 
-          <button type="button" id="header-download-svg" class="btn btn-primary">
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-              <path
-                d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 13.5V15C4 15.8284 4.67157 16.5 5.5 16.5H14.5C15.3284 16.5 16 15.8284 16 15V13.5"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span>Descargar SVG</span>
-          </button>
+          <details class="download-control" id="download-control">
+            <summary class="btn btn-primary">Descarga <span aria-hidden="true">⌄</span></summary>
+            <div class="download-menu" role="group" aria-label="Formatos de descarga">
+              <button type="button" id="export-svg-btn" data-export disabled><span>SVG</span><small>Vector editable</small></button>
+              <button type="button" id="export-pdf-btn" data-export disabled><span>PDF</span><small>Documento vectorial</small></button>
+              <button type="button" id="export-eps-btn" data-export disabled><span>EPS</span><small>Impresión y edición</small></button>
+              <button type="button" id="export-illustrator-btn" data-export disabled><span>Adobe Illustrator</span><small>PDF vectorial</small></button>
+              <button type="button" id="export-corel-btn" data-export disabled><span>CorelDRAW</span><small>SVG editable</small></button>
+              <button type="button" id="export-dxf-btn" data-export disabled><span>DXF</span><small>Corte y CAD</small></button>
+              <button type="button" id="export-png-btn" data-export disabled><span>PNG</span><small>Imagen de hasta 4×</small></button>
+            </div>
+          </details>
         </div>
-      </header>
+      </aside>
 
       <!-- Espacio de Trabajo Principal -->
       <main class="studio-workspace">
@@ -351,6 +352,51 @@
 
         <!-- Columna Derecha: Inspector de Precisión -->
         <aside class="inspector-panel" aria-label="Inspector de parámetros de vectorización">
+          <!-- Sección 3: Fondo y Geometría -->
+          <section class="inspector-section">
+            <div class="section-header">
+              <h2 class="section-title">Fondo y Renderizado</h2>
+            </div>
+
+            <form class="toggles-form" onsubmit="return false;">
+              <label for="opt-remove-bg" class="checkbox-row">
+                <input type="checkbox" id="opt-remove-bg" class="visually-hidden" />
+                <span>Sin fondo (eliminar fondo exterior)</span>
+              </label>
+
+              <label for="opt-anti-gap" class="checkbox-row">
+                <input type="checkbox" id="opt-anti-gap" class="visually-hidden" checked />
+                <span>Unión sin costuras entre capas (Anti-gap)</span>
+              </label>
+
+              <label for="opt-checkerboard" class="checkbox-row">
+                <input type="checkbox" id="opt-checkerboard" class="visually-hidden" checked />
+                <span>Mostrar damero de transparencia</span>
+              </label>
+
+              <label for="opt-ai-upscale" class="checkbox-row">
+                <input type="checkbox" id="opt-ai-upscale" class="visually-hidden" checked />
+                <span>Super-Resolución IA local (ESRGAN)</span>
+              </label>
+            </form>
+
+            <div class="ai-sr-controls" id="ai-sr-controls">
+              <div class="ai-sr-row">
+                <label for="param-ai-model" class="ai-sr-label">Modelo neuronal local</label>
+                <select id="param-ai-model" class="apple-select">
+                  <option value="auto" selected>Auto (Restauración low-res)</option>
+                  <option value="coverage">Bordes de logo (48–80 px)</option>
+                  <option value="slim-2x">Slim 2× (Rápido)</option>
+                  <option value="medium-2x">Medium 2× (Detalle)</option>
+                  <option value="slim-4x">Slim 4× (Micro-logo)</option>
+                </select>
+              </div>
+              <p id="ai-sr-status" class="ai-sr-status" aria-live="polite">
+                En espera · Muestra vectorial nativa
+              </p>
+            </div>
+          </section>
+
           <!-- Sección 1: Presets de Estudio -->
           <section class="inspector-section">
             <div class="section-header">
@@ -495,51 +541,6 @@
             </div>
           </section>
 
-          <!-- Sección 3: Fondo y Geometría -->
-          <section class="inspector-section">
-            <div class="section-header">
-              <h2 class="section-title">Fondo y Renderizado</h2>
-            </div>
-
-            <form class="toggles-form" onsubmit="return false;">
-              <label for="opt-remove-bg" class="checkbox-row">
-                <input type="checkbox" id="opt-remove-bg" class="visually-hidden" />
-                <span>Sin fondo (eliminar fondo exterior)</span>
-              </label>
-
-              <label for="opt-anti-gap" class="checkbox-row">
-                <input type="checkbox" id="opt-anti-gap" class="visually-hidden" checked />
-                <span>Unión sin costuras entre capas (Anti-gap)</span>
-              </label>
-
-              <label for="opt-checkerboard" class="checkbox-row">
-                <input type="checkbox" id="opt-checkerboard" class="visually-hidden" checked />
-                <span>Mostrar damero de transparencia</span>
-              </label>
-
-              <label for="opt-ai-upscale" class="checkbox-row">
-                <input type="checkbox" id="opt-ai-upscale" class="visually-hidden" checked />
-                <span>Super-Resolución IA local (ESRGAN)</span>
-              </label>
-            </form>
-
-            <div class="ai-sr-controls" id="ai-sr-controls">
-              <div class="ai-sr-row">
-                <label for="param-ai-model" class="ai-sr-label">Modelo neuronal local</label>
-                <select id="param-ai-model" class="apple-select">
-                  <option value="auto" selected>Auto (Restauración low-res)</option>
-                  <option value="coverage">Bordes de logo (48–80 px)</option>
-                  <option value="slim-2x">Slim 2× (Rápido)</option>
-                  <option value="medium-2x">Medium 2× (Detalle)</option>
-                  <option value="slim-4x">Slim 4× (Micro-logo)</option>
-                </select>
-              </div>
-              <p id="ai-sr-status" class="ai-sr-status" aria-live="polite">
-                En espera · Muestra vectorial nativa
-              </p>
-            </div>
-          </section>
-
           <!-- Sección 4: Paleta Vectorial Editable en Vivo -->
           <section class="inspector-section">
             <div class="section-header">
@@ -551,40 +552,6 @@
             <ul id="palette-list" class="palette-list" aria-live="polite"></ul>
           </section>
 
-          <!-- Sección 5: Exportación Multi-Formato Lista para Imprimir -->
-          <section class="inspector-section export-section">
-            <div class="section-header">
-              <h2 class="section-title">Exportación Lista para Imprimir</h2>
-              <span class="section-meta">Vector puro</span>
-            </div>
-            <div class="export-formats-grid">
-              <button type="button" id="export-svg-btn" class="btn btn-primary">
-                .SVG
-              </button>
-              <button type="button" id="export-pdf-btn" class="btn btn-secondary">
-                .PDF
-              </button>
-              <button type="button" id="export-eps-btn" class="btn btn-secondary">
-                .EPS
-              </button>
-              <button type="button" id="export-dxf-btn" class="btn btn-secondary">
-                .DXF
-              </button>
-            </div>
-            <div class="export-buttons-grid">
-              <button type="button" id="export-png-btn" class="btn btn-subtle btn-full">
-                Descargar .PNG Ultra HD (4×)
-              </button>
-              <button
-                type="button"
-                class="btn btn-subtle btn-full"
-                commandfor="svg-code-dialog"
-                command="show-modal"
-              >
-                Inspeccionar Código SVG / React
-              </button>
-            </div>
-          </section>
         </aside>
       </main>
     </div>
