@@ -76,7 +76,6 @@ const sampleButtonsContainer = getEl<HTMLDivElement>('sample-buttons');
 const fileInput = getEl<HTMLInputElement>('image-file-input');
 const downloadMenu = getEl<HTMLDivElement>('download-menu');
 const downloadToggle = getEl<HTMLButtonElement>('download-toggle');
-const sidebarToggle = getEl<HTMLButtonElement>('sidebar-toggle');
 
 const comparisonStage = getEl<HTMLDivElement>('comparison-stage');
 const singleViewport = getEl<HTMLDivElement>('single-viewport');
@@ -1330,10 +1329,6 @@ function wireEvents(): void {
     downloadMenu.style.left = `${position.left}px`;
     downloadMenu.style.top = `${position.top}px`;
   };
-  sidebarToggle.addEventListener('click', () => {
-    downloadMenu.hidePopover();
-    sidebarToggle.setAttribute('aria-expanded', String(sidebarToggle.getAttribute('aria-expanded') !== 'true'));
-  });
   downloadMenu.addEventListener('toggle', () => {
     downloadToggle.setAttribute('aria-expanded', String(downloadMenu.matches(':popover-open')));
     positionDownloadMenu();

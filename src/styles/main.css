@@ -329,8 +329,6 @@
     gap: 0.5rem;
   }
 
-  .sidebar-toggle { display: none; }
-
   .download-control { position: relative; }
 
   .download-trigger {
@@ -386,16 +384,13 @@
     .app-shell { grid-template-columns: minmax(0, 1fr); padding: 0.75rem; }
     .studio-header {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
       position: static;
       gap: 1rem;
       align-items: center;
     }
-    .sidebar-toggle { display: inline-flex; }
     .studio-header .samples-nav,
     .studio-header .header-actions { grid-column: 1 / -1; }
-    .studio-header:has(.sidebar-toggle[aria-expanded="false"]) .samples-nav,
-    .studio-header:has(.sidebar-toggle[aria-expanded="false"]) .header-actions { display: none; }
   }
 
   /* ---------- Buttons ---------- */
