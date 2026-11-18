@@ -626,6 +626,41 @@ function updateAiIdleStatus(): void {
 }
 
 let vectorizeToken = 0;
+let imageLoadToken = 0;
+let sourceDecodePending = false;
+
+function beginSourceLoad(message: string): number {
+  const token = ++imageLoadToken;
+  ++vectorizeToken; // A previous image must never render during the new decode.
+  cancelActiveAiRun();
+  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  sourceDecodePending = true;
+  state.result = null;
+  state.aiCache = null;
+  state.paletteCustomized = false;
+  svgRenderContainer.replaceChildren();
+  sbsSvgContainer.replaceChildren();
+  wireframeOverlay.replaceChildren();
+  paletteList.replaceChildren();
+  codePreviewContent.textContent = '';
+  resetPaletteBtn.hidden = true;
+  for (const stat of [statDimensions, statColors, statCircles, statShapes, statLines,
+    statCorners, statCurves, statPaths, statSize]) stat.textContent = '—';
+  document.querySelectorAll<HTMLButtonElement>('[data-export]').forEach(button => { button.disabled = true; });
+  comparisonStage.dataset.sourceState = 'loading';
+  comparisonStage.setAttribute('aria-busy', 'true');
+  processingText.textContent = message;
+  processingBadge.hidden = false;
+  return token;
+}
+
+function showSourceError(message: string, decodeFailed = false): void {
+  sourceDecodePending = decodeFailed;
+  comparisonStage.dataset.sourceState = 'error';
+  comparisonStage.setAttribute('aria-busy', 'false');
+  processingText.textContent = message;
+  processingBadge.hidden = false;
+}
 
 /**
  * Vectorizes in a Web Worker so the UI never freezes; the processing badge stays visible
@@ -652,12 +687,13 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
           : 'Motor geométrico · El modelo requiere un logo oscuro sobre blanco, cuadrado, de 48–80 px y sin suavizado previo';
       }
       processingBadge.hidden = true;
+      comparisonStage.dataset.sourceState = 'ready';
+      comparisonStage.setAttribute('aria-busy', 'false');
     })
     .catch((err) => {
       if (token !== vectorizeToken) return;
       console.error('Error al vectorizar:', err);
-      processingText.textContent = 'Error al vectorizar';
-      processingBadge.hidden = true;
+      showSourceError('No se pudo vectorizar la imagen. Prueba otra imagen o ajusta las opciones.');
     });
 }
 
@@ -720,6 +756,7 @@ async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> 
 }
 
 function scheduleVectorization(): void {
+  if (sourceDecodePending) return;
   if (rafId !== null) return;
   processingBadge.hidden = false;
   rafId = window.requestAnimationFrame(() => {
@@ -729,6 +766,7 @@ function scheduleVectorization(): void {
 }
 
 function runVectorizationNow(): void {
+  if (sourceDecodePending) return;
   const targetVariant = resolveTargetAiVariant();
   if (!targetVariant) {
     cancelActiveAiRun();
@@ -754,7 +792,7 @@ function runVectorizationNow(): void {
 // ---------- Image Loading (Samples, File Upload, Drag & Drop, Paste) ----------
 
 function loadSample(sampleId: string): void {
-  cancelActiveAiRun();
+  beginSourceLoad('Preparando muestra…');
   const sampleMeta = SAMPLE_ARTWORKS.find((s) => s.id === sampleId);
   state.sourceName = sampleId;
   state.sourceCanvas = generateSampleRaster(sampleId);
@@ -775,17 +813,20 @@ function loadSample(sampleId: string): void {
 
   updateZoomVisuals();
   drawSourceCanvases();
+  sourceDecodePending = false;
   runVectorizationNow();
 }
 
 async function loadImageFile(file: File): Promise<void> {
   if (!file.type.startsWith('image/')) return;
+  const loadToken = beginSourceLoad('Cargando imagen…');
   const url = URL.createObjectURL(file);
 
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
+    if (loadToken !== imageLoadToken) return;
 
     const scale = artworkWorkingScale(img.naturalWidth, img.naturalHeight);
     const targetW = Math.max(16, Math.round((img.naturalWidth || 512) * scale));
@@ -795,7 +836,7 @@ async function loadImageFile(file: File): Promise<void> {
     canvas.width = targetW;
     canvas.height = targetH;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) throw new Error('No se pudo preparar la imagen');
     ctx.imageSmoothingQuality = 'high';
 
     ctx.drawImage(img, 0, 0, targetW, targetH);
@@ -816,7 +857,12 @@ async function loadImageFile(file: File): Promise<void> {
 
     updateZoomVisuals();
     drawSourceCanvases();
+    sourceDecodePending = false;
     runVectorizationNow();
+  } catch (error) {
+    if (loadToken !== imageLoadToken) return;
+    console.error('Error al cargar la imagen:', error);
+    showSourceError('No se pudo abrir la imagen. Prueba otro archivo.', true);
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -1363,6 +1409,8 @@ const TEST_LOGO_ASSETS: Record<string, { file: string; mime: string }> = {
 };
 
 function init(): void {
+  beginSourceLoad('Preparando muestra…');
+  sourceDecodePending = false;
   syncAllParameterInputsToDOM();
   updateSplitVisuals(state.splitPercent);
   updateZoomVisuals();

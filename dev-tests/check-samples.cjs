@@ -27,7 +27,7 @@ const { exportToPdf, exportToEps, exportToDxf, exportToSvg } = load('src/engine/
 const outputDir = resolve(process.argv[2] || join(tmpdir(), 'zythos-verification'));
 fs.mkdirSync(outputDir, { recursive: true });
 const landmarks = {
-  hummingbird: [[375, 144], [322, 155]],
+  hummingbird: [[375, 144], [322, 155], [312, 155]],
   cupertino: [[256, 212], [256, 256], [376, 136]],
   botanical: [[182, 178], [168, 248], [186, 318], [330, 178], [344, 248], [326, 318], [256, 60]],
   badge: [[205, 200], [256, 125], [256, 160]],
@@ -76,6 +76,26 @@ for (const [row, sample] of SAMPLE_ARTWORKS.entries()) {
         sample.id + ' lost a detail at ' + x + ',' + y);
     }
   }
+  // Exercise the checkbox's opposite state as well as the recommended preset.
+  // This catches pale retained fills stealing the dark beak/pupil when removing white.
+  const alternate = vectorizeSourceCanvas(source, { presetId: params.id, ...params.params,
+    removeBg: !params.params.removeBg });
+  const alternatePixels = new Resvg(alternate.svgString, { background: 'white' }).render().pixels;
+  const alternateAlpha = new Resvg(alternate.svgString).render().pixels[3];
+  if (sample.id === 'hummingbird') {
+    const transparent = new Resvg(alternate.svgString).render().pixels;
+    assert.equal(transparent[(155 * 512 + 312) * 4 + 3], 255, 'background removal erased the white eye ring');
+  }
+  assert.equal(alternateAlpha, params.params.removeBg ? 255 : 0, sample.id + ' has incorrect exterior transparency');
+  let alternateError = 0;
+  for (let p = 0; p < alternatePixels.length; p += 4)
+    for (let c = 0; c < 3; c++) alternateError += Math.abs(expected[p + c] - alternatePixels[p + c]);
+  assert.ok(alternateError / (512 * 512 * 3) < 1, sample.id + ' changed when toggling background removal');
+  for (const [x, y] of landmarks[sample.id]) {
+    const p = (y * 512 + x) * 4;
+    for (let c = 0; c < 3; c++) assert.ok(Math.abs(expected[p + c] - alternatePixels[p + c]) < 15,
+      sample.id + ' lost a detail when toggling background removal at ' + x + ',' + y);
+  }
   const vector = createCanvas(512, 512);
   vector.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(actual), 512, 512), 0, 0);
   const y = row * 276;
@@ -87,6 +107,24 @@ for (const [row, sample] of SAMPLE_ARTWORKS.entries()) {
   console.log(sample.id + ' preserved its details, MAE ' + mae.toFixed(3));
 }
 fs.writeFileSync(join(outputDir, 'samples-verified.png'), proofs.toBuffer('image/png'));
+
+// Uploaded illustrations also take the restoration path, unlike native 512px samples.
+for (const size of [256, 768, 960]) {
+  const input = createCanvas(size, size);
+  input.getContext('2d').drawImage(generateSampleRaster('hummingbird'), 0, 0, size, size);
+  const params = STUDIO_PRESETS.find(preset => preset.id === 'illustration');
+  const result = vectorizeSourceCanvas(input, { presetId: params.id, ...params.params, removeBg: true });
+  const rendered = new Resvg(result.svgString, { fitTo: { mode: 'width', value: 512 } }).render();
+  const rgba = (x, y) => [...rendered.pixels.slice((y * 512 + x) * 4, (y * 512 + x) * 4 + 4)];
+  assert.equal(rgba(0, 0)[3], 0);
+  for (const [x, y] of [[375, 144], [322, 155]]) {
+    const ink = rgba(x, y);
+    assert.ok(Math.max(...ink.slice(0, 3)) < 70 && ink[3] === 255, `restored ${size}px illustration lost dark detail`);
+  }
+  const iris = rgba(312, 155);
+  assert.ok(Math.min(...iris.slice(0, 3)) > 240 && iris[3] === 255, `restored ${size}px illustration lost its white eye ring`);
+  console.log(`Background removal preserved beak, pupil and white eye ring at ${size}px.`);
+}
 
 let placements = 0;
 for (const [width, height] of [[320, 480], [390, 844], [667, 320], [1024, 600], [1440, 900]]) {

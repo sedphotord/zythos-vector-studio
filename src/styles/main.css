@@ -901,11 +901,67 @@
     display: none;
   }
 
-  .processing-dot {
-    inline-size: 0.5rem;
-    block-size: 0.5rem;
+  .processing-spinner {
+    appearance: none;
+    flex: 0 0 auto;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
     border-radius: 50%;
-    background-color: #30d158;
+    background: transparent;
+    animation: processing-spin 1s linear infinite;
+  }
+
+  .processing-spinner::-webkit-progress-bar { display: none; }
+  .processing-spinner::-webkit-progress-value { display: none; }
+  .processing-spinner::-moz-progress-bar { background: transparent; }
+
+  @keyframes processing-spin {
+    to { transform: rotate(1turn); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .processing-spinner { animation-duration: 6s; }
+  }
+
+  .comparison-stage[data-source-state="loading"],
+  .comparison-stage[data-source-state="error"] {
+    background: var(--surface-elevated);
+  }
+
+  .comparison-stage[data-source-state="loading"] > .stage-viewport,
+  .comparison-stage[data-source-state="loading"] > .side-by-side-viewport,
+  .comparison-stage[data-source-state="error"] > .stage-viewport,
+  .comparison-stage[data-source-state="error"] > .side-by-side-viewport {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .comparison-stage[data-source-state="loading"] .processing-pill,
+  .comparison-stage[data-source-state="error"] .processing-pill {
+    inset: 0;
+    transform: none;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .comparison-stage[data-source-state="loading"] .processing-spinner {
+    inline-size: 2rem;
+    block-size: 2rem;
+    color: var(--brand-color);
+  }
+
+  .comparison-stage[data-source-state="error"] .processing-spinner {
+    display: none;
   }
 
   /* ---------- Accessible Split Control Bar ---------- */

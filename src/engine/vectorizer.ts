@@ -361,7 +361,8 @@ function detectAndRemoveBackground(
   rgba: Uint8ClampedArray,
   w: number,
   h: number,
-  transparentMask: Uint8Array
+  transparentMask: Uint8Array,
+  preserveInteriorFills = false
 ): BackgroundInfo | null {
   // Restored / flat artwork repeats few RGB values: memoize the OKLab conversion
   const labCache = new Map<number, OklabColor>();
@@ -489,6 +490,11 @@ function detectAndRemoveBackground(
     }
   }
 
+  if (preserveInteriorFills) {
+    // Illustration whites (eyes, highlights) are paint, not logo counters.
+    // The exterior flood above is the only background removal in this mode.
+    return { lab: bgLab, rgb: [bgR, bgG, bgB], hasChromaticLayers };
+  }
   if (!hasChromaticLayers) {
     // In achromatic/monochrome artwork on a solid background, any enclosed counter (O, R, A, e, B)
     // matching the background color is background space.
@@ -1583,12 +1589,19 @@ function quantizeColors(
     if (isAchromaticWithBg && bgLab && oklabDistSq(lab, bgLab) <= 0.32 * 0.32) {
       continue;
     }
-    if (bgLab && oklabDistSq(lab, bgLab) <= 0.055 * 0.055) {
-      continue;
-    }
-
     const x = p % w;
     const y = (p - x) / w;
+    if (bgLab && oklabDistSq(lab, bgLab) <= 0.055 * 0.055) {
+      // A pale retained region is not an exterior antialias fringe. Excluding
+      // its ink from the palette can make local neutral-stroke protection assign
+      // that entire region to a dark centroid, washing out small dark details.
+      const hasFlatInterior = bgInfo && a >= 230 && x > 0 && x + 1 < w && y > 0 && y + 1 < h &&
+        (params.presetId === 'illustration' ||
+          Math.max(Math.abs(r - bgInfo.rgb[0]), Math.abs(g - bgInfo.rgb[1]), Math.abs(b - bgInfo.rgb[2])) >= 10) &&
+        [p - 1, p + 1, p - w, p + w].every(n => !transparentMask[n] &&
+          Math.abs(rgba[n * 4] - r) + Math.abs(rgba[n * 4 + 1] - g) + Math.abs(rgba[n * 4 + 2] - b) <= 6);
+      if (!hasFlatInterior) continue;
+    }
     if (a >= 230 && x > 1 && x < w - 2 && y > 1 && y < h - 2) {
       const iL = (p - 1) * 4;
       const iR = (p + 1) * 4;
@@ -3524,14 +3537,15 @@ function labelsFromRestoration(
   restoredLabels: Int32Array,
   restoredPalette: [number, number, number][],
   transparentMask: Uint8Array,
-  bgInfo: BackgroundInfo | null
+  bgInfo: BackgroundInfo | null,
+  preserveInteriorFills = false
 ): QuantizedResult {
   const total = restoredLabels.length;
   const labels = new Int32Array(total);
   const used = new Int32Array(restoredPalette.length);
   // Palette entries matching the removed background become transparent (enclosed counters too)
   const isBg = restoredPalette.map(
-    ([r, g, b]) => bgInfo !== null && oklabDistSq(rgbToOklab(r, g, b), bgInfo.lab) <= 0.03 * 0.03
+    ([r, g, b]) => !preserveInteriorFills && bgInfo !== null && oklabDistSq(rgbToOklab(r, g, b), bgInfo.lab) <= 0.03 * 0.03
   );
   for (let i = 0; i < total; i++) {
     const raw = restoredLabels[i];
@@ -3677,7 +3691,7 @@ export function vectorizeSourceCanvas(
 
     let bgInfo: BackgroundInfo | null = null;
     if (params.removeBg) {
-      bgInfo = detectAndRemoveBackground(smoothed, procW, procH, transparentMask);
+      bgInfo = detectAndRemoveBackground(smoothed, procW, procH, transparentMask, params.presetId === 'illustration');
     }
 
     // Stage 2: OKLab Quantization + Edge De-Aliasing + Sandwiched Ribbon Pruning + Despeckle
@@ -3685,7 +3699,7 @@ export function vectorizeSourceCanvas(
     const usesRestoredLabels =
       restored !== null && restored.canvas.width === procW && restored.canvas.height === procH;
     const { labels, palette } = usesRestoredLabels
-      ? labelsFromRestoration(restored.labels, restored.palette, transparentMask, bgInfo)
+      ? labelsFromRestoration(restored.labels, restored.palette, transparentMask, bgInfo, params.presetId === 'illustration')
       : quantizeColors(smoothed, procW, procH, transparentMask, params, bgInfo);
     // A palette swatch can be a real color in one logo and an edge blend in another.
     // Resolve those cases locally and recover coverage from the original working samples.
