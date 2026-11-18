@@ -29,20 +29,24 @@ La eliminación del fondo blanco de Samsung es intencional. La queja del usuario
 | Sistema y terminal usados | Windows, PowerShell |
 | Repositorio privado | `https://github.com/sedphotord/zythos-vector-studio` |
 | Rama | `main` |
-| Último commit de implementación verificado | `aae69fe348d555a900fc6aee8153c28ca35eb8fe` |
+| Último commit de implementación verificado | `1d12fd578c28caeccf517e57182ac5bb5920d274` |
 | Commit de la auditoría geométrica anterior | `8aa04b9cf0917e9fb04c93447d897db0eeb6bbf9` |
 | Producción | `https://zythos.vercel.app` |
 | Equipo Vercel | `willksoft` / WillkSoft |
 | Proyecto Vercel | `zythos-vector-studio` |
 | ID del proyecto | `prj_YDaTtzX3z9bH885wKz52FL7wJE9k` |
 | ID del equipo | `team_eKsWFs5njxrH6T1PlAVHwQlp` |
-| Último despliegue verificado | `dpl_GZ3HaNhY8oJYsCRCSaQ9LZ6z54wF` |
-| URL del último despliegue | `https://zythos-vector-studio-o4uqdwuw5-willksoft.vercel.app` |
-| Ejecución de pruebas del último cambio funcional | `https://github.com/sedphotord/zythos-vector-studio/actions/runs/44219712588` |
+| Despliegue verificado del cambio funcional | `dpl_8mVpUABoiuDYvxia1L3pKQLCxzz5` |
+| URL de ese despliegue | `https://zythos-vector-studio-edo89vrhu-willksoft.vercel.app` |
+| Ejecución de pruebas del último cambio funcional | `https://github.com/sedphotord/zythos-vector-studio/actions/runs/44226086044` |
 
-El último despliegue terminó en `READY`. Se verificó HTTP 200 en el dominio principal, la presencia de los controles de selección y retorno al original, y por SHA-256 que el worker publicado coincidía con el compilado local. GitHub Actions terminó con `success` para ese commit.
+El despliegue funcional terminó en `READY` desde Git, con el SHA esperado. Se verificó HTTP 200 en el dominio principal, escáner presente y selector manual ausente. JavaScript, CSS y worker publicados coinciden por SHA-256 con los compilados locales. Los commits posteriores de documentación pueden generar nuevos despliegues con los mismos recursos; comprobar el estado actual antes de afirmar qué ID es el último.
 
-Recursos de la compilación publicada: `index-Cl44kBFe.js`, `index-uogtib57.css` y `vectorize.worker-DAJQiAjy.js`. Estos nombres cambiarán en futuras compilaciones; no fijarlos en el código.
+GitHub Actions del cambio funcional terminó con `success`: muestras, estructura, carga, cancelación, regiones/caché, banco de 60 SVG, presupuestos de regresión y compilación. La revisión visual de la interfaz en navegador sigue pendiente por el error de inicio descrito en la sección 5; las pruebas DOM y la revisión de imágenes no sustituyen esa comprobación.
+
+Recursos de la compilación publicada: `index-CvqyQN_K.js`, `index-BNDtgNAq.css` y `vectorize.worker-Cjyk5Wni.js`. Estos nombres cambiarán en futuras compilaciones; no fijarlos en el código.
+
+SHA-256: JS `E5CDA02823071B036071902AA1C1A161CC80B6E21C3108FBC9413EA7109E222A`; CSS `7271F3D30F29431E0FDB145376370264B039A25358DB2619F1E606A4408964A8`; worker `BAAFC7BB0F1F73C1530DB5FD4C8295B0AF2EE2400FECD5645067075E12F0874F`.
 
 Este archivo incluye también experimentos de entrenamiento posteriores a ese commit de producción. Revisar `git log` y `git status`, y conservar cualquier cambio nuevo del usuario. Un commit con candidatos experimentales no significa que esos pesos se hayan desplegado.
 
@@ -55,11 +59,13 @@ Flujo principal:
 ```text
 Imagen raster
   → preparación y límite de resolución de trabajo
+  → detección geométrica de regiones cuando la lámina es compatible
   → refinador neuronal opcional para un dominio limitado
   → restauración y reconstrucción de paleta/cobertura
   → separación de regiones y contornos subpíxel
   → ajuste de rectas, curvas y primitivas
   → simplificación y protecciones geométricas
+  → comparación global/local y recomposición completa cuando corresponde
   → SVG, previsualización, nodos y exportaciones
 ```
 
@@ -319,7 +325,7 @@ Ampliar datos de letras, huecos, puntos, serifas, degradaciones y tamaños; sepa
 2. Probar sidebar y Descarga en móvil, horizontal y escritorio; confirmar que el menú queda visible.
 3. Descargar archivos reales, abrirlos y revisar transparencia, colores, huecos y dimensiones.
 4. Comprobar PDF en Illustrator y SVG en CorelDRAW si se dispone de esas aplicaciones; no afirmar compatibilidad probada sin abrirlos.
-5. Resolver el acceso de la integración GitHub de Vercel al repositorio privado.
+5. Conservar la conexión GitHub de Vercel, ahora verificada como operativa. Revisar el commit de cada despliegue y las pruebas: la publicación automática no espera por sí sola a GitHub Actions.
 6. Publicar únicamente la variante que pase las pruebas y comprobar el dominio principal.
 
 ### Fase F. Degradados y metales
@@ -385,15 +391,15 @@ node dev-tests/edge-training/bench-weights.cjs $trainingCache $candidateWeights
 
 Conservar licencias y procedencia de los nuevos datos. La referencia de Vectorizer aportada se usa para evaluar visualmente, no se ha usado como dataset de entrenamiento. No afirmar que se han entrenado «miles de logos de internet» si se han usado iconos y máscaras sintéticas.
 
-## 10. Publicación: limitación conocida y procedimiento que funcionó
+## 10. Publicación: integración actual y respaldo histórico
 
 El usuario autorizó repositorio y despliegue anteriormente. Revalidar la cuenta y el destino si el entorno o sus instrucciones han cambiado.
 
 `gh` estaba conectado a `sedphotord`; Vercel CLI a `sedphotord-4173`, equipo WillkSoft. No guardar ni copiar tokens en este documento.
 
-La conexión Git directa de Vercel sigue fallando porque su integración no tiene acceso al repositorio privado. Repetir inicios de sesión no ha resuelto ese permiso. La verificación GitHub Actions está operativa, pero NO es un despliegue automático de Vercel ni bloquea por sí sola publicaciones manuales.
+**La conexión Git directa ya funciona.** Se verificaron despliegues con `source: git` y SHA del repositorio privado: `7c5fb9a` y `1d12fd5`. El push a `main` publica automáticamente en WillkSoft. GitHub Actions ejecuta comprobaciones independientes y no bloquea por sí solo esa publicación; ejecutar las pruebas locales antes del push y revisar ambos estados después. No volver a pedir inicios de sesión ni duplicar un despliegue CLI si la integración sigue operativa.
 
-Desde la carpeta con `.git`, Vercel rechazó el despliegue por acceso del autor del commit al equipo. No falsificar autores para eludirlo. La publicación directa desde un staging de fuentes sin `.git`, con la cuenta autorizada y el proyecto existente, sí funcionó:
+Procedimiento histórico de respaldo, usado antes de que funcionara la integración: desde la carpeta con `.git`, Vercel rechazaba el despliegue CLI por acceso del autor del commit al equipo. No falsificar autores. La publicación directa desde un staging de fuentes sin `.git`, con la cuenta autorizada y el proyecto existente, funcionó:
 
 ```powershell
 # Antes: pruebas, revisión del diff, commit y push de los cambios autorizados.
@@ -428,6 +434,6 @@ No declarar «perfecto», «calibrado para todo» o un porcentaje de igualdad co
 1. Leer este archivo y `dev-tests/edge-training/quality-report.md`.
 2. Revisar cambios locales y reproducir el estado base sin modificarlo. Ejecutar las nuevas pruebas de fondo y carga antes de refinar geometría, para no reintroducir el pico perdido ni la mezcla de imágenes.
 3. Abrir las páginas de comparación, especialmente Colgate, Zara, Samsung, Dell y Thomson Reuters.
-4. Medir esos logos aislados frente a la lámina completa para decidir si la siguiente corrección debe empezar por resolución/paleta local o por ajuste geométrico.
+4. Leer `dev-tests/automatic/README.md` y las decisiones por región. Revisar especialmente grupos texto/símbolo, regiones descartadas, Santander y coste de la lámina. La selección manual ya no existe: preservar detección automática, respaldo global, escáner y caché.
 5. Implementar y probar una corrección general de la causa identificada, ampliando casos independientes; continuar con las fases pendientes según la evidencia.
 6. Informar al usuario de qué mejoró, qué pruebas pasaron y qué sigue fallando, sin pedirle que encuentre todos los defectos manualmente.
