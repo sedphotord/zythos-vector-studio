@@ -1,0 +1,108 @@
+[
+  {
+    "name": "conservative",
+    "active": {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.921698676215278,
+      "meanNodes": 129.7,
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    },
+    "candidate": {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.9162190755208335,
+      "meanNodes": 129.83333333333334,
+      "stableReferenceTopology": 13,
+      "stableInputTopology": 9
+    },
+    "regressions": [],
+    "lostStructures": [
+      {
+        "name": "samsung",
+        "size": 80
+      }
+    ],
+    "eligible": false,
+    "reasons": [
+      "less than 0.5% mean fidelity improvement",
+      "more mean nodes",
+      "previously correct structures lost"
+    ]
+  },
+  {
+    "name": "balanced",
+    "active": {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.921698676215278,
+      "meanNodes": 129.7,
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    },
+    "candidate": {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.9231336805555563,
+      "meanNodes": 131.76666666666668,
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    },
+    "regressions": [
+      {
+        "name": "dell",
+        "size": 48,
+        "before": 2.1661241319444446,
+        "after": 2.358642578125
+      }
+    ],
+    "lostStructures": [],
+    "eligible": false,
+    "reasons": [
+      "less than 0.5% mean fidelity improvement",
+      "more mean nodes",
+      "individual fidelity regressions"
+    ]
+  },
+  {
+    "name": "structure",
+    "active": {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.921698676215278,
+      "meanNodes": 129.7,
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    },
+    "candidate": {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.931254521122685,
+      "meanNodes": 129.96666666666667,
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    },
+    "regressions": [
+      {
+        "name": "adidas",
+        "size": 48,
+        "before": 0.8580186631944444,
+        "after": 1.0480414496527777
+      },
+      {
+        "name": "audi",
+        "size": 48,
+        "before": 3.15234375,
+        "after": 3.3335503472222223
+      }
+    ],
+    "lostStructures": [],
+    "eligible": false,
+    "reasons": [
+      "less than 0.5% mean fidelity improvement",
+      "more mean nodes",
+      "individual fidelity regressions"
+    ]
+  }
+]

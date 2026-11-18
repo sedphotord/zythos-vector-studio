@@ -1,17 +1,13 @@
-// node dev-tests/benchmark-structure.cjs <native-dependencies-cache> [output.json]
+// node dev-tests/benchmark-structure.cjs <native-dependencies-cache> [output.json] [candidate-weights.json]
 // Reference, degraded raster and rendered SVG are measured on the same 192px grid.
 const fs = require('node:fs');
 const { createRequire, Module } = require('node:module');
 const { resolve, join } = require('node:path');
-const { buildSync } = require('esbuild');
+const { build } = require('esbuild');
 const cache = createRequire(join(resolve(process.argv[2] || '.'), 'package.json'));
 const { createCanvas, loadImage, ImageData } = cache('@napi-rs/canvas');
 const { Resvg } = cache('@resvg/resvg-js');
 global.OffscreenCanvas = function (w, h) { return createCanvas(w, h); };
-const bundle = buildSync({ entryPoints: ['src/engine/vectorizer.ts'], bundle: true, platform: 'node', format: 'cjs', write: false });
-const mod = new Module('structure-benchmark');
-mod._compile(bundle.outputFiles[0].text, 'structure-benchmark.cjs');
-const { vectorizeSourceCanvas } = mod.exports;
 const fixtures = join(__dirname, 'edge-training/brands');
 
 function structure(pixels, width, height, threshold) {
@@ -57,6 +53,15 @@ function pixels(source) {
   return ctx.getImageData(0, 0, 192, 192).data;
 }
 async function main() {
+  const weights = process.argv[4] ? resolve(process.argv[4]) : null;
+  const plugins = weights ? [{ name: 'evaluate-candidate-weights', setup(builder) {
+    builder.onResolve({ filter: /^\.\/coverageWeights\.json$/ }, () => ({ path: weights }));
+  } }] : [];
+  const bundle = await build({ entryPoints: ['src/engine/vectorizer.ts'], bundle: true,
+    platform: 'node', format: 'cjs', write: false, plugins });
+  const mod = new Module('structure-benchmark');
+  mod._compile(bundle.outputFiles[0].text, 'structure-benchmark.cjs');
+  const { vectorizeSourceCanvas } = mod.exports;
   const { names } = JSON.parse(fs.readFileSync(join(fixtures, 'brands.json')));
   const proof = createCanvas(1152, 72 + names.length * 172), ctx = proof.getContext('2d');
   ctx.fillStyle = 'white'; ctx.fillRect(0, 0, proof.width, proof.height);
@@ -111,6 +116,7 @@ async function main() {
         t.input.components === t.svg.components && t.input.holes === t.svg.holes)).length };
   });
   const output = { description: '10 held-out brands, three resolutions, three threshold levels. Counts are raster diagnostics, not proof of vector topology.', summary, rows };
+  if (weights) output.weightsSha256 = require('node:crypto').createHash('sha256').update(fs.readFileSync(weights)).digest('hex');
   if (process.argv[3]) fs.writeFileSync(process.argv[3], JSON.stringify(output, null, 2) + '\n');
   if (process.argv[3]) fs.writeFileSync(process.argv[3].replace(/\.json$/, '') + '-nodes.png', proof.toBuffer('image/png'));
   console.log(JSON.stringify(summary, null, 2));
