@@ -8,6 +8,7 @@ const cache = createRequire(join(resolve(process.argv[2] || '.'), 'package.json'
 const { createCanvas, loadImage, ImageData } = cache('@napi-rs/canvas');
 const { Resvg } = cache('@resvg/resvg-js');
 global.OffscreenCanvas = function (w, h) { return createCanvas(w, h); };
+const { edgeMetrics } = require('./edge-metrics.cjs');
 const fixtures = join(__dirname, 'edge-training/brands');
 
 function structure(pixels, width, height, threshold) {
@@ -92,8 +93,9 @@ async function main() {
         const topology = [96, 160, 208].map(threshold => ({ threshold,
           reference: structure(target, 192, 192, threshold),
           input: structure(raster, 192, 192, threshold), svg: structure(drawing, 192, 192, threshold) }));
+        const edges = [96, 160, 208].map(threshold => ({ threshold, ...edgeMetrics(target, drawing, 192, 192, threshold) }));
         rows.push({ name, size, refinement, refined: result.stats.coverageRefined,
-          mae: error / (192 * 192 * 3), nodes: result.stats.totalNodes, topology });
+          mae: error / (192 * 192 * 3), nodes: result.stats.totalNodes, topology, edges });
         if (refinement && size !== 32) {
           if (size === 48) drawPixels(raster, 1);
           drawPixels(drawing, size === 48 ? 2 : 4);
@@ -110,6 +112,8 @@ async function main() {
     const cases = rows.filter(row => row.refinement === refinement);
     return { refinement, cases: cases.length, meanMae: cases.reduce((sum, row) => sum + row.mae, 0) / cases.length,
       meanNodes: cases.reduce((sum, row) => sum + row.nodes, 0) / cases.length,
+      edge: Object.fromEntries(['chamfer', 'hausdorff95', 'fScore', 'iou'].map(key => [key,
+        cases.reduce((sum, row) => sum + row.edges.reduce((s, e) => s + e[key], 0) / row.edges.length, 0) / cases.length])),
       stableReferenceTopology: cases.filter(row => row.topology.every(t =>
         t.reference.components === t.svg.components && t.reference.holes === t.svg.holes)).length,
       stableInputTopology: cases.filter(row => row.topology.every(t =>

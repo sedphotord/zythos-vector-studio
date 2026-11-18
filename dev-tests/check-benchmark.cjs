@@ -19,3 +19,9 @@ for (const previous of baseline.summary) {
   assert.ok(row.meanNodes <= previous.meanNodes, 'mean node count increased');
 }
 console.log('All 60 SVG evaluations passed the fidelity, structure and node regression budgets.');
+// Edge metrics have no stored baseline yet: guard the measured level (refined: F-score 0.927, Chamfer 0.53 px).
+const refined = current.summary.find(row => row.refinement);
+if (refined && refined.edge) {
+  assert.ok(refined.edge.fScore >= 0.91, 'edge F-score (1.5 px) fell below 0.91');
+  assert.ok(refined.edge.chamfer <= 0.6, 'mean Chamfer distance rose above 0.6 px');
+}
