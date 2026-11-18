@@ -1,6 +1,6 @@
 # Zythos: estado y esquema de trabajo para continuar
 
-Actualizado: 17 de noviembre de 2026, después de corregir la eliminación de fondo y la carga de imágenes. Idioma del usuario: español.
+Actualizado tras publicar el procesamiento independiente por selección. Idioma del usuario: español.
 
 Este documento describe trabajo realizado, limitaciones comprobadas y un plan pendiente. No sustituye las instrucciones del usuario ni las reglas del entorno de la IA que continúe. Las propuestas indicadas como pendientes todavía no están implementadas.
 
@@ -29,20 +29,20 @@ La eliminación del fondo blanco de Samsung es intencional. La queja del usuario
 | Sistema y terminal usados | Windows, PowerShell |
 | Repositorio privado | `https://github.com/sedphotord/zythos-vector-studio` |
 | Rama | `main` |
-| Último commit de implementación verificado | `1fa503b491cd79947bdce8f56b9d5fcdf3503268` |
+| Último commit de implementación verificado | `aae69fe348d555a900fc6aee8153c28ca35eb8fe` |
 | Commit de la auditoría geométrica anterior | `8aa04b9cf0917e9fb04c93447d897db0eeb6bbf9` |
 | Producción | `https://zythos.vercel.app` |
 | Equipo Vercel | `willksoft` / WillkSoft |
 | Proyecto Vercel | `zythos-vector-studio` |
 | ID del proyecto | `prj_YDaTtzX3z9bH885wKz52FL7wJE9k` |
 | ID del equipo | `team_eKsWFs5njxrH6T1PlAVHwQlp` |
-| Último despliegue verificado | `dpl_42fpaVB7usUkRbDYnCfk8duRBrAn` |
-| URL del último despliegue | `https://zythos-vector-studio-28123h4r7-willksoft.vercel.app` |
-| Última ejecución de pruebas en GitHub | `https://github.com/sedphotord/zythos-vector-studio/actions/runs/44209301825` |
+| Último despliegue verificado | `dpl_GZ3HaNhY8oJYsCRCSaQ9LZ6z54wF` |
+| URL del último despliegue | `https://zythos-vector-studio-o4uqdwuw5-willksoft.vercel.app` |
+| Ejecución de pruebas del último cambio funcional | `https://github.com/sedphotord/zythos-vector-studio/actions/runs/44219712588` |
 
-El último despliegue terminó en `READY`. Se verificó HTTP 200 en el dominio principal, la presencia del mensaje de carga y del indicador de progreso, y por SHA-256 que el worker publicado coincidía con el compilado local. GitHub Actions terminó con `success` para ese commit.
+El último despliegue terminó en `READY`. Se verificó HTTP 200 en el dominio principal, la presencia de los controles de selección y retorno al original, y por SHA-256 que el worker publicado coincidía con el compilado local. GitHub Actions terminó con `success` para ese commit.
 
-Recursos publicados comprobados: `index-Bno9rcc0.js`, `index-C3WG-IkY.css` y `vectorize.worker-NyfQx9Z3.js`. Estos nombres cambiarán en futuras compilaciones; no fijarlos en el código.
+Recursos de la compilación publicada: `index-Cl44kBFe.js`, `index-uogtib57.css` y `vectorize.worker-DAJQiAjy.js`. Estos nombres cambiarán en futuras compilaciones; no fijarlos en el código.
 
 Este archivo incluye también experimentos de entrenamiento posteriores a ese commit de producción. Revisar `git log` y `git status`, y conservar cualquier cambio nuevo del usuario. Un commit con candidatos experimentales no significa que esos pesos se hayan desplegado.
 
