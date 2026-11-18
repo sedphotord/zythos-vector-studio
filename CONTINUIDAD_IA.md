@@ -99,6 +99,18 @@ Hay geometría determinista y una red pequeña de refinamiento de cobertura. No 
 
 ## 4. Estado de la interfaz que no debe perderse
 
+### Procesamiento de logos por separado
+
+Ya existe **Elegir un logo** en la barra lateral. Permite arrastrar una selección sobre el original o escribir coordenadas, vectorizar esa zona y volver con **Imagen completa**. Se puede elegir otro logo a partir del original conservado, sin recortar sucesivamente sobre el recorte anterior. No hay separación automática de todos los logos ni exportación por lote.
+
+Se conserva el original decodificado hasta 24 millones de píxeles; las imágenes mayores usan la fuente limitada. La selección y sus coordenadas utilizan ese original, no el visor reducido. El modo `localProcessing` conserva la resolución nativa de las regiones de al menos 200 px dentro de los límites del restaurador y mantiene la evidencia de bordes para reconstruir tinta plana. La caché incluye este modo. Cambiar preset dentro de una selección no debe desactivarlo; cargar otra imagen o muestra lo reinicia.
+
+Comparación de ocho logos frente al SVG aportado: seis reducen su error RGB al procesarse con este modo; media 2,54155 → 2,02403/255. Dell y Colgate siguen peores en esa comparación, por lo que no se sustituye toda la lámina automáticamente. Leer `dev-tests/regions/README.md`, las métricas y la lámina de comparación. Las coordenadas conocidas del banco solo se usan para pruebas, nunca para reconocer marcas en producción.
+
+Código nuevo: `src/regionPicker.ts`; integración en `src/main.ts`. Pruebas de selección con fuente de 4000×2000, arrastre, coordenadas, cancelación, recuperación del original y preservación del hueco de un anillo. La revisión visual del navegador sigue pendiente por el error de inicio del entorno.
+
+### Opciones generales
+
 - Marca visible: **Zythos**. Cabecera con logo y nombre, sin textos adicionales «Vector Studio», PNG, etc.
 - Sidebar de opciones; no restaurar el botón «Menú» sin una función real.
 - Un botón «Descarga» con icono convencional y desplegable nativo `popover`, colocado dentro del área visible.
@@ -253,7 +265,7 @@ El Canvas del navegador y el Canvas nativo pueden producir diferencias. Comparar
 
 ### Fase A. Procesamiento por regiones y preservación de detalle
 
-Estado: pendiente. Es la siguiente investigación recomendada, no una solución ya probada.
+Estado: se implementó selección manual independiente con conservación del original y ajuste de restauración regional. Sigue pendiente la detección automática de regiones y la recomposición de una lámina completa. No activar automáticamente el recorte estándar: empeoró cinco de ocho casos y aumentó mucho los nodos; el modo regional corregido mejora seis de ocho frente a la lámina, con límites documentados.
 
 1. Medir la diferencia de cada logo al procesarlo solo y dentro de la lámina, utilizando sus coordenadas conocidas para diagnóstico.
 2. Separar qué errores nacen de la reducción de resolución, la paleta global, la restauración, el trazado y el ajuste final.

@@ -3496,6 +3496,7 @@ interface PreparedCircleCandidate {
 }
 
 interface QuantizedStageCache {
+  localProcessing: boolean;
   presetId: VectorizerParams['presetId'];
   sourceCanvas: AnyCanvas;
   sourceRevision: number;
@@ -3589,7 +3590,8 @@ function canReuseQuantizedStage(
     cache.sharedBoundaries === (params.sharedBoundaries !== false && params.curveSmoothing > 0) &&
     cache.neutralMetalTones === (params.neutralMetalTones !== false && params.colorCount === 0) &&
     cache.coverageRefinement === (params.coverageRefinement === true) &&
-    cache.monochromeMode === params.monochromeMode
+    cache.monochromeMode === params.monochromeMode &&
+    cache.localProcessing === (params.localProcessing === true)
   );
 }
 
@@ -3632,6 +3634,7 @@ export function vectorizeSourceCanvas(
         ? restoreLowResArtwork(refined ?? sourceCanvas, {
             maxColors: params.colorCount,
             monochrome: params.monochromeMode,
+            preserveNativeResolution: params.localProcessing === true && Math.max(origW, origH) >= 200,
           })
         : null;
     const hiResCanvas = aiUpscaledCanvas ?? restored?.canvas ?? null;
@@ -3812,6 +3815,7 @@ export function vectorizeSourceCanvas(
         : 1;
 
     stage = {
+      localProcessing: params.localProcessing === true,
       presetId: params.presetId,
       sourceCanvas,
       sourceRevision,

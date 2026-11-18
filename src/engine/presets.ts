@@ -20,6 +20,7 @@ export interface VectorizerParams {
   neutralMetalTones?: boolean;
   simplifyContours?: boolean;
   coverageRefinement?: boolean;
+  localProcessing?: boolean;
 }
 
 export interface StudioPreset {

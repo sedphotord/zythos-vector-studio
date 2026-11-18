@@ -36,8 +36,15 @@ async function main() {
   let nextUrl = 0;
   URL.createObjectURL = () => 'blob:upload-' + ++nextUrl;
   URL.revokeObjectURL = url => revoked.push(url);
+  let nextWidth = 640, nextHeight = 320;
   global.Image = class {
-    constructor() { this.native = createCanvas(640, 320); this.naturalWidth = 640; this.naturalHeight = 320; }
+    constructor() {
+      this.native = createCanvas(nextWidth, nextHeight); this.naturalWidth = nextWidth; this.naturalHeight = nextHeight;
+      if (nextWidth > 3200) {
+        const ctx = this.native.getContext('2d'); ctx.fillStyle = 'white'; ctx.fillRect(0,0,nextWidth,nextHeight);
+        ctx.fillStyle = 'black'; ctx.fillRect(1000,500,50,50);
+      }
+    }
     decode() { return new Promise((resolve, reject) => decodes.push({ resolve, reject, url: this.src })); }
   };
   const built = await build({ entryPoints: ['src/main.ts'], bundle: true, write: false,
@@ -111,7 +118,50 @@ async function main() {
   assert.ok(byId('svg-render-container').innerHTML.includes('badge'));
   assert.equal(revoked.length, 6, 'uploaded object URLs were not released');
   assert.ok([...window.document.querySelectorAll('[data-export]')].every(button => !button.disabled));
+  nextWidth = 4000; nextHeight = 2000;
+  upload('sheet.png'); decodes[6].resolve(); await tick();
+  const sheetRequest = requests.shift();
+  assert.equal(sheetRequest.args[0].width,3200);
+  sheetRequest.resolve(result('sheet')); await tick();
+  byId('region-select').click();
+  assert.equal(stage.dataset.regionSelecting,'true');
+  const overlay = byId('region-overlay');
+  overlay.getBoundingClientRect = () => ({left:20,top:30,width:400,height:200});
+  overlay.setPointerCapture = () => {};
+  for (const [type,x,y] of [['pointerdown',120,80],['pointermove',160,100],['pointerup',160,100]])
+    overlay.dispatchEvent(new window.PointerEvent(type,{pointerId:7,button:0,clientX:x,clientY:y,bubbles:true}));
+  assert.equal(byId('region-x').value,'1000');
+  assert.equal(byId('region-width').value,'400');
+  byId('region-apply').click();
+  assertLoading();
+  const cropRequest = requests.shift();
+  assert.equal(cropRequest.args[0].width,400);
+  assert.equal(cropRequest.args[0].height,200);
+  assert.equal(cropRequest.args[1].localProcessing,true);
+  const ink = cropRequest.args[0].getContext('2d').getImageData(10,10,1,1).data;
+  assert.equal(ink[0],0,'region must come from the original pixels, not the reduced preview');
+  cropRequest.resolve(result('crop')); await tick();
+  assert.equal(byId('region-restore').hidden,false);
+  const logoPreset = window.document.querySelector('input[name="studio-preset"][value="logo"]');
+  logoPreset.checked = true; logoPreset.dispatchEvent(new window.Event('change'));
+  await new Promise(resolve=>setTimeout(resolve,30));
+  const presetRequest = requests.shift();
+  assert.ok(presetRequest,'preset change did not vectorize the selection');
+  assert.equal(presetRequest.args[1].localProcessing,true,'changing preset lost regional mode');
+  presetRequest.resolve(result('crop-logo-preset')); await tick();
+  byId('region-select').click();
+  byId('region-x').value='50000'; byId('region-x').dispatchEvent(new window.Event('change'));
+  assert.equal(byId('region-x').value,'3999');
+  assert.equal(byId('region-apply').disabled,true);
+  byId('region-cancel').click();
+  assert.equal(requests.length,0,'canceling a selection must retain the current vector');
+  byId('region-restore').click();
+  const restoreRequest = requests.shift();
+  assert.equal(restoreRequest.args[0].width,3200);
+  assert.equal(restoreRequest.args[1].localProcessing,false);
+  restoreRequest.resolve(result('restored')); await tick();
+  assert.equal(byId('region-restore').hidden,true);
   await window.happyDOM.close();
-  console.log('Verified loading, overlapping decodes, stale workers, decode errors, sample recovery and object URL cleanup.');
+  console.log('Verified loading races, errors, original-resolution region selection, coordinate limits, cancellation and full-image restoration.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

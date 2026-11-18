@@ -127,6 +127,24 @@ for (const size of [256, 768, 960]) {
 }
 
 let placements = 0;
+// Changing regional processing on the same source revision must invalidate the
+// quantized-stage cache. The selected logo keeps native resolution and its hole.
+const regionalSource = createCanvas(640,256), regionalContext = regionalSource.getContext('2d');
+regionalContext.fillStyle='white'; regionalContext.fillRect(0,0,640,256);
+regionalContext.fillStyle='#1268b4'; regionalContext.beginPath(); regionalContext.arc(150,128,85,0,Math.PI*2); regionalContext.fill();
+regionalContext.fillStyle='white'; regionalContext.beginPath(); regionalContext.arc(150,128,40,0,Math.PI*2); regionalContext.fill();
+regionalContext.fillStyle='#242424'; regionalContext.fillRect(340,60,160,136);
+const regionPreset = STUDIO_PRESETS.find(preset=>preset.id==='logo');
+const regionParams = {presetId:'logo',...regionPreset.params};
+const complete = vectorizeSourceCanvas(regionalSource,regionParams,91);
+const regional = vectorizeSourceCanvas(regionalSource,{...regionParams,localProcessing:true},91);
+assert.equal(regional.stats.processWidth,640);
+assert.ok(complete.stats.processWidth>regional.stats.processWidth);
+const regionPixels = new Resvg(regional.svgString).render().pixels;
+assert.equal(regionPixels[(128*640+150)*4+3],0,'region reconstruction closed the ring');
+assert.equal(regionPixels[(128*640+400)*4+3],255,'region reconstruction lost the solid piece');
+assert.equal(vectorizeSourceCanvas(regionalSource,regionParams,91).stats.processWidth,complete.stats.processWidth);
+console.log('Verified regional native resolution, retained hole/piece and cache invalidation.');
 for (const [width, height] of [[320, 480], [390, 844], [667, 320], [1024, 600], [1440, 900]]) {
   for (const offset of [0, 80]) {
     const viewport = { width, height, left: offset, top: offset };

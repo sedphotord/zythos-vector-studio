@@ -47,6 +47,7 @@ export function artworkWorkingScale(width: number, height: number): number {
 const AUTO_MAX_COLORS = 64;
 
 export interface LowResRestoreOptions {
+  preserveNativeResolution?: boolean;
   maxColors: number;
   monochrome: boolean;
 }
@@ -1831,7 +1832,7 @@ export function restoreLowResArtwork(
   }
 
   // 4. Thin-feature preservation
-  const scale = restoredScaleFor(Math.max(w, h));
+  const scale = opts.preserveNativeResolution ? 1 : restoredScaleFor(Math.max(w, h));
   const kb = reconstructionKernel(w, h, scale);
   boostThinRidges(asg, w, h, hasTransparency ? transparentIdx : -1, kb);
 

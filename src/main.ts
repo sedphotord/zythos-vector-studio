@@ -12,6 +12,7 @@ import {
 } from './engine/vectorizer';
 import { vectorizeInBackground } from './engine/vectorizeClient';
 import { downloadPosition } from './downloadPosition';
+import { setupRegionPicker, type Region } from './regionPicker';
 import {
   exportToDxf,
   exportToEps,
@@ -353,8 +354,7 @@ function setViewMode(mode: ViewMode): void {
   }
 }
 
-function drawSourceCanvases(): void {
-  const src = state.sourceCanvas;
+function drawSourceCanvases(src: HTMLCanvasElement = state.sourceCanvas): void {
   const targets = [rasterPreviewCanvas, sbsRasterCanvas];
 
   // For crisp synthetic studio samples, render the "Before (Raster)" preview through a
@@ -472,6 +472,7 @@ function scheduleVisibleWireframeNodes(): void {
 }
 
 function renderSvgAndTelemetry(res: VectorizationResult): void {
+  getEl<HTMLButtonElement>('region-select').disabled = false;
   document.querySelectorAll<HTMLButtonElement>('[data-export]').forEach(button => { button.disabled = false; });
   svgRenderContainer.innerHTML = res.svgString;
   sbsSvgContainer.innerHTML = res.svgString;
@@ -630,6 +631,8 @@ let imageLoadToken = 0;
 let sourceDecodePending = false;
 
 function beginSourceLoad(message: string): number {
+  regionPicker.cancel();
+  getEl<HTMLButtonElement>('region-select').disabled = true;
   const token = ++imageLoadToken;
   ++vectorizeToken; // A previous image must never render during the new decode.
   cancelActiveAiRun();
@@ -796,6 +799,10 @@ function loadSample(sampleId: string): void {
   const sampleMeta = SAMPLE_ARTWORKS.find((s) => s.id === sampleId);
   state.sourceName = sampleId;
   state.sourceCanvas = generateSampleRaster(sampleId);
+  state.params.localProcessing = false;
+  fullSource = { image: state.sourceCanvas, preview: state.sourceCanvas,
+    width: state.sourceCanvas.width, height: state.sourceCanvas.height, name: sampleId, sample: true };
+  regionPicker.cropped(false);
   state.sourceRevision++;
   state.aiCache = null;
   state.isSampleArtwork = true;
@@ -843,6 +850,13 @@ async function loadImageFile(file: File): Promise<void> {
 
     cancelActiveAiRun();
     state.sourceCanvas = canvas;
+    const keepOriginal = img.naturalWidth * img.naturalHeight <= 24_000_000;
+    fullSource = { image: keepOriginal ? img : canvas, preview: canvas,
+      width: keepOriginal ? img.naturalWidth : canvas.width,
+      height: keepOriginal ? img.naturalHeight : canvas.height,
+      name: file.name.replace(/\.[^.]+$/, '') || 'imagen-vectorizada', sample: false };
+    state.params.localProcessing = false;
+    regionPicker.cropped(false);
     state.sourceRevision++;
     state.aiCache = null;
     state.isSampleArtwork = false;
@@ -872,6 +886,7 @@ function applyPreset(presetId: PresetId, triggerVectorize = true): void {
   const preset = STUDIO_PRESETS.find((p) => p.id === presetId);
   if (!preset) return;
   state.params = {
+    localProcessing: state.params.localProcessing,
     presetId: preset.id,
     ...preset.params,
   };
@@ -1398,6 +1413,45 @@ function wireEvents(): void {
 }
 
 // ---------- App Bootstrap ----------
+let fullSource: { image: CanvasImageSource; preview: HTMLCanvasElement; width: number; height: number;
+  name: string; sample: boolean } = { image: state.sourceCanvas, preview: state.sourceCanvas,
+    width: state.sourceCanvas.width, height: state.sourceCanvas.height, name: state.sourceName, sample: true };
+let regionPreviousView: ViewMode = 'compare';
+
+function processRegion(region: Region | null): void {
+  const selected = region ?? { x: 0, y: 0, width: fullSource.width, height: fullSource.height };
+  const scale = artworkWorkingScale(selected.width, selected.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(selected.width*scale));
+  canvas.height = Math.max(1, Math.round(selected.height*scale));
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(fullSource.image, selected.x, selected.y, selected.width, selected.height, 0, 0, canvas.width, canvas.height);
+  beginSourceLoad(region ? 'Procesando el logo seleccionado…' : 'Preparando imagen completa…');
+  state.sourceCanvas = canvas; state.sourceRevision++;
+  state.sourceName = fullSource.name + (region ? '-logo' : '');
+  state.isSampleArtwork = !region && fullSource.sample;
+  state.params.localProcessing = region !== null;
+  state.zoomScale = 1; state.panX = 0; state.panY = 0;
+  regionPicker.cropped(region !== null);
+  updateZoomVisuals(); drawSourceCanvases();
+  sourceDecodePending = false;
+  runVectorizationNow();
+}
+
+const regionPicker = setupRegionPicker({
+  size: () => fullSource,
+  active: active => {
+    if (active) {
+      regionPreviousView = state.viewMode;
+      state.zoomScale = 1; state.panX = 0; state.panY = 0;
+      setViewMode('compare'); drawSourceCanvases(fullSource.preview);
+    } else { setViewMode(regionPreviousView); drawSourceCanvases(); }
+    updateZoomVisuals();
+  },
+  apply: region => processRegion(region), restore: () => processRegion(null),
+});
 
 const TEST_LOGO_ASSETS: Record<string, { file: string; mime: string }> = {
   aurora: { file: 'aurora_logo.jpg', mime: 'image/jpeg' },
