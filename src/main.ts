@@ -12,7 +12,7 @@ import {
 } from './engine/vectorizer';
 import { vectorizeInBackground } from './engine/vectorizeClient';
 import { downloadPosition } from './downloadPosition';
-import { setupRegionPicker, type Region } from './regionPicker';
+import type { ProcessingProgress } from './engine/automaticVectorizer';
 import {
   exportToDxf,
   exportToEps,
@@ -23,7 +23,6 @@ import type { AiModelVariant, AiUpscaleMode } from './engine/superRes';
 import {
   canRestoreArtwork,
   LOW_RES_RESTORE_MAX_DIM,
-  artworkWorkingScale,
 } from './engine/lowResRestore';
 
 /** Last stop of the colors slider means "Auto" (palette size detected from the image). */
@@ -90,6 +89,11 @@ const sbsSvgContainer = getEl<HTMLDivElement>('sbs-svg-container');
 const dropOverlay = getEl<HTMLDivElement>('drop-overlay');
 const processingBadge = getEl<HTMLDivElement>('processing-badge');
 const processingText = getEl<HTMLSpanElement>('processing-text');
+const scanSurface = getEl<HTMLDivElement>('scan-surface');
+const scanPreview = getEl<HTMLCanvasElement>('scan-preview');
+const scanRegion = getEl<HTMLDivElement>('scan-region');
+const processingProgress = getEl<HTMLProgressElement>('processing-progress');
+const processingSummary = getEl<HTMLParagraphElement>('processing-summary');
 
 const splitControlBar = getEl<HTMLDivElement>('split-control-bar');
 const compareSplitSlider = getEl<HTMLInputElement>('compare-split-slider');
@@ -355,13 +359,20 @@ function setViewMode(mode: ViewMode): void {
 }
 
 function drawSourceCanvases(src: HTMLCanvasElement = state.sourceCanvas): void {
+  const scanScale = Math.min(1, 800 / Math.max(src.width, src.height));
+  scanPreview.width = Math.max(1,Math.round(src.width*scanScale));
+  scanPreview.height = Math.max(1,Math.round(src.height*scanScale));
+  scanPreview.getContext('2d')?.drawImage(src,0,0,scanPreview.width,scanPreview.height);
+  scanSurface.hidden = false;
+  scanSurface.style.aspectRatio = `${src.width} / ${src.height}`;
+  scanSurface.style.setProperty('--scan-ratio',String(src.width/src.height));
   const targets = [rasterPreviewCanvas, sbsRasterCanvas];
 
   // For crisp synthetic studio samples, render the "Before (Raster)" preview through a
   // 160x160 bitmap buffer so genuine pixel steps are immediately visible against the vector.
   let visualSource: HTMLCanvasElement = src;
-  if (state.isSampleArtwork) {
-    const previewMax = 160;
+  if (Math.max(src.width,src.height)>1600 || state.isSampleArtwork) {
+    const previewMax = state.isSampleArtwork ? 160 : 1600;
     const previewScale = Math.min(1, previewMax / Math.max(src.width, src.height));
     const bw = Math.max(16, Math.round(src.width * previewScale));
     const bh = Math.max(16, Math.round(src.height * previewScale));
@@ -472,7 +483,6 @@ function scheduleVisibleWireframeNodes(): void {
 }
 
 function renderSvgAndTelemetry(res: VectorizationResult): void {
-  getEl<HTMLButtonElement>('region-select').disabled = false;
   document.querySelectorAll<HTMLButtonElement>('[data-export]').forEach(button => { button.disabled = false; });
   svgRenderContainer.innerHTML = res.svgString;
   sbsSvgContainer.innerHTML = res.svgString;
@@ -485,14 +495,15 @@ function renderSvgAndTelemetry(res: VectorizationResult): void {
   const sizeLabel = bytes >= 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
 
   statDimensions.textContent = `${res.stats.width} × ${res.stats.height} px`;
-  statColors.textContent = `${visibleLayers.length} ${visibleLayers.length === 1 ? 'color' : 'colores'}`;
+  const colorCount = new Set(visibleLayers.map(layer=>layer.hex)).size;
+  statColors.textContent = `${colorCount} ${colorCount === 1 ? 'color' : 'colores'}`;
   statCircles.textContent = String(res.stats.circlesCount);
   statShapes.textContent = `${res.stats.ellipsesCount} / ${res.stats.ellipticArcsCount} / ${res.stats.roundRectsCount}`;
   statLines.textContent = String(res.stats.linesCount);
   statCorners.textContent = String(res.stats.cornersCount);
   statCurves.textContent = String(res.stats.curvesCount);
   statPaths.textContent = `${activePaths} / ${activeNodes}`;
-  statSize.textContent = `${sizeLabel} · ${res.stats.elapsedMs} ms`;
+  statSize.textContent = `${sizeLabel} · ${res.stats.cacheHit ? 'guardado' : `${res.stats.elapsedMs} ms`}`;
 
   updateCodePreview();
 }
@@ -509,7 +520,10 @@ function renderPaletteList(res: VectorizationResult): void {
     return;
   }
 
-  for (const layer of res.layers) {
+  const groups = new Map<string, typeof res.layers>();
+  for(const layer of res.layers){const members=groups.get(layer.hex)??[];members.push(layer);groups.set(layer.hex,members);}
+  for (const members of groups.values()) {
+    const layer = members[0];
     const li = document.createElement('li');
     li.className = `palette-chip${layer.visible ? '' : ' is-hidden'}`;
 
@@ -525,7 +539,7 @@ function renderPaletteList(res: VectorizationResult): void {
 
     colorInput.addEventListener('input', () => {
       const nextHex = colorInput.value.toUpperCase();
-      layer.hex = nextHex;
+      for(const member of members)member.hex = nextHex;
       swatchWrap.style.backgroundColor = nextHex;
       hexSpan.textContent = nextHex;
       state.paletteCustomized = true;
@@ -544,7 +558,7 @@ function renderPaletteList(res: VectorizationResult): void {
 
     const pctSpan = document.createElement('span');
     pctSpan.className = 'palette-pct';
-    pctSpan.textContent = `${layer.areaPercentage.toFixed(1)}% · ${layer.pathCount}t`;
+    pctSpan.textContent = `${members.reduce((s,l)=>s+l.areaPercentage,0).toFixed(1)}% · ${members.reduce((s,l)=>s+l.pathCount,0)}t`;
 
     meta.append(hexSpan, pctSpan);
 
@@ -557,6 +571,7 @@ function renderPaletteList(res: VectorizationResult): void {
 
     visBtn.addEventListener('click', () => {
       layer.visible = !layer.visible;
+      for(const member of members)member.visible = layer.visible;
       li.classList.toggle('is-hidden', !layer.visible);
       visBtn.setAttribute('aria-pressed', String(layer.visible));
       visBtn.textContent = layer.visible ? '◉' : '○';
@@ -629,10 +644,37 @@ function updateAiIdleStatus(): void {
 let vectorizeToken = 0;
 let imageLoadToken = 0;
 let sourceDecodePending = false;
+let backgroundOperation: 'remove'|'restore'|null = null;
+
+function showProcessingProgress(progress: ProcessingProgress): void {
+  const labels: Record<ProcessingProgress['phase'],string> = {
+    detecting:'Detectando regiones…', background:'Eliminando fondo…', palette:'Analizando colores…',
+    contours:'Reconstruyendo contornos…', fitting:'Ajustando líneas y curvas…',
+    region:'Analizando región…', composing:'Recomponiendo imagen completa…', cached:'Recuperando resultado guardado…',
+    validation:'Validando huecos y piezas…', decision:progress.selected ? 'Aceptando ajuste local…' : 'Conservando trazado global…',
+  };
+  const prefix = backgroundOperation === 'remove' && progress.phase !== 'background' ? 'Eliminando fondo · '
+    : backgroundOperation === 'restore' ? 'Restaurando fondo · ' : '';
+  const detail = progress.current && progress.total ? ` Región ${progress.current} de ${progress.total}` : '';
+  const complexity = progress.complexity ? ({panel:'panel y letras',typography:'tipografía','repeated-shapes':'formas repetidas',mixed:'formas y colores'}[progress.complexity] ?? '') : '';
+  processingText.textContent = prefix + labels[progress.phase] + detail + (complexity ? ` · ${complexity}` : '');
+  if (progress.region) {
+    const b=progress.region,w=state.sourceCanvas.width,h=state.sourceCanvas.height;
+    scanRegion.hidden=false; scanRegion.style.left=`${b.x/w*100}%`; scanRegion.style.top=`${b.y/h*100}%`;
+    scanRegion.style.width=`${b.width/w*100}%`; scanRegion.style.height=`${b.height/h*100}%`;
+  } else scanRegion.hidden=true;
+  processingProgress.hidden = !progress.total;
+  if (progress.total) { processingProgress.max=progress.total; processingProgress.value=progress.phase==='composing'?progress.total
+    :progress.phase==='decision'?(progress.current??0):Math.max(0,(progress.current??1)-1); }
+  else processingProgress.removeAttribute('value');
+  comparisonStage.dataset.processingPhase=progress.phase;
+  scanRegion.dataset.decision=progress.selected===undefined?'pending':progress.selected?'local':'global';
+}
 
 function beginSourceLoad(message: string): number {
-  regionPicker.cancel();
-  getEl<HTMLButtonElement>('region-select').disabled = true;
+  backgroundOperation = null;
+  scanSurface.hidden=true; scanRegion.hidden=true; processingProgress.hidden=true;
+  processingSummary.textContent='';
   const token = ++imageLoadToken;
   ++vectorizeToken; // A previous image must never render during the new decode.
   cancelActiveAiRun();
@@ -658,6 +700,7 @@ function beginSourceLoad(message: string): number {
 }
 
 function showSourceError(message: string, decodeFailed = false): void {
+  processingProgress.hidden=true; scanRegion.hidden=true;
   sourceDecodePending = decodeFailed;
   comparisonStage.dataset.sourceState = 'error';
   comparisonStage.setAttribute('aria-busy', 'false');
@@ -672,11 +715,16 @@ function showSourceError(message: string, decodeFailed = false): void {
 function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
   const token = ++vectorizeToken;
   processingBadge.hidden = false;
-  processingText.textContent = 'Vectorizando curvas…';
+  comparisonStage.dataset.sourceState='loading';
+  comparisonStage.setAttribute('aria-busy','true');
+  scanSurface.hidden=false;
+  processingText.textContent = backgroundOperation==='remove' ? 'Eliminando fondo…'
+    : backgroundOperation==='restore' ? 'Restaurando fondo…' : 'Analizando imagen…';
   const aiKey =
     aiCanvas && state.aiCache ? `${state.aiCache.sourceRevision}:${state.aiCache.variant}` : null;
   const coverageRefinement = state.aiEnabled && state.aiMode === 'coverage';
-  vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey)
+  vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey,
+    progress => { if(token===vectorizeToken)showProcessingProgress(progress); })
     .then((result) => {
       if (!result || token !== vectorizeToken) return;
       state.result = result;
@@ -692,6 +740,11 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
       processingBadge.hidden = true;
       comparisonStage.dataset.sourceState = 'ready';
       comparisonStage.setAttribute('aria-busy', 'false');
+      backgroundOperation=null;
+      processingProgress.hidden=true;
+      processingSummary.textContent = result.stats.detectedRegions
+        ? `${result.stats.detectedRegions} regiones detectadas · ${result.stats.locallyProcessedRegions ?? 0} ajustes locales · ${result.stats.cacheHit ? 'resultado guardado' : 'imagen completa recompuesta'}`
+        : result.stats.cacheHit ? 'Resultado guardado recuperado.' : 'Imagen procesada.';
     })
     .catch((err) => {
       if (token !== vectorizeToken) return;
@@ -712,6 +765,9 @@ async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> 
 
   processingBadge.hidden = false;
   processingText.textContent = 'Cargando IA local (ESRGAN)…';
+  comparisonStage.dataset.sourceState='loading';
+  comparisonStage.setAttribute('aria-busy','true');
+  scanSurface.hidden=false;processingProgress.hidden=true;
   aiSrStatus.classList.add('is-active');
   aiSrStatus.textContent = 'Ejecutando Super-Resolución neuronal local…';
 
@@ -800,9 +856,6 @@ function loadSample(sampleId: string): void {
   state.sourceName = sampleId;
   state.sourceCanvas = generateSampleRaster(sampleId);
   state.params.localProcessing = false;
-  fullSource = { image: state.sourceCanvas, preview: state.sourceCanvas,
-    width: state.sourceCanvas.width, height: state.sourceCanvas.height, name: sampleId, sample: true };
-  regionPicker.cropped(false);
   state.sourceRevision++;
   state.aiCache = null;
   state.isSampleArtwork = true;
@@ -835,7 +888,8 @@ async function loadImageFile(file: File): Promise<void> {
     await img.decode();
     if (loadToken !== imageLoadToken) return;
 
-    const scale = artworkWorkingScale(img.naturalWidth, img.naturalHeight);
+    const scale = Math.min(1, 6000 / Math.max(img.naturalWidth, img.naturalHeight),
+      Math.sqrt(16_000_000 / (img.naturalWidth * img.naturalHeight)));
     const targetW = Math.max(16, Math.round((img.naturalWidth || 512) * scale));
     const targetH = Math.max(16, Math.round((img.naturalHeight || 512) * scale));
 
@@ -850,13 +904,6 @@ async function loadImageFile(file: File): Promise<void> {
 
     cancelActiveAiRun();
     state.sourceCanvas = canvas;
-    const keepOriginal = img.naturalWidth * img.naturalHeight <= 24_000_000;
-    fullSource = { image: keepOriginal ? img : canvas, preview: canvas,
-      width: keepOriginal ? img.naturalWidth : canvas.width,
-      height: keepOriginal ? img.naturalHeight : canvas.height,
-      name: file.name.replace(/\.[^.]+$/, '') || 'imagen-vectorizada', sample: false };
-    state.params.localProcessing = false;
-    regionPicker.cropped(false);
     state.sourceRevision++;
     state.aiCache = null;
     state.isSampleArtwork = false;
@@ -1332,6 +1379,7 @@ function wireEvents(): void {
 
   // Checkboxes
   optRemoveBg.addEventListener('change', () => {
+    backgroundOperation = optRemoveBg.checked ? 'remove' : 'restore';
     state.params.removeBg = optRemoveBg.checked;
     comparisonStage.dataset.removeBg = String(state.params.removeBg);
     scheduleVectorization();
@@ -1413,46 +1461,6 @@ function wireEvents(): void {
 }
 
 // ---------- App Bootstrap ----------
-let fullSource: { image: CanvasImageSource; preview: HTMLCanvasElement; width: number; height: number;
-  name: string; sample: boolean } = { image: state.sourceCanvas, preview: state.sourceCanvas,
-    width: state.sourceCanvas.width, height: state.sourceCanvas.height, name: state.sourceName, sample: true };
-let regionPreviousView: ViewMode = 'compare';
-
-function processRegion(region: Region | null): void {
-  const selected = region ?? { x: 0, y: 0, width: fullSource.width, height: fullSource.height };
-  const scale = artworkWorkingScale(selected.width, selected.height);
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(selected.width*scale));
-  canvas.height = Math.max(1, Math.round(selected.height*scale));
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(fullSource.image, selected.x, selected.y, selected.width, selected.height, 0, 0, canvas.width, canvas.height);
-  beginSourceLoad(region ? 'Procesando el logo seleccionado…' : 'Preparando imagen completa…');
-  state.sourceCanvas = canvas; state.sourceRevision++;
-  state.sourceName = fullSource.name + (region ? '-logo' : '');
-  state.isSampleArtwork = !region && fullSource.sample;
-  state.params.localProcessing = region !== null;
-  state.zoomScale = 1; state.panX = 0; state.panY = 0;
-  regionPicker.cropped(region !== null);
-  updateZoomVisuals(); drawSourceCanvases();
-  sourceDecodePending = false;
-  runVectorizationNow();
-}
-
-const regionPicker = setupRegionPicker({
-  size: () => fullSource,
-  active: active => {
-    if (active) {
-      regionPreviousView = state.viewMode;
-      state.zoomScale = 1; state.panX = 0; state.panY = 0;
-      setViewMode('compare'); drawSourceCanvases(fullSource.preview);
-    } else { setViewMode(regionPreviousView); drawSourceCanvases(); }
-    updateZoomVisuals();
-  },
-  apply: region => processRegion(region), restore: () => processRegion(null),
-});
-
 const TEST_LOGO_ASSETS: Record<string, { file: string; mime: string }> = {
   aurora: { file: 'aurora_logo.jpg', mime: 'image/jpeg' },
   images: { file: 'images.png', mime: 'image/png' },

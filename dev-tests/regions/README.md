@@ -1,5 +1,7 @@
 # Procesamiento independiente por selección
 
+**Documento histórico.** La selección manual descrita aquí fue retirada. El producto ahora detecta regiones y recompone la lámina automáticamente, conservando el resultado global cuando la alternativa no supera la validación. El estado vigente, las pruebas y sus límites están en [regiones automáticas](../automatic/README.md). Las medidas siguientes documentan el experimento anterior y no describen los controles actuales.
+
 Se compararon Samsung, Oracle, Thomson Reuters, Citi, Dell, Zara, Colgate y Cartier con los mismos píxeles de `av_28077.webp`, procesando la lámina y cada recorte por separado. La referencia es el SVG de Vectorizer aportado por el usuario. Sus coordenadas de `logo-grid.ts` solo se usan en la prueba; el producto no reconoce marcas por nombre ni depende de esas coordenadas.
 
 ## Resultado y cambio de estrategia

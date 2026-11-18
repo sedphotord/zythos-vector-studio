@@ -119,19 +119,6 @@
             <span>Código SVG</span>
           </button>
 
-          <button type="button" id="region-select" class="btn btn-secondary" aria-expanded="false" aria-controls="region-fields" disabled>Elegir un logo</button>
-          <div id="region-fields" class="region-fields" hidden>
-            <p>Arrastra un rectángulo sobre el logo, dejando un pequeño margen, o escribe sus coordenadas.</p>
-            <div class="region-coordinates">
-              <label>X <input id="region-x" type="number" min="0" step="1" /></label>
-              <label>Y <input id="region-y" type="number" min="0" step="1" /></label>
-              <label>Ancho <input id="region-width" type="number" min="1" step="1" /></label>
-              <label>Alto <input id="region-height" type="number" min="1" step="1" /></label>
-            </div>
-            <button type="button" id="region-apply" class="btn btn-primary">Vectorizar selección</button>
-            <button type="button" id="region-cancel" class="btn btn-secondary">Cancelar</button>
-          </div>
-          <button type="button" id="region-restore" class="btn btn-secondary" hidden>Imagen completa</button>
           <div class="download-control">
             <button type="button" class="btn btn-primary download-trigger" id="download-toggle" popovertarget="download-menu" aria-expanded="false" aria-controls="download-menu">
               <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
@@ -238,7 +225,13 @@
             <!-- Estado de Procesamiento -->
             <div id="processing-badge" class="processing-pill" hidden role="status" aria-live="polite">
               <progress class="processing-spinner" aria-label="Procesando imagen"></progress>
+              <div id="scan-surface" class="scan-surface" hidden aria-hidden="true">
+                <canvas id="scan-preview"></canvas>
+                <div id="scan-region" class="scan-region" hidden></div>
+                <div class="scan-sweep"></div>
+              </div>
               <span id="processing-text">Vectorizando curvas…</span>
+              <progress id="processing-progress" class="processing-progress" aria-label="Regiones procesadas" hidden></progress>
             </div>
 
             <!-- Escena Única / Comparador Cortina / Rayos X -->
@@ -251,7 +244,6 @@
                     <svg id="wireframe-overlay" class="wireframe-overlay" aria-hidden="true"></svg>
                   </div>
 
-                  <div id="region-overlay" class="region-overlay" hidden aria-hidden="true"><div id="region-selection" class="region-selection"></div></div>
                   <!-- Capa Antes: Raster Original Recortado -->
                   <div id="raster-before-layer" class="raster-before-layer" aria-label="Imagen Original Raster">
                     <canvas id="raster-preview-canvas" class="raster-preview-canvas"></canvas>
@@ -304,6 +296,7 @@
             </div>
           </div>
 
+          <p id="processing-summary" class="processing-summary" role="status" aria-live="polite"></p>
           <!-- Control Nativo de Cortina Antes / Después (Accessible Range Slider) -->
           <div id="split-control-bar" class="split-control-bar">
             <label for="compare-split-slider" class="split-slider-label">

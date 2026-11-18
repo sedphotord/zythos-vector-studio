@@ -647,20 +647,6 @@
     box-shadow: none;
   }
 
-  .region-fields { display: grid; gap: 0.75rem; padding-block: 0.75rem; }
-  .region-fields p { margin: 0; color: var(--ink-secondary); font-size: 0.8rem; }
-  .region-coordinates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-  .region-coordinates label { display: grid; gap: 0.25rem; font-size: 0.8rem; }
-  .region-coordinates input { min-inline-size: 0; inline-size: 100%; box-sizing: border-box; padding: 0.5rem;
-    border: 1px solid var(--border-control); border-radius: 6px; background: var(--surface-elevated); color: var(--ink-primary); }
-  .region-overlay { position: absolute; inset: 0; z-index: 8; touch-action: none;
-    cursor: crosshair; -webkit-user-select: none; user-select: none; overflow: hidden; }
-  .region-selection { position: absolute; box-sizing: border-box; border: 2px solid var(--brand-color);
-    background: rgb(0 102 204 / 10%); box-shadow: 0 0 0 2000px rgb(0 0 0 / 30%); pointer-events: none; }
-  .comparison-stage[data-region-selecting="true"] .raster-before-layer { clip-path: none; z-index: 5; }
-  .comparison-stage[data-region-selecting="true"] .split-divider-line,
-  .comparison-stage[data-region-selecting="true"] .stage-badges-row { visibility: hidden; }
-
   .vector-after-layer,
   .raster-before-layer {
     position: absolute;
@@ -914,6 +900,22 @@
   .processing-pill[hidden] {
     display: none;
   }
+
+  .scan-surface { position: relative; inline-size: min(100%, calc(32vh * var(--scan-ratio, 1)), 420px);
+    overflow: hidden; border: 1px solid var(--border-control); background: white; }
+  #scan-preview { display: block; inline-size: 100%; block-size: 100%; }
+  .scan-region { position: absolute; box-sizing: border-box; border: 2px solid var(--brand-color); background: rgb(0 102 204 / 9%); }
+  .scan-region[data-decision="local"] { border-color: #16834b; background: rgb(22 131 75 / 10%); }
+  .scan-region[data-decision="global"] { border-color: #8b6713; background: rgb(139 103 19 / 8%); }
+  .scan-sweep { position: absolute; inset-inline: 0; block-size: 2px; background: var(--brand-color);
+    box-shadow: 0 -10px 24px rgb(0 102 204 / 20%); animation: scan-sweep 2.8s ease-in-out infinite alternate; }
+  @keyframes scan-sweep { from { top: 0; } to { top: calc(100% - 2px); } }
+  .processing-pill:has(.scan-surface:not([hidden])) .processing-spinner { display: none; }
+  .processing-progress { inline-size: min(100%, 20rem); accent-color: var(--brand-color); }
+  .processing-summary { margin: 0; color: var(--ink-secondary); font-size: 0.8rem; }
+  .processing-summary:empty { display: none; }
+  .comparison-stage[data-source-state="error"] .scan-sweep { display: none; }
+  @media (prefers-reduced-motion: reduce) { .scan-sweep { animation: none; top: 50%; opacity: 0.5; } }
 
   .processing-spinner {
     appearance: none;

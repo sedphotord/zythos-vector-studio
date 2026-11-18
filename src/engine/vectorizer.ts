@@ -1,4 +1,5 @@
 import type { VectorizerParams } from './presets';
+import type { ProcessingProgress, RegionDecision } from './automaticVectorizer';
 import { traceSharedNeutralRegions } from './sharedRegions';
 import {
   fitCappedArch,
@@ -65,6 +66,10 @@ export interface VectorLayer {
 }
 
 export interface VectorizationStats {
+  detectedRegions?: number;
+  locallyProcessedRegions?: number;
+  regionDecisions?: RegionDecision[];
+  cacheHit?: boolean;
   width: number;
   height: number;
   processWidth: number;
@@ -86,6 +91,7 @@ export interface VectorizationStats {
 }
 
 export interface VectorizationResult {
+  primitives?: Array<{kind:'ellipse'|'roundrect'|'arc';x:number;y:number;count:number}>;
   svgString: string;
   layers: VectorLayer[];
   stats: VectorizationStats;
@@ -3348,7 +3354,7 @@ function fmt(n: number): string {
   return Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(2).replace(/\.?0+$/, '');
 }
 
-function commandsToSvgPath(cmds: VectorCommand[]): string {
+export function commandsToSvgPath(cmds: VectorCommand[]): string {
   let d = '';
   for (const cmd of cmds) {
     if (cmd.type === 'M') {
@@ -3599,7 +3605,8 @@ export function vectorizeSourceCanvas(
   sourceCanvas: AnyCanvas,
   params: VectorizerParams,
   sourceRevision = 0,
-  aiUpscaledCanvas: AnyCanvas | null = null
+  aiUpscaledCanvas: AnyCanvas | null = null,
+  onProgress?: (progress: ProcessingProgress) => void
 ): VectorizationResult {
   const t0 = performance.now();
 
@@ -3625,6 +3632,7 @@ export function vectorizeSourceCanvas(
     let procH: number;
     let upsampledByBicubic = false;
 
+    onProgress?.({phase:'palette'});
     // Rebuild a clean flat-color version first (super-resolved for small inputs): pure
     // palette + edge-blend unmixing, so the tracer never sees AA fringes or JPEG noise.
     const refined = !aiUpscaledCanvas && params.coverageRefinement === true && params.preBlur === 0
@@ -3694,6 +3702,7 @@ export function vectorizeSourceCanvas(
 
     let bgInfo: BackgroundInfo | null = null;
     if (params.removeBg) {
+      onProgress?.({phase:'background'});
       bgInfo = detectAndRemoveBackground(smoothed, procW, procH, transparentMask, params.presetId === 'illustration');
     }
 
@@ -3701,6 +3710,7 @@ export function vectorizeSourceCanvas(
     // Restored low-res inputs already carry their exact palette and clean labels.
     const usesRestoredLabels =
       restored !== null && restored.canvas.width === procW && restored.canvas.height === procH;
+    onProgress?.({phase:'palette'});
     const { labels, palette } = usesRestoredLabels
       ? labelsFromRestoration(restored.labels, restored.palette, transparentMask, bgInfo, params.presetId === 'illustration')
       : quantizeColors(smoothed, procW, procH, transparentMask, params, bgInfo);
@@ -3742,6 +3752,7 @@ export function vectorizeSourceCanvas(
       .sort((a, b) => preCounts[b] - preCounts[a])
       .forEach((idx, rank) => (stackRank[idx] = rank));
 
+    onProgress?.({phase:'contours'});
     const rawLoopsByColor = extractSubpixelLayerContours(
       edgePixels,
       labels,
@@ -4045,8 +4056,10 @@ export function vectorizeSourceCanvas(
     }
   }
 
+  onProgress?.({phase:'fitting'});
   // Stage 5: Fit Schneider least-squares cubic Beziers + exact straight lines
   const layers: VectorLayer[] = [];
+  const primitives: NonNullable<VectorizationResult['primitives']> = [];
   const allNodes: VectorNodePoint[] = [];
   const wireframePaths: string[] = [];
 
@@ -4116,6 +4129,7 @@ export function vectorizeSourceCanvas(
         circlesCount++;
         curvesCount += 4;
       } else if (item.shapeFit) {
+        primitives.push({kind:item.shapeFit.kind,x:item.shapeFit.cx*scaleX,y:item.shapeFit.cy*scaleY,count:1});
         const shaped = shapeCommands(item.shapeFit, scaleX, scaleY, item.isHole);
         const cmds = shaped.commands as VectorCommand[];
         layerCommands.push(...cmds);
@@ -4174,6 +4188,7 @@ export function vectorizeSourceCanvas(
         const fitted = arch ?? arced?.loop ?? (simplify && !polygon && !cleanLetterEdges
           ? simplifyFittedSegments(traced, item.points, 0.26) : compact);
         if (arced) ellipticArcsCount += arced.arcs;
+        if (arced) primitives.push({kind:'arc',x:traced.startX*scaleX,y:traced.startY*scaleY,count:arced.arcs});
 
         const fitX = (x: number) => Math.max(item.leftGuard ?? -Infinity,
           Math.min(item.rightGuard ?? Infinity, x)) * scaleX;
@@ -4258,6 +4273,7 @@ export function vectorizeSourceCanvas(
   const svgBytes = new Blob([svgString]).size;
 
   return {
+    primitives,
     svgString,
     layers,
     stats: {

@@ -1,6 +1,6 @@
 # Zythos: estado y esquema de trabajo para continuar
 
-Actualizado tras publicar el procesamiento independiente por selección. Idioma del usuario: español.
+Actualizado con regiones automáticas, escáner de progreso y caché de ambos estados del fondo. Idioma del usuario: español.
 
 Este documento describe trabajo realizado, limitaciones comprobadas y un plan pendiente. No sustituye las instrucciones del usuario ni las reglas del entorno de la IA que continúe. Las propuestas indicadas como pendientes todavía no están implementadas.
 
@@ -70,6 +70,8 @@ Hay geometría determinista y una red pequeña de refinamiento de cobertura. No 
 | Archivo o carpeta | Responsabilidad |
 | --- | --- |
 | `src/engine/vectorizer.ts` | Orquestación, cuantización, contornos, capas, ajustes y SVG |
+| `src/engine/regionDetection.ts` | Detección geométrica de regiones de láminas claras/transparente |
+| `src/engine/automaticVectorizer.ts` | Comparación global/local, recomposición y caché de cuatro variantes |
 | `src/engine/lowResRestore.ts` | Restauración, paleta, mezclas de borde y aumento de resolución |
 | `src/engine/tracer.ts` | Trazado, ajuste Bézier, rectas y simplificación |
 | `src/engine/shapeFit.ts` | Elipses, rectángulos redondeados y arcos parciales |
@@ -101,13 +103,15 @@ Hay geometría determinista y una red pequeña de refinamiento de cobertura. No 
 
 ### Procesamiento de logos por separado
 
-Ya existe **Elegir un logo** en la barra lateral. Permite arrastrar una selección sobre el original o escribir coordenadas, vectorizar esa zona y volver con **Imagen completa**. Se puede elegir otro logo a partir del original conservado, sin recortar sucesivamente sobre el recorte anterior. No hay separación automática de todos los logos ni exportación por lote.
+**La selección manual se retiró por petición del usuario**, incluido `src/regionPicker.ts`. No restaurar botones ni campos de recorte. Las láminas compatibles se dividen automáticamente por agrupación geométrica y espacios en blanco. Se clasifica cada región por complejidad, se prueba resolución local, se valida contra el raster y se recompone la imagen completa. Donde no hay mejora suficiente o un trazado cruza un límite se conserva el resultado global. No hay exportación de archivos por lote.
 
-Se conserva el original decodificado hasta 24 millones de píxeles; las imágenes mayores usan la fuente limitada. La selección y sus coordenadas utilizan ese original, no el visor reducido. El modo `localProcessing` conserva la resolución nativa de las regiones de al menos 200 px dentro de los límites del restaurador y mantiene la evidencia de bordes para reconstruir tinta plana. La caché incluye este modo. Cambiar preset dentro de una selección no debe desactivarlo; cargar otra imagen o muestra lo reinicia.
+Se conserva una fuente de hasta 6000 px de lado y 16 millones de píxeles; las imágenes mayores se reducen. El visor usa como máximo 1600 px y el escáner 800 px. El procesamiento global mantiene su límite de 3200 px/5,76 millones. El modo interno `localProcessing` conserva la evidencia nativa de los recortes dentro de los límites del restaurador. La detección no reconoce marcas por nombre: puede separar textos/símbolos o fragmentos y recurre al global si la lámina es ambigua, oscura, densa o demasiado pequeña.
 
-Comparación de ocho logos frente al SVG aportado: seis reducen su error RGB al procesarse con este modo; media 2,54155 → 2,02403/255. Dell y Colgate siguen peores en esa comparación, por lo que no se sustituye toda la lámina automáticamente. Leer `dev-tests/regions/README.md`, las métricas y la lámina de comparación. Las coordenadas conocidas del banco solo se usan para pruebas, nunca para reconocer marcas en producción.
+Prueba automática actual: 67 regiones candidatas en `av_28077.webp`, cinco alternativas aceptadas. Nodos 30.710 → 29.612, SVG 949.559 → 920.686 bytes. Frente al SVG aportado, error medio de 64 marcas 3,88640 → 3,81659/255: cuatro mejoran, Santander empeora ligeramente y 59 se mantienen. No es una mejora uniforme ni una garantía de igualdad con Vectorizer. Tiempo nativo observado: 57,9 s. Leer `dev-tests/automatic/README.md`, decisiones y comparaciones. `dev-tests/regions/README.md` es histórico. Las coordenadas conocidas solo sirven para evaluación, nunca para reconocer marcas en producción.
 
-Código nuevo: `src/regionPicker.ts`; integración en `src/main.ts`. Pruebas de selección con fuente de 4000×2000, arrastre, coordenadas, cancelación, recuperación del original y preservación del hueco de un anillo. La revisión visual del navegador sigue pendiente por el error de inicio del entorno.
+Código: `regionDetection.ts`, `automaticVectorizer.ts`, worker/cliente y `main.ts`. Caché LRU de cuatro variantes de parámetros de la misma fuente en memoria: se calcula cada estado del fondo una primera vez y luego se reutiliza al alternar. No persiste al recargar la página. Cambiar fuente/IA invalida; muchas combinaciones pueden expulsar entradas. Las copias devueltas aíslan las ediciones de paleta del resultado guardado.
+
+El escáner usa la imagen actual, marca la región activa y recibe etapas reales del worker. La línea de barrido indica actividad, no un recorrido de píxeles. El progreso determinado cuenta regiones terminadas; no inventar porcentajes por tiempo. «Sin fondo» muestra «Eliminando fondo» y al desactivar, «Restaurando fondo». Se prueban cancelación, fuente 4000×2000, recomposición con cambios reales, huecos, círculos, PDF/EPS/DXF, caché de ambas variantes, paleta explícita y mensajes. La revisión visual de la interfaz en navegador sigue pendiente por el error de inicio del entorno.
 
 ### Opciones generales
 
@@ -123,7 +127,7 @@ Código nuevo: `src/regionPicker.ts`; integración en `src/main.ts`. Pruebas de 
 - Mientras cambia la imagen se vacían el SVG, los nodos, la paleta, el código y las estadísticas; las exportaciones quedan deshabilitadas hasta obtener el resultado nuevo.
 - Las cargas y los resultados de procesamiento antiguos se invalidan. Un archivo lento no puede reemplazar una selección posterior ni una muestra elegida después.
 - Un archivo que no se puede abrir muestra un error recuperable. Cambiar parámetros después de ese error no debe resucitar la imagen anterior; subir otro archivo o elegir una muestra permite continuar.
-- El indicador es un `<progress>` indeterminado, con animación reducida cuando se solicita menos movimiento. No mostrar porcentajes inventados.
+- El indicador es indeterminado durante etapas sin total conocido y cuenta regiones cuando existe ese total. El barrido queda estático con movimiento reducido. No mostrar porcentajes inventados.
 
 ### Última corrección: fondo y cambio de imagen
 
@@ -220,6 +224,8 @@ Funciones de cada comprobación:
 
 - `npm test`: casos estructurales, cuatro muestras con ambas posiciones de «Sin fondo», detalles pequeños, fondo exterior, colibrí restaurado a varios tamaños, 40 posiciones del desplegable, estructura de PDF/EPS/DXF y pruebas de carga de imágenes.
 - `dev-tests/check-image-loading.cjs`: carga inicial, decodificaciones superpuestas, resultado obsoleto del procesador, cambios de parámetros mientras se decodifica, archivo inválido, recuperación eligiendo muestra y liberación de URL temporales. Usa `happy-dom@21.0.4` como dependencia de desarrollo, sin añadirlo al código de producción.
+- `dev-tests/check-vectorize-client.cjs`: progreso con ID correcto, cancelación de ajustes, reutilización de píxeles, sustitución inmediata del worker al cambiar imagen y respaldo sin worker.
+- `dev-tests/check-automatic.cjs`: detección y recomposición, extremos exactos de curvas, huecos, círculos y exportaciones, cancelación, copias aisladas, caché de ambos fondos, invalidación y límite de colores. `--sheet` regenera el SVG completo de la lámina. `compare-automatic.cjs` compara ese SVG con el anterior y con la referencia real aportada.
 - `npm run benchmark`: genera `structure-current.json` y `structure-current-nodes.png`.
 - `check-benchmark.cjs`: exige conservar los 60 casos, no subir más de 0,15/255 por caso ni más del 1 % de error medio, no perder estructuras antes correctas y no aumentar nodos medios.
 - Esos umbrales son presupuestos del banco, no garantías universales. No relajarlos ni sustituir la referencia para ocultar una regresión.
@@ -265,11 +271,11 @@ El Canvas del navegador y el Canvas nativo pueden producir diferencias. Comparar
 
 ### Fase A. Procesamiento por regiones y preservación de detalle
 
-Estado: se implementó selección manual independiente con conservación del original y ajuste de restauración regional. Sigue pendiente la detección automática de regiones y la recomposición de una lámina completa. No activar automáticamente el recorte estándar: empeoró cinco de ocho casos y aumentó mucho los nodos; el modo regional corregido mejora seis de ocho frente a la lámina, con límites documentados.
+Estado: implementadas detección automática, tratamiento local condicionado por complejidad, validación y recomposición. Selección manual eliminada. El respaldo global protege contra alternativas locales peores según error raster, estructura y nodos. Aún falta mejorar agrupación semántica, rendimiento y selectividad: Santander demuestra que mejorar frente al raster puede empeorar ligeramente frente a la interpretación del competidor. No aceptar todos los recortes automáticamente ni ocultar esa limitación.
 
 1. Medir la diferencia de cada logo al procesarlo solo y dentro de la lámina, utilizando sus coordenadas conocidas para diagnóstico.
 2. Separar qué errores nacen de la reducción de resolución, la paleta global, la restauración, el trazado y el ajuste final.
-3. Prototipar detección genérica de regiones o tiles con contexto, sin depender de `LOGO_GRID` ni de nombres de marcas en producción.
+3. Mejorar la agrupación genérica de símbolos y textos, sin depender de `LOGO_GRID` ni de nombres de marcas en producción.
 4. Mantener resolución local y paletas locales donde haga falta. Conservar coordenadas globales, superposiciones, huecos, márgenes y orden de capas al recomponer.
 5. Limitar memoria y tiempo; evitar procesar toda la imagen enorme a máxima resolución como única solución.
 6. Probar logos aislados, láminas, fondos transparentes y elementos que atraviesen un límite de región.
