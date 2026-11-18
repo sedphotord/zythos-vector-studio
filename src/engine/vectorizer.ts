@@ -1,6 +1,7 @@
 import type { VectorizerParams } from './presets';
 import type { ProcessingProgress, RegionDecision } from './automaticVectorizer';
 import { traceSharedNeutralRegions } from './sharedRegions';
+import { harmonizeCircles } from './jointFit';
 import {
   fitCappedArch,
   fitStraightCutout,
@@ -4058,6 +4059,8 @@ export function vectorizeSourceCanvas(
       }
     }
   }
+
+  if (params.jointRepeats !== false) harmonizeCircles(allCircleCandidates, Math.max(1, Math.max(origW, origH) / 500));
 
   onProgress?.({phase:'fitting'});
   // Stage 5: Fit Schneider least-squares cubic Beziers + exact straight lines

@@ -20,6 +20,8 @@ export interface VectorizerParams {
   neutralMetalTones?: boolean;
   /** Share fitted interfaces between touching fills of any colour (default on). */
   generalSharedBoundaries?: boolean;
+  /** Enforce equal radius, shared axes and even pitch across repeated circles (default on). */
+  jointRepeats?: boolean;
   simplifyContours?: boolean;
   coverageRefinement?: boolean;
   localProcessing?: boolean;
