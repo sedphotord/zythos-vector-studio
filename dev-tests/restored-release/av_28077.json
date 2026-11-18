@@ -1,0 +1,20 @@
+{
+  "width": 3200,
+  "height": 1800,
+  "processWidth": 3200,
+  "processHeight": 1800,
+  "totalPaths": 2160,
+  "totalNodes": 30051,
+  "colorCount": 48,
+  "elapsedMs": 48507,
+  "svgBytes": 893115,
+  "circlesCount": 115,
+  "ellipsesCount": 27,
+  "roundRectsCount": 45,
+  "ellipticArcsCount": 64,
+  "linesCount": 16071,
+  "cornersCount": 14198,
+  "curvesCount": 13980,
+  "sharedRegionCount": 2,
+  "coverageRefined": false
+}

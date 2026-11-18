@@ -1,4 +1,4 @@
-name: Vector quality
+name: Restored release verification
 on:
   push:
     branches: [main]
@@ -19,6 +19,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run benchmark
-      - run: node dev-tests/check-benchmark.cjs
       - run: npm run build

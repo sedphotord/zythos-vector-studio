@@ -224,11 +224,7 @@
 
             <!-- Estado de Procesamiento -->
             <div id="processing-badge" class="processing-pill" hidden role="status" aria-live="polite">
-              <progress class="processing-spinner" aria-label="Procesando imagen"></progress>
-              <div id="scan-surface" class="scan-surface" hidden aria-hidden="true">
-                <canvas id="scan-preview"></canvas>
-                <div class="scan-sweep"></div>
-              </div>
+              <span class="processing-dot" aria-hidden="true"></span>
               <span id="processing-text">Vectorizando curvas…</span>
             </div>
 
@@ -294,7 +290,6 @@
             </div>
           </div>
 
-          <p id="processing-summary" class="processing-summary" role="status" aria-live="polite"></p>
           <!-- Control Nativo de Cortina Antes / Después (Accessible Range Slider) -->
           <div id="split-control-bar" class="split-control-bar">
             <label for="compare-split-slider" class="split-slider-label">

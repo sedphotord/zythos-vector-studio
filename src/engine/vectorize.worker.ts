@@ -5,7 +5,7 @@
  * worker keeps one OffscreenCanvas per revision so the engine's stage cache still hits
  * when only fitting parameters change.
  */
-import { createCachedVectorizer } from './cachedVectorizer';
+import { vectorizeSourceCanvas } from './vectorizer';
 import type { VectorizerParams } from './presets';
 
 export interface WorkerRequest {
@@ -31,13 +31,9 @@ function toCanvas(img: { width: number; height: number; pixels: Uint8ClampedArra
 }
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
-const vectorizeAutomatically = createCachedVectorizer();
-let cancellation = 0;
 
-scope.onmessage = async (ev: MessageEvent<WorkerRequest | {cancel:true}>) => {
+scope.onmessage = (ev: MessageEvent<WorkerRequest>) => {
   const req = ev.data;
-  if ('cancel' in req) { cancellation++; return; }
-  const version = cancellation;
   try {
     if (req.source) {
       sourceCanvas = toCanvas(req.source);
@@ -54,13 +50,9 @@ scope.onmessage = async (ev: MessageEvent<WorkerRequest | {cancel:true}>) => {
       aiKey = req.aiKey;
     }
     const ai = req.aiKey !== null && req.aiKey === aiKey ? aiCanvas : null;
-    const result = await vectorizeAutomatically(sourceCanvas, req.params, req.revision, ai,
-      progress => scope.postMessage({id:req.id,progress}),()=>version!==cancellation);
+    const result = vectorizeSourceCanvas(sourceCanvas, req.params, req.revision, ai);
     scope.postMessage({ id: req.id, ok: true, result });
   } catch (err) {
-    if (err instanceof DOMException && err.name==='AbortError') {
-      scope.postMessage({id:req.id,ok:true,cancelled:true}); return;
-    }
     scope.postMessage({ id: req.id, ok: false, error: String(err) });
   }
 };

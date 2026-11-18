@@ -1,6 +1,5 @@
 import { createCanvas, get2d, type AnyCanvas } from './canvas';
 import weights from './coverageWeights.json';
-import { preservesCoverageTopology } from './coverageTopology';
 
 function cubic(distance: number): number {
   const d = Math.abs(distance);
@@ -76,17 +75,12 @@ export function refineSmallNeutralMark(source: AnyCanvas): AnyCanvas | null {
   const first = convolve(input, size, size, 1, 12, 5, weights[0], true);
   const second = convolve(first, size, size, 12, 12, 3, weights[1], true);
   const residual = convolve(second, size, size, 12, 1, 3, weights[2], false);
-  const candidate = new Float32Array(input.length);
-  for (let i = 0; i < input.length; i++) candidate[i] = Math.max(0, Math.min(1, input[i] + residual[i]));
-  // Keep the deterministic reconstruction if the network joins separate pieces
-  // or closes an opening that remains clear at several coverage thresholds.
-  if (!preservesCoverageTopology(input, candidate, size, size)) return null;
   const canvas = createCanvas(size, size);
   const output = get2d(canvas);
   if (!output) return null;
   const raster = output.createImageData(size, size);
   for (let i = 0; i < input.length; i++) {
-    const gray = Math.round(255 * (1 - candidate[i]));
+    const gray = Math.round(255 * (1 - input[i] - residual[i]));
     raster.data.fill(gray, i * 4, i * 4 + 3);
     raster.data[i * 4 + 3] = 255;
   }

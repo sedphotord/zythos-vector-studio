@@ -901,79 +901,11 @@
     display: none;
   }
 
-  .scan-surface { position: relative; inline-size: min(100%, calc(32vh * var(--scan-ratio, 1)), 420px);
-    overflow: hidden; border: 1px solid var(--border-control); background: white; }
-  #scan-preview { display: block; inline-size: 100%; block-size: 100%; }
-  .scan-sweep { position: absolute; inset-inline: 0; block-size: 2px; background: var(--brand-color);
-    box-shadow: 0 -10px 24px rgb(0 102 204 / 20%); animation: scan-sweep 2.8s ease-in-out infinite alternate; }
-  @keyframes scan-sweep { from { top: 0; } to { top: calc(100% - 2px); } }
-  .processing-pill:has(.scan-surface:not([hidden])) .processing-spinner { display: none; }
-  .processing-summary { margin: 0; color: var(--ink-secondary); font-size: 0.8rem; }
-  .processing-summary:empty { display: none; }
-  .comparison-stage[data-source-state="error"] .scan-sweep { display: none; }
-  @media (prefers-reduced-motion: reduce) { .scan-sweep { animation: none; top: 50%; opacity: 0.5; } }
-
-  .processing-spinner {
-    appearance: none;
-    flex: 0 0 auto;
-    inline-size: 1rem;
-    block-size: 1rem;
-    border: 2px solid currentColor;
-    border-inline-end-color: transparent;
+  .processing-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
     border-radius: 50%;
-    background: transparent;
-    animation: processing-spin 1s linear infinite;
-  }
-
-  .processing-spinner::-webkit-progress-bar { display: none; }
-  .processing-spinner::-webkit-progress-value { display: none; }
-  .processing-spinner::-moz-progress-bar { background: transparent; }
-
-  @keyframes processing-spin {
-    to { transform: rotate(1turn); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .processing-spinner { animation-duration: 6s; }
-  }
-
-  .comparison-stage[data-source-state="loading"],
-  .comparison-stage[data-source-state="error"] {
-    background: var(--surface-elevated);
-  }
-
-  .comparison-stage[data-source-state="loading"] > .stage-viewport,
-  .comparison-stage[data-source-state="loading"] > .side-by-side-viewport,
-  .comparison-stage[data-source-state="error"] > .stage-viewport,
-  .comparison-stage[data-source-state="error"] > .side-by-side-viewport {
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .comparison-stage[data-source-state="loading"] .processing-pill,
-  .comparison-stage[data-source-state="error"] .processing-pill {
-    inset: 0;
-    transform: none;
-    justify-content: center;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1.5rem;
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink-secondary);
-    font-size: 0.95rem;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  .comparison-stage[data-source-state="loading"] .processing-spinner {
-    inline-size: 2rem;
-    block-size: 2rem;
-    color: var(--brand-color);
-  }
-
-  .comparison-stage[data-source-state="error"] .processing-spinner {
-    display: none;
+    background-color: #30d158;
   }
 
   /* ---------- Accessible Split Control Bar ---------- */
