@@ -4,9 +4,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { createRequire, Module } = require('node:module');
 const { join, resolve } = require('node:path');
+const { tmpdir } = require('node:os');
 const { buildSync } = require('esbuild');
 
-const cache = createRequire(join(resolve(process.argv[2]), 'package.json'));
+const cache = createRequire(join(resolve(process.argv[2] || '.'), 'package.json'));
 const { createCanvas, ImageData } = cache('@napi-rs/canvas');
 const { Resvg } = cache('@resvg/resvg-js');
 global.document = { createElement: () => createCanvas(512, 512) };
@@ -22,6 +23,9 @@ function load(entry) {
 const { generateSampleRaster, SAMPLE_ARTWORKS, STUDIO_PRESETS } = load('src/engine/presets.ts');
 const { vectorizeSourceCanvas } = load('src/engine/vectorizer.ts');
 const { downloadPosition } = load('src/downloadPosition.ts');
+const { exportToPdf, exportToEps, exportToDxf, exportToSvg } = load('src/engine/exporters.ts');
+const outputDir = resolve(process.argv[2] || join(tmpdir(), 'zythos-verification'));
+fs.mkdirSync(outputDir, { recursive: true });
 const landmarks = {
   hummingbird: [[375, 144], [322, 155]],
   cupertino: [[256, 212], [256, 256], [376, 136]],
@@ -36,6 +40,22 @@ for (const [row, sample] of SAMPLE_ARTWORKS.entries()) {
   const source = generateSampleRaster(sample.id);
   const params = STUDIO_PRESETS.find(preset => preset.id === sample.recommendedPreset);
   const svg = vectorizeSourceCanvas(source, { presetId: params.id, ...params.params });
+  const pdf = exportToPdf(svg);
+  const xref = Number(pdf.match(/startxref\n(\d+)/)[1]);
+  assert.equal(pdf.slice(xref, xref + 4), 'xref', sample.id + ' has an invalid PDF index');
+  const offsets = pdf.slice(xref).matchAll(/^(\d{10}) 00000 n /gm);
+  for (const [index, offset] of [...offsets].entries())
+    assert.ok(pdf.slice(Number(offset[1])).startsWith(`${index + 1} 0 obj`), 'PDF object offset is invalid');
+  assert.equal((pdf.match(/^f\*$/gm) || []).length, svg.layers.filter(layer => layer.visible).length,
+    'PDF must retain even-odd holes in every visible layer');
+  const eps = exportToEps(svg), dxf = exportToDxf(svg);
+  assert.ok(eps.startsWith('%!PS-Adobe-3.0 EPSF-3.0'));
+  assert.equal((eps.match(/^eofill$/gm) || []).length, svg.layers.filter(layer => layer.visible).length);
+  assert.ok(dxf.includes('\nLWPOLYLINE\n') && dxf.endsWith('0\nEOF\n'));
+  fs.writeFileSync(join(outputDir, sample.id + '.pdf'), pdf);
+  fs.writeFileSync(join(outputDir, sample.id + '.svg'), exportToSvg(svg, false));
+  fs.writeFileSync(join(outputDir, sample.id + '-export.png'), new Resvg(exportToSvg(svg, false),
+    { background: 'white', font: { loadSystemFonts: false } }).render().asPng());
   const rendered = new Resvg(svg.svgString, { background: 'white', font: { loadSystemFonts: false } }).render();
   if (params.params.removeBg) {
     const transparent = new Resvg(svg.svgString, { font: { loadSystemFonts: false } }).render().pixels;
@@ -66,7 +86,7 @@ for (const [row, sample] of SAMPLE_ARTWORKS.entries()) {
   proof.drawImage(vector, 268, y + 28, 256, 256);
   console.log(sample.id + ' preserved its details, MAE ' + mae.toFixed(3));
 }
-fs.writeFileSync(join(resolve(process.argv[2]), 'samples-verified.png'), proofs.toBuffer('image/png'));
+fs.writeFileSync(join(outputDir, 'samples-verified.png'), proofs.toBuffer('image/png'));
 
 let placements = 0;
 for (const [width, height] of [[320, 480], [390, 844], [667, 320], [1024, 600], [1440, 900]]) {

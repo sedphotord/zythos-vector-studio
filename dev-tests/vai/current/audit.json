@@ -1,0 +1,284 @@
+{
+  "stats": {
+    "width": 5000,
+    "height": 2813,
+    "processWidth": 3200,
+    "processHeight": 1800,
+    "totalPaths": 2168,
+    "totalNodes": 30710,
+    "colorCount": 45,
+    "elapsedMs": 25997,
+    "svgBytes": 949559,
+    "circlesCount": 97,
+    "ellipsesCount": 33,
+    "roundRectsCount": 45,
+    "ellipticArcsCount": 75,
+    "linesCount": 16387,
+    "cornersCount": 14243,
+    "curvesCount": 14323,
+    "sharedRegionCount": 2,
+    "coverageRefined": false
+  },
+  "logos": [
+    {
+      "name": "Samsung",
+      "nodes": 98
+    },
+    {
+      "name": "Louis Vuitton",
+      "nodes": 160
+    },
+    {
+      "name": "Honda",
+      "nodes": 4542
+    },
+    {
+      "name": "Oracle",
+      "nodes": 136
+    },
+    {
+      "name": "H&M",
+      "nodes": 99
+    },
+    {
+      "name": "Pepsi",
+      "nodes": 52
+    },
+    {
+      "name": "American Express",
+      "nodes": 582
+    },
+    {
+      "name": "SAP",
+      "nodes": 185
+    },
+    {
+      "name": "Nike",
+      "nodes": 39
+    },
+    {
+      "name": "Amazon",
+      "nodes": 160
+    },
+    {
+      "name": "UPS",
+      "nodes": 92
+    },
+    {
+      "name": "J.P. Morgan",
+      "nodes": 185
+    },
+    {
+      "name": "Budweiser",
+      "nodes": 2744
+    },
+    {
+      "name": "Nescafé",
+      "nodes": 183
+    },
+    {
+      "name": "IKEA",
+      "nodes": 94
+    },
+    {
+      "name": "HSBC",
+      "nodes": 90
+    },
+    {
+      "name": "Canon",
+      "nodes": 66
+    },
+    {
+      "name": "Kellogg’s",
+      "nodes": 160
+    },
+    {
+      "name": "Sony",
+      "nodes": 82
+    },
+    {
+      "name": "eBay",
+      "nodes": 103
+    },
+    {
+      "name": "Thomson Reuters",
+      "nodes": 729
+    },
+    {
+      "name": "Goldman Sachs",
+      "nodes": 179
+    },
+    {
+      "name": "Gucci",
+      "nodes": 54
+    },
+    {
+      "name": "L’Oréal",
+      "nodes": 75
+    },
+    {
+      "name": "Philips",
+      "nodes": 71
+    },
+    {
+      "name": "Citi",
+      "nodes": 79
+    },
+    {
+      "name": "Dell",
+      "nodes": 44
+    },
+    {
+      "name": "Zara",
+      "nodes": 87
+    },
+    {
+      "name": "Accenture",
+      "nodes": 130
+    },
+    {
+      "name": "Siemens",
+      "nodes": 87
+    },
+    {
+      "name": "Volkswagen",
+      "nodes": 1661
+    },
+    {
+      "name": "Nintendo",
+      "nodes": 155
+    },
+    {
+      "name": "Heinz",
+      "nodes": 139
+    },
+    {
+      "name": "Ford",
+      "nodes": 1795
+    },
+    {
+      "name": "Colgate",
+      "nodes": 96
+    },
+    {
+      "name": "Danone",
+      "nodes": 770
+    },
+    {
+      "name": "AXA",
+      "nodes": 182
+    },
+    {
+      "name": "Morgan Stanley",
+      "nodes": 184
+    },
+    {
+      "name": "Nestlé",
+      "nodes": 778
+    },
+    {
+      "name": "BlackBerry",
+      "nodes": 176
+    },
+    {
+      "name": "Xerox",
+      "nodes": 405
+    },
+    {
+      "name": "MTV",
+      "nodes": 87
+    },
+    {
+      "name": "Audi",
+      "nodes": 3852
+    },
+    {
+      "name": "Adidas",
+      "nodes": 118
+    },
+    {
+      "name": "Hyundai",
+      "nodes": 120
+    },
+    {
+      "name": "KFC",
+      "nodes": 870
+    },
+    {
+      "name": "Sprite",
+      "nodes": 831
+    },
+    {
+      "name": "Caterpillar",
+      "nodes": 179
+    },
+    {
+      "name": "Avon",
+      "nodes": 51
+    },
+    {
+      "name": "Hermès",
+      "nodes": 770
+    },
+    {
+      "name": "Allianz",
+      "nodes": 235
+    },
+    {
+      "name": "Santander",
+      "nodes": 193
+    },
+    {
+      "name": "Panasonic",
+      "nodes": 149
+    },
+    {
+      "name": "Cartier",
+      "nodes": 302
+    },
+    {
+      "name": "Kleenex",
+      "nodes": 105
+    },
+    {
+      "name": "Porsche",
+      "nodes": 1997
+    },
+    {
+      "name": "Tiffany & Co.",
+      "nodes": 210
+    },
+    {
+      "name": "Shell",
+      "nodes": 457
+    },
+    {
+      "name": "Visa",
+      "nodes": 88
+    },
+    {
+      "name": "Yahoo!",
+      "nodes": 90
+    },
+    {
+      "name": "Moët & Chandon",
+      "nodes": 758
+    },
+    {
+      "name": "Jack Daniel’s",
+      "nodes": 1165
+    },
+    {
+      "name": "Barclays",
+      "nodes": 215
+    },
+    {
+      "name": "Adobe",
+      "nodes": 97
+    },
+    {
+      "name": "Marcas recortadas al pie",
+      "nodes": 141
+    }
+  ]
+}

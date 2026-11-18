@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Vectorizador de imágenes de alta calidad con comparador Antes/Después y estética Apple Minimalist Light.",
   "scripts": {
+    "test": "node dev-tests/check-topology.cjs && node dev-tests/check-samples.cjs",
+    "benchmark": "node dev-tests/benchmark-structure.cjs . dev-tests/edge-training/structure-current.json",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
@@ -17,6 +19,8 @@
     "upscaler": "^1.0.0"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "1.1.1",
+    "@resvg/resvg-js": "2.6.2",
     "typescript": "^5.8.2",
     "vite": "^6.2.0"
   }

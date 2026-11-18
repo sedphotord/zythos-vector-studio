@@ -4123,6 +4123,9 @@ export function vectorizeSourceCanvas(
         const cleanLetterEdges = params.simplifyContours !== false && params.presetId === 'logo' &&
           params.curveSmoothing >= 60 && params.pathPrecision <= 8 &&
           (stage.coverageRefined || Math.min(origW, origH) >= 200);
+        const smallLogo = params.simplifyContours !== false && params.presetId === 'logo' &&
+          params.curveSmoothing >= 60 && params.pathPrecision <= 8 &&
+          Math.min(origW, origH) >= 32 && Math.max(origW, origH) <= 160;
         const letterFitScale = cleanLetterEdges && !stage.coverageRefined
           ? Math.max(1, Math.min(1.8, procW / origW * 0.9)) : 1;
         const traced = polygon ?? fitTracedLoop(item.points, {
@@ -4141,8 +4144,12 @@ export function vectorizeSourceCanvas(
           : null;
         // Partial elliptic arcs: stretches following the contour's dominant ellipse (an
         // oval whose edge a letter touches) become exact arcs; the rest stays as traced.
-        const compact = cleanLetterEdges && !polygon
-          ? simplifyFittedSegments(traced, item.points, stage.coverageRefined ? 0.42 : 0.32, true)
+        const compact = (cleanLetterEdges || smallLogo) && !polygon
+          // Bound redundant-segment removal in source pixels after restoration;
+          // retain the original corner fit instead of smoothing glyphs again.
+          ? simplifyFittedSegments(traced, item.points,
+            smallLogo ? Math.min(1.1, Math.max(0.32, procW / origW * 0.08))
+              : stage.coverageRefined ? 0.42 : 0.32, true)
           : traced;
         const arced =
           params.curveSmoothing > 0 && !arch && !polygon ? applyEllipticArcs(compact, item.points, traceNoiseScale) : null;

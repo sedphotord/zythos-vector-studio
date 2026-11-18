@@ -1,0 +1,3323 @@
+{
+  "description": "10 held-out brands, three resolutions, three threshold levels. Counts are raster diagnostics, not proof of vector topology.",
+  "summary": [
+    {
+      "refinement": false,
+      "cases": 30,
+      "meanMae": 4.549111147280092,
+      "meanNodes": 128.63333333333333,
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    },
+    {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.911641890914351,
+      "meanNodes": 153.23333333333332,
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    }
+  ],
+  "rows": [
+    {
+      "name": "adidas",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 2.4185926649305554,
+      "nodes": 40,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 2.4185926649305554,
+      "nodes": 40,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.6930609809027777,
+      "nodes": 61,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 0.856689453125,
+      "nodes": 94,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 0.6136338975694444,
+      "nodes": 71,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 0.4256184895833333,
+      "nodes": 136,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 9.827229817708334,
+      "nodes": 79,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 20,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 9.827229817708334,
+      "nodes": 79,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 20,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 5.764675564236111,
+      "nodes": 293,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 3.1586100260416665,
+      "nodes": 150,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.5188802083333333,
+      "nodes": 133,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 0.9536675347222222,
+      "nodes": 212,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 13.228162977430555,
+      "nodes": 108,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 15,
+            "holes": 0
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 3
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 13.228162977430555,
+      "nodes": 108,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 15,
+            "holes": 0
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 3
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 10.90576171875,
+      "nodes": 282,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 18,
+            "holes": 0
+          },
+          "svg": {
+            "components": 8,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 5,
+            "holes": 5
+          },
+          "svg": {
+            "components": 7,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 10
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 7.728624131944445,
+      "nodes": 282,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 18,
+            "holes": 0
+          },
+          "svg": {
+            "components": 9,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 5,
+            "holes": 5
+          },
+          "svg": {
+            "components": 8,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 10
+          },
+          "svg": {
+            "components": 9,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 3.9173177083333335,
+      "nodes": 309,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 12,
+            "holes": 2
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 7,
+            "holes": 8
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 11
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 2.799289279513889,
+      "nodes": 428,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 12,
+            "holes": 2
+          },
+          "svg": {
+            "components": 15,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 7,
+            "holes": 8
+          },
+          "svg": {
+            "components": 11,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 11
+          },
+          "svg": {
+            "components": 8,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 9.302978515625,
+      "nodes": 87,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 4,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 9.302978515625,
+      "nodes": 87,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 4,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 3.2218695746527777,
+      "nodes": 87,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 2.1509874131944446,
+      "nodes": 128,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.7524685329861112,
+      "nodes": 112,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 1.3111979166666667,
+      "nodes": 242,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 10.877983940972221,
+      "nodes": 120,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 5
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 10.877983940972221,
+      "nodes": 120,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 5
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 5.469753689236111,
+      "nodes": 150,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 9,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 4
+          },
+          "svg": {
+            "components": 4,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 4.306342230902778,
+      "nodes": 193,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 12,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 9,
+            "holes": 2
+          },
+          "svg": {
+            "components": 9,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 4
+          },
+          "svg": {
+            "components": 9,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 2.9366861979166665,
+      "nodes": 222,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 2.236083984375,
+      "nodes": 270,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 4.362494574652778,
+      "nodes": 54,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 1
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 4.362494574652778,
+      "nodes": 54,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 1
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 2.027099609375,
+      "nodes": 61,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 1.564208984375,
+      "nodes": 117,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.2003309461805556,
+      "nodes": 82,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 0.7542860243055556,
+      "nodes": 180,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 8.180908203125,
+      "nodes": 96,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 8.180908203125,
+      "nodes": 96,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 4.639377170138889,
+      "nodes": 141,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 8,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 3.2147894965277777,
+      "nodes": 196,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 8,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.9303927951388888,
+      "nodes": 204,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 1.6278483072916667,
+      "nodes": 273,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 6.193006727430555,
+      "nodes": 84,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 6.193006727430555,
+      "nodes": 84,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 2.7914225260416665,
+      "nodes": 101,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 6,
+            "holes": 2
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 2.136257595486111,
+      "nodes": 141,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 6,
+            "holes": 2
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.2673611111111112,
+      "nodes": 149,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 1.0779622395833333,
+      "nodes": 194,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.8162706163194444,
+      "nodes": 28,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 1.8162706163194444,
+      "nodes": 28,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 0.775390625,
+      "nodes": 49,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 0.6999782986111112,
+      "nodes": 64,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 0.4746907552083333,
+      "nodes": 56,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 0.3004286024305556,
+      "nodes": 102,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "mae": 9.749159071180555,
+      "nodes": 110,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 10,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 5,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "mae": 9.749159071180555,
+      "nodes": 110,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 10,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 5,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "mae": 5.816731770833333,
+      "nodes": 284,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 8,
+            "holes": 0
+          },
+          "svg": {
+            "components": 6,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 4
+          },
+          "svg": {
+            "components": 6,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "mae": 2.996826171875,
+      "nodes": 157,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 8,
+            "holes": 0
+          },
+          "svg": {
+            "components": 9,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 4
+          },
+          "svg": {
+            "components": 8,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 8,
+            "holes": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "mae": 1.7996419270833333,
+      "nodes": 206,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 2
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "mae": 1.0927734375,
+      "nodes": 232,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 2
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        }
+      ]
+    }
+  ]
+}
