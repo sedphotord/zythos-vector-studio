@@ -1,0 +1,5496 @@
+{
+  "description": "10 held-out brands, three resolutions, three threshold levels. Counts are raster diagnostics, not proof of vector topology.",
+  "summary": [
+    {
+      "refinement": false,
+      "cases": 30,
+      "meanMae": 4.571391239872686,
+      "meanNodes": 100.3,
+      "edge": {
+        "chamfer": 0.6081306132343979,
+        "hausdorff95": 1.9857732527259866,
+        "fScore": 0.9131520769545368,
+        "iou": 0.8699608678092884
+      },
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    },
+    {
+      "refinement": true,
+      "cases": 30,
+      "meanMae": 3.9177399811921303,
+      "meanNodes": 131.1,
+      "edge": {
+        "chamfer": 0.5294329982804954,
+        "hausdorff95": 1.82840156308338,
+        "fScore": 0.9271760852574323,
+        "iou": 0.8859090623619645
+      },
+      "stableReferenceTopology": 14,
+      "stableInputTopology": 9
+    }
+  ],
+  "rows": [
+    {
+      "name": "adidas",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 2.4889051649305554,
+      "nodes": 33,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.44184956735612724,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9744058500914077,
+          "recall": 0.9469964664310954,
+          "fScore": 0.9605056566981022,
+          "iou": 0.9646796218487395,
+          "lengthRatio": 0.9664310954063604
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.44665796129968444,
+          "hausdorff": 4,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9708029197080292,
+          "recall": 0.9507042253521126,
+          "fScore": 0.9606484577726654,
+          "iou": 0.9649417852522639,
+          "lengthRatio": 0.9647887323943662
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.45350063734442647,
+          "hausdorff": 4,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9584837545126353,
+          "recall": 0.9424083769633508,
+          "fScore": 0.9503780929795516,
+          "iou": 0.9645904980257292,
+          "lengthRatio": 0.9668411867364747
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 2.4889051649305554,
+      "nodes": 33,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.44184956735612724,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9744058500914077,
+          "recall": 0.9469964664310954,
+          "fScore": 0.9605056566981022,
+          "iou": 0.9646796218487395,
+          "lengthRatio": 0.9664310954063604
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.44665796129968444,
+          "hausdorff": 4,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9708029197080292,
+          "recall": 0.9507042253521126,
+          "fScore": 0.9606484577726654,
+          "iou": 0.9649417852522639,
+          "lengthRatio": 0.9647887323943662
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.45350063734442647,
+          "hausdorff": 4,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9584837545126353,
+          "recall": 0.9424083769633508,
+          "fScore": 0.9503780929795516,
+          "iou": 0.9645904980257292,
+          "lengthRatio": 0.9668411867364747
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.6952853732638888,
+      "nodes": 48,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2896048541489656,
+          "hausdorff": 2.8284271247461903,
+          "hausdorff95": 1,
+          "precision": 0.9963898916967509,
+          "recall": 0.9770318021201413,
+          "fScore": 0.9866159012530826,
+          "iou": 0.9768763213530656,
+          "lengthRatio": 0.9787985865724381
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.2682135510331413,
+          "hausdorff": 2.8284271247461903,
+          "hausdorff95": 1,
+          "precision": 0.992831541218638,
+          "recall": 0.9823943661971831,
+          "fScore": 0.9875853784766371,
+          "iou": 0.9789035030602943,
+          "lengthRatio": 0.9823943661971831
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.2447201063522238,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1,
+          "precision": 0.9946714031971581,
+          "recall": 0.9825479930191972,
+          "fScore": 0.9885725304891911,
+          "iou": 0.980344295991778,
+          "lengthRatio": 0.9825479930191972
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 1.0714789496527777,
+      "nodes": 86,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.20105014537576182,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9841164791528789,
+          "lengthRatio": 0.9823321554770318
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.1977125675793453,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9982394366197183,
+          "fScore": 0.9991189427312775,
+          "iou": 0.984759671746776,
+          "lengthRatio": 0.9929577464788732
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.1925940664352629,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9965095986038395,
+          "fScore": 0.9982517482517482,
+          "iou": 0.9851994851994852,
+          "lengthRatio": 0.987783595113438
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 0.6157497829861112,
+      "nodes": 60,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.18162079905991557,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.985687781606149,
+          "lengthRatio": 0.9982332155477032
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.12605369557236806,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9982394366197183,
+          "fScore": 0.9991189427312775,
+          "iou": 0.989935956084172,
+          "lengthRatio": 0.9947183098591549
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.1358467829076007,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9982547993019197,
+          "fScore": 0.9991266375545852,
+          "iou": 0.9891612903225806,
+          "lengthRatio": 0.9965095986038395
+        }
+      ]
+    },
+    {
+      "name": "adidas",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 0.4242621527777778,
+      "nodes": 131,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 0
+          },
+          "input": {
+            "components": 3,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.11187531549722363,
+          "hausdorff": 1,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9911152367060072,
+          "lengthRatio": 0.9893992932862191
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.08825252399351863,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9982394366197183,
+          "fScore": 0.9991189427312775,
+          "iou": 0.9932035028100902,
+          "lengthRatio": 0.9947183098591549
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.08892806986014623,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9982547993019197,
+          "fScore": 0.9991266375545852,
+          "iou": 0.9930268595041323,
+          "lengthRatio": 0.9895287958115183
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 9.878851996527779,
+      "nodes": 69,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 20,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.0149731760358602,
+          "hausdorff": 6,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8566666666666667,
+          "recall": 0.7663096397273612,
+          "fScore": 0.8089729001137911,
+          "iou": 0.7420804313637385,
+          "lengthRatio": 0.8763388510223953
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.0308892209733802,
+          "hausdorff": 6,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8541202672605791,
+          "recall": 0.7645914396887159,
+          "fScore": 0.8068799922907253,
+          "iou": 0.7541994471613863,
+          "lengthRatio": 0.8735408560311284
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.9993623919619543,
+          "hausdorff": 5,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8681564245810056,
+          "recall": 0.7774509803921569,
+          "fScore": 0.8203038724601022,
+          "iou": 0.7725234406848757,
+          "lengthRatio": 0.8774509803921569
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 9.878851996527779,
+      "nodes": 69,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 20,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 3,
+            "holes": 5
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.0149731760358602,
+          "hausdorff": 6,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8566666666666667,
+          "recall": 0.7663096397273612,
+          "fScore": 0.8089729001137911,
+          "iou": 0.7420804313637385,
+          "lengthRatio": 0.8763388510223953
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.0308892209733802,
+          "hausdorff": 6,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8541202672605791,
+          "recall": 0.7645914396887159,
+          "fScore": 0.8068799922907253,
+          "iou": 0.7541994471613863,
+          "lengthRatio": 0.8735408560311284
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.9993623919619543,
+          "hausdorff": 5,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8681564245810056,
+          "recall": 0.7774509803921569,
+          "fScore": 0.8203038724601022,
+          "iou": 0.7725234406848757,
+          "lengthRatio": 0.8774509803921569
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 5.697998046875,
+      "nodes": 220,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.5472667674686333,
+          "hausdorff": 3,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9801980198019802,
+          "recall": 0.9620253164556962,
+          "fScore": 0.9710266503194166,
+          "iou": 0.8632153882688197,
+          "lengthRatio": 0.9834469328140214
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.6096731806608832,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9749498997995992,
+          "recall": 0.9503891050583657,
+          "fScore": 0.9625128462149862,
+          "iou": 0.8564433563320721,
+          "lengthRatio": 0.9708171206225681
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.6186843668248121,
+          "hausdorff": 3,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.973816717019134,
+          "recall": 0.9372549019607843,
+          "fScore": 0.9551860668881946,
+          "iou": 0.8643639427127211,
+          "lengthRatio": 0.9735294117647059
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 3.0300835503472223,
+      "nodes": 132,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2953651172419839,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9844206426484907,
+          "fScore": 0.9921491658488715,
+          "iou": 0.9240282685512368,
+          "lengthRatio": 0.991236611489776
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.3584610613008261,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9902723735408561,
+          "fScore": 0.9951124144672532,
+          "iou": 0.9153900542069291,
+          "lengthRatio": 0.9844357976653697
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.3201587577545349,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9911764705882353,
+          "fScore": 0.9955686853766618,
+          "iou": 0.9287150837988827,
+          "lengthRatio": 0.9823529411764705
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.5167914496527777,
+      "nodes": 111,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.12350609170803098,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9660155204709661,
+          "lengthRatio": 1.0048685491723466
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.21460268923998155,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.945273631840796,
+          "lengthRatio": 1.004863813229572
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.16575780312888388,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9623655913978495,
+          "lengthRatio": 1.0009803921568627
+        }
+      ]
+    },
+    {
+      "name": "audi",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 0.9635959201388888,
+      "nodes": 184,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 7
+          },
+          "input": {
+            "components": 1,
+            "holes": 7
+          },
+          "svg": {
+            "components": 1,
+            "holes": 7
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.12236489776046738,
+          "hausdorff": 1,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9678886807599679,
+          "lengthRatio": 1.0126582278481013
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.17343719483797304,
+          "hausdorff": 1,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9588323353293413,
+          "lengthRatio": 1.0077821011673151
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.13094633339106004,
+          "hausdorff": 1,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9688013136288999,
+          "lengthRatio": 0.9990196078431373
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 13.248399522569445,
+      "nodes": 86,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 15,
+            "holes": 0
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 3
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.3811981315583726,
+          "hausdorff": 8.54400374531753,
+          "hausdorff95": 4,
+          "precision": 0.8254545454545454,
+          "recall": 0.5840368380660015,
+          "fScore": 0.6840706773110309,
+          "iou": 0.5473787841496431,
+          "lengthRatio": 0.6331542594013815
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.3734703908122063,
+          "hausdorff": 8.54400374531753,
+          "hausdorff95": 4,
+          "precision": 0.8341346153846154,
+          "recall": 0.575780089153046,
+          "fScore": 0.6812867497105624,
+          "iou": 0.5869565217391305,
+          "lengthRatio": 0.6181277860326895
+        },
+        {
+          "threshold": 208,
+          "chamfer": 1.4024352642231448,
+          "hausdorff": 8.06225774829855,
+          "hausdorff95": 4,
+          "precision": 0.8438256658595642,
+          "recall": 0.5539143279172821,
+          "fScore": 0.6688041104425558,
+          "iou": 0.609961190168176,
+          "lengthRatio": 0.6100443131462334
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 13.248399522569445,
+      "nodes": 86,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 15,
+            "holes": 0
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 3
+          },
+          "svg": {
+            "components": 2,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.3811981315583726,
+          "hausdorff": 8.54400374531753,
+          "hausdorff95": 4,
+          "precision": 0.8254545454545454,
+          "recall": 0.5840368380660015,
+          "fScore": 0.6840706773110309,
+          "iou": 0.5473787841496431,
+          "lengthRatio": 0.6331542594013815
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.3734703908122063,
+          "hausdorff": 8.54400374531753,
+          "hausdorff95": 4,
+          "precision": 0.8341346153846154,
+          "recall": 0.575780089153046,
+          "fScore": 0.6812867497105624,
+          "iou": 0.5869565217391305,
+          "lengthRatio": 0.6181277860326895
+        },
+        {
+          "threshold": 208,
+          "chamfer": 1.4024352642231448,
+          "hausdorff": 8.06225774829855,
+          "hausdorff95": 4,
+          "precision": 0.8438256658595642,
+          "recall": 0.5539143279172821,
+          "fScore": 0.6688041104425558,
+          "iou": 0.609961190168176,
+          "lengthRatio": 0.6100443131462334
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 10.924886067708334,
+      "nodes": 198,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 18,
+            "holes": 0
+          },
+          "svg": {
+            "components": 8,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 5,
+            "holes": 5
+          },
+          "svg": {
+            "components": 7,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 10
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.158420514628447,
+          "hausdorff": 8.06225774829855,
+          "hausdorff95": 3.1622776601683795,
+          "precision": 0.8880516684607105,
+          "recall": 0.6930161166538756,
+          "fScore": 0.7785044062738065,
+          "iou": 0.6124807395993837,
+          "lengthRatio": 0.7129700690713737
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.1660354659020045,
+          "hausdorff": 9.219544457292887,
+          "hausdorff95": 3.1622776601683795,
+          "precision": 0.9012875536480687,
+          "recall": 0.687964338781575,
+          "fScore": 0.7803088973512192,
+          "iou": 0.6366003787878788,
+          "lengthRatio": 0.6924219910846954
+        },
+        {
+          "threshold": 208,
+          "chamfer": 1.171711606707753,
+          "hausdorff": 9.219544457292887,
+          "hausdorff95": 3.605551275463989,
+          "precision": 0.9146868250539957,
+          "recall": 0.6757754800590842,
+          "fScore": 0.7772871149695506,
+          "iou": 0.6577017114914425,
+          "lengthRatio": 0.6838995568685377
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 7.540310329861111,
+      "nodes": 227,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 18,
+            "holes": 0
+          },
+          "svg": {
+            "components": 10,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 5,
+            "holes": 5
+          },
+          "svg": {
+            "components": 9,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 10
+          },
+          "svg": {
+            "components": 10,
+            "holes": 3
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.7235221112789068,
+          "hausdorff": 6.708203932499369,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.9781962338949455,
+          "recall": 0.8234842670759785,
+          "fScore": 0.8941976208227403,
+          "iou": 0.6981873111782477,
+          "lengthRatio": 0.7743668457405987
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.745216770835275,
+          "hausdorff": 7.0710678118654755,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.9797101449275363,
+          "recall": 0.8209509658246656,
+          "fScore": 0.8933318822779496,
+          "iou": 0.707583196944899,
+          "lengthRatio": 0.7689450222882616
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.749502572723945,
+          "hausdorff": 7.211102550927978,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.9864209505334627,
+          "recall": 0.8131462333825702,
+          "fScore": 0.8914415506405075,
+          "iou": 0.7231237322515213,
+          "lengthRatio": 0.7614475627769571
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 3.9180501302083335,
+      "nodes": 241,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 12,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 7,
+            "holes": 8
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 11
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.3397766605684319,
+          "hausdorff": 4.242640687119285,
+          "hausdorff95": 1,
+          "precision": 0.9974640743871513,
+          "recall": 0.9646968534151957,
+          "fScore": 0.980806864841328,
+          "iou": 0.8304247612775766,
+          "lengthRatio": 0.9079048349961627
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.3670186787929216,
+          "hausdorff": 4.242640687119285,
+          "hausdorff95": 1,
+          "precision": 0.998326359832636,
+          "recall": 0.9665676077265973,
+          "fScore": 0.9821903240432683,
+          "iou": 0.8452628452628452,
+          "lengthRatio": 0.887815750371471
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.411913333819633,
+          "hausdorff": 4.47213595499958,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9608567208271788,
+          "fScore": 0.9800376647834275,
+          "iou": 0.8404023926046764,
+          "lengthRatio": 0.8884785819793205
+        }
+      ]
+    },
+    {
+      "name": "cocacola",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 2.7327473958333335,
+      "nodes": 344,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 7
+          },
+          "input": {
+            "components": 12,
+            "holes": 2
+          },
+          "svg": {
+            "components": 17,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 9
+          },
+          "input": {
+            "components": 7,
+            "holes": 8
+          },
+          "svg": {
+            "components": 9,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 5,
+            "holes": 9
+          },
+          "input": {
+            "components": 1,
+            "holes": 11
+          },
+          "svg": {
+            "components": 7,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2671654770820169,
+          "hausdorff": 2.8284271247461903,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.985418265541059,
+          "fScore": 0.9926555856204097,
+          "iou": 0.8613728129205922,
+          "lengthRatio": 0.9079048349961627
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.27205716603987856,
+          "hausdorff": 4.242640687119285,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9895988112927192,
+          "fScore": 0.9947722180731889,
+          "iou": 0.8784029038112523,
+          "lengthRatio": 0.9175334323922734
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.2684440437616348,
+          "hausdorff": 3.605551275463989,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9896602658788775,
+          "fScore": 0.9948032665181886,
+          "iou": 0.8903957929698312,
+          "lengthRatio": 0.9224519940915805
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 9.191351996527779,
+      "nodes": 70,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 4,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.548303436272663,
+          "hausdorff": 5,
+          "hausdorff95": 2,
+          "precision": 0.9542435424354243,
+          "recall": 0.9157303370786517,
+          "fScore": 0.934590338766216,
+          "iou": 0.8686427926572374,
+          "lengthRatio": 0.9515449438202247
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.5568352871267259,
+          "hausdorff": 5,
+          "hausdorff95": 2,
+          "precision": 0.9511834319526628,
+          "recall": 0.9110644257703081,
+          "fScore": 0.930691780517111,
+          "iou": 0.8727532097004279,
+          "lengthRatio": 0.9467787114845938
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.5504534846369661,
+          "hausdorff": 5.656854249492381,
+          "hausdorff95": 2,
+          "precision": 0.9466271312083024,
+          "recall": 0.9005602240896359,
+          "fScore": 0.9230192475768401,
+          "iou": 0.879646017699115,
+          "lengthRatio": 0.9446778711484594
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 9.191351996527779,
+      "nodes": 70,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 4,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 4
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.548303436272663,
+          "hausdorff": 5,
+          "hausdorff95": 2,
+          "precision": 0.9542435424354243,
+          "recall": 0.9157303370786517,
+          "fScore": 0.934590338766216,
+          "iou": 0.8686427926572374,
+          "lengthRatio": 0.9515449438202247
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.5568352871267259,
+          "hausdorff": 5,
+          "hausdorff95": 2,
+          "precision": 0.9511834319526628,
+          "recall": 0.9110644257703081,
+          "fScore": 0.930691780517111,
+          "iou": 0.8727532097004279,
+          "lengthRatio": 0.9467787114845938
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.5504534846369661,
+          "hausdorff": 5.656854249492381,
+          "hausdorff95": 2,
+          "precision": 0.9466271312083024,
+          "recall": 0.9005602240896359,
+          "fScore": 0.9230192475768401,
+          "iou": 0.879646017699115,
+          "lengthRatio": 0.9446778711484594
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 3.2684461805555554,
+      "nodes": 69,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2626037737597334,
+          "hausdorff": 2.8284271247461903,
+          "hausdorff95": 1,
+          "precision": 0.9907407407407407,
+          "recall": 0.9845505617977528,
+          "fScore": 0.9876359518605324,
+          "iou": 0.9385854120618882,
+          "lengthRatio": 0.9859550561797753
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.25226469663907314,
+          "hausdorff": 3.605551275463989,
+          "hausdorff95": 1,
+          "precision": 0.9964463397299218,
+          "recall": 0.9880952380952381,
+          "fScore": 0.9922532178777143,
+          "iou": 0.943928035982009,
+          "lengthRatio": 0.9852941176470589
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.2692033228565799,
+          "hausdorff": 3,
+          "hausdorff95": 1,
+          "precision": 0.9943382873319179,
+          "recall": 0.9845938375350141,
+          "fScore": 0.9894420711351665,
+          "iou": 0.943307757885763,
+          "lengthRatio": 0.9894957983193278
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 2.3258463541666665,
+      "nodes": 125,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 3
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.19971056126145198,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9978932584269663,
+          "fScore": 0.998945518453427,
+          "iou": 0.9538777444321592,
+          "lengthRatio": 0.9845505617977528
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.233702003048674,
+          "hausdorff": 2.8284271247461903,
+          "hausdorff95": 1,
+          "precision": 0.9992887624466572,
+          "recall": 0.9957983193277311,
+          "fScore": 0.9975404875885994,
+          "iou": 0.9498298061269794,
+          "lengthRatio": 0.9845938375350141
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.22421826702062686,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 0.9985704074338814,
+          "recall": 0.9950980392156863,
+          "fScore": 0.996831199416505,
+          "iou": 0.9534949267192785,
+          "lengthRatio": 0.9796918767507002
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.7417534722222223,
+      "nodes": 91,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.11241945912110987,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9985955056179775,
+          "fScore": 0.9992972593113141,
+          "iou": 0.973963355834137,
+          "lengthRatio": 0.9943820224719101
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.12185995513914966,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9733475479744137,
+          "lengthRatio": 0.9957983193277311
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.14817757036662177,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9992997198879552,
+          "fScore": 0.9996497373029772,
+          "iou": 0.9699226582641077,
+          "lengthRatio": 0.9957983193277311
+        }
+      ]
+    },
+    {
+      "name": "dell",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 1.2998046875,
+      "nodes": 214,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 3,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.11505615140905458,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.973341898185322,
+          "lengthRatio": 0.9908707865168539
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.12584038132189457,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9721545952525867,
+          "lengthRatio": 0.9943977591036415
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.16131591653824257,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9660675772825306,
+          "lengthRatio": 0.9915966386554622
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 10.896321614583334,
+      "nodes": 87,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 5
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 2.1085003385458765,
+          "hausdorff": 23.769728648009426,
+          "hausdorff95": 7.0710678118654755,
+          "precision": 0.6743801652892562,
+          "recall": 0.47952047952047955,
+          "fScore": 0.5604973039804925,
+          "iou": 0.6153457849570924,
+          "lengthRatio": 0.6043956043956044
+        },
+        {
+          "threshold": 160,
+          "chamfer": 2.305040807208854,
+          "hausdorff": 24.166091947189145,
+          "hausdorff95": 8,
+          "precision": 0.6243822075782537,
+          "recall": 0.44146825396825395,
+          "fScore": 0.5172300110251217,
+          "iou": 0.6213803088803089,
+          "lengthRatio": 0.6021825396825397
+        },
+        {
+          "threshold": 208,
+          "chamfer": 2.3436773077870656,
+          "hausdorff": 24.041630560342615,
+          "hausdorff95": 9,
+          "precision": 0.6928213689482471,
+          "recall": 0.4654150197628458,
+          "fScore": 0.5567938881284815,
+          "iou": 0.6425349571493009,
+          "lengthRatio": 0.591897233201581
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 10.896321614583334,
+      "nodes": 87,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 5
+          },
+          "svg": {
+            "components": 2,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 2.1085003385458765,
+          "hausdorff": 23.769728648009426,
+          "hausdorff95": 7.0710678118654755,
+          "precision": 0.6743801652892562,
+          "recall": 0.47952047952047955,
+          "fScore": 0.5604973039804925,
+          "iou": 0.6153457849570924,
+          "lengthRatio": 0.6043956043956044
+        },
+        {
+          "threshold": 160,
+          "chamfer": 2.305040807208854,
+          "hausdorff": 24.166091947189145,
+          "hausdorff95": 8,
+          "precision": 0.6243822075782537,
+          "recall": 0.44146825396825395,
+          "fScore": 0.5172300110251217,
+          "iou": 0.6213803088803089,
+          "lengthRatio": 0.6021825396825397
+        },
+        {
+          "threshold": 208,
+          "chamfer": 2.3436773077870656,
+          "hausdorff": 24.041630560342615,
+          "hausdorff95": 9,
+          "precision": 0.6928213689482471,
+          "recall": 0.4654150197628458,
+          "fScore": 0.5567938881284815,
+          "iou": 0.6425349571493009,
+          "lengthRatio": 0.591897233201581
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 5.553358289930555,
+      "nodes": 113,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 9,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 4
+          },
+          "svg": {
+            "components": 4,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.775244968672649,
+          "hausdorff": 10.04987562112089,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.9493506493506494,
+          "recall": 0.8501498501498501,
+          "fScore": 0.8970159358212432,
+          "iou": 0.7494539781591264,
+          "lengthRatio": 0.7692307692307693
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.7938473385491776,
+          "hausdorff": 9.848857801796104,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.9435897435897436,
+          "recall": 0.8571428571428571,
+          "fScore": 0.8982912937347437,
+          "iou": 0.7650690973243164,
+          "lengthRatio": 0.7738095238095238
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.8279128232096236,
+          "hausdorff": 9.486832980505138,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.9626288659793815,
+          "recall": 0.8310276679841897,
+          "fScore": 0.89200045435829,
+          "iou": 0.7762483130904183,
+          "lengthRatio": 0.766798418972332
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 4.2861328125,
+      "nodes": 168,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 12,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 9,
+            "holes": 2
+          },
+          "svg": {
+            "components": 9,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 4
+          },
+          "svg": {
+            "components": 9,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.5981994409940006,
+          "hausdorff": 9.055385138137417,
+          "hausdorff95": 2,
+          "precision": 0.9819354838709677,
+          "recall": 0.8741258741258742,
+          "fScore": 0.9248996101080225,
+          "iou": 0.8044387262785462,
+          "lengthRatio": 0.7742257742257742
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.5848289218122591,
+          "hausdorff": 5.0990195135927845,
+          "hausdorff95": 2,
+          "precision": 0.9810366624525917,
+          "recall": 0.8869047619047619,
+          "fScore": 0.9315988993945058,
+          "iou": 0.8114977307110439,
+          "lengthRatio": 0.7847222222222222
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.612334612362447,
+          "hausdorff": 5.0990195135927845,
+          "hausdorff95": 2,
+          "precision": 0.9825653798256538,
+          "recall": 0.8804347826086957,
+          "fScore": 0.9287006561021863,
+          "iou": 0.8150400884711086,
+          "lengthRatio": 0.7934782608695652
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 2.926974826388889,
+      "nodes": 163,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 3
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2850101364384373,
+          "hausdorff": 4.47213595499958,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.972027972027972,
+          "fScore": 0.9858156028368793,
+          "iou": 0.9009370816599732,
+          "lengthRatio": 0.8991008991008991
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.31561663521689837,
+          "hausdorff": 5,
+          "hausdorff95": 1,
+          "precision": 0.9988925802879292,
+          "recall": 0.9632936507936508,
+          "fScore": 0.9807701890618797,
+          "iou": 0.9015199493350222,
+          "lengthRatio": 0.8958333333333334
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.5471286427141893,
+          "hausdorff": 5,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9565217391304348,
+          "fScore": 0.9777777777777777,
+          "iou": 0.8507795100222717,
+          "lengthRatio": 0.892292490118577
+        }
+      ]
+    },
+    {
+      "name": "fedex",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 2.2237955729166665,
+      "nodes": 226,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 2,
+            "holes": 5
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 2,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 3,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 5
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 2,
+            "holes": 9
+          },
+          "input": {
+            "components": 2,
+            "holes": 6
+          },
+          "svg": {
+            "components": 2,
+            "holes": 5
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.23814276554086528,
+          "hausdorff": 3.605551275463989,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.988011988011988,
+          "fScore": 0.9939698492462311,
+          "iou": 0.9118735284224689,
+          "lengthRatio": 0.9010989010989011
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.20468277589669878,
+          "hausdorff": 3.605551275463989,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9821428571428571,
+          "fScore": 0.9909909909909909,
+          "iou": 0.931454196028187,
+          "lengthRatio": 0.9186507936507936
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.44535886869953983,
+          "hausdorff": 3.605551275463989,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9792490118577075,
+          "fScore": 0.9895157264103844,
+          "iou": 0.8751054852320675,
+          "lengthRatio": 0.9239130434782609
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 4.406412760416667,
+      "nodes": 43,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 1
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.561886718509728,
+          "hausdorff": 4.242640687119285,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9823943661971831,
+          "recall": 0.9572254335260115,
+          "fScore": 0.9696466010615189,
+          "iou": 0.9565292244124989,
+          "lengthRatio": 0.9849710982658959
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.5585146213702843,
+          "hausdorff": 4.123105625617661,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9717978848413631,
+          "recall": 0.9536500579374276,
+          "fScore": 0.9626384474928469,
+          "iou": 0.9579036348267117,
+          "lengthRatio": 0.9860950173812283
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.5124059878980088,
+          "hausdorff": 4.242640687119285,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9707259953161592,
+          "recall": 0.953810623556582,
+          "fScore": 0.9621939721130485,
+          "iou": 0.9616312942155639,
+          "lengthRatio": 0.9861431870669746
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 4.406412760416667,
+      "nodes": 43,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 1
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.561886718509728,
+          "hausdorff": 4.242640687119285,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9823943661971831,
+          "recall": 0.9572254335260115,
+          "fScore": 0.9696466010615189,
+          "iou": 0.9565292244124989,
+          "lengthRatio": 0.9849710982658959
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.5585146213702843,
+          "hausdorff": 4.123105625617661,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9717978848413631,
+          "recall": 0.9536500579374276,
+          "fScore": 0.9626384474928469,
+          "iou": 0.9579036348267117,
+          "lengthRatio": 0.9860950173812283
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.5124059878980088,
+          "hausdorff": 4.242640687119285,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9707259953161592,
+          "recall": 0.953810623556582,
+          "fScore": 0.9621939721130485,
+          "iou": 0.9616312942155639,
+          "lengthRatio": 0.9861431870669746
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 2.039794921875,
+      "nodes": 49,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2753729919482266,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9942196531791907,
+          "fScore": 0.9971014492753623,
+          "iou": 0.9791810642709053,
+          "lengthRatio": 0.9838150289017341
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.24739871392777946,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.996523754345307,
+          "fScore": 0.9982588508415555,
+          "iou": 0.9815664288141353,
+          "lengthRatio": 0.9907300115874855
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.2339038436897556,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 0.9988331388564761,
+          "recall": 0.9942263279445728,
+          "fScore": 0.9965244092475998,
+          "iou": 0.9828652624540287,
+          "lengthRatio": 0.9896073903002309
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 1.5706922743055556,
+      "nodes": 103,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.231088880756948,
+          "hausdorff": 3,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9942196531791907,
+          "fScore": 0.9971014492753623,
+          "iou": 0.9824455205811138,
+          "lengthRatio": 0.9942196531791907
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.18387695880162874,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9976825028968713,
+          "fScore": 0.9988399071925753,
+          "iou": 0.9862478777589134,
+          "lengthRatio": 1
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.217621388864439,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9965357967667436,
+          "fScore": 0.9982648930017352,
+          "iou": 0.9841986455981941,
+          "lengthRatio": 0.9953810623556582
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.2173394097222223,
+      "nodes": 71,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.18742125720571207,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9858617399601006,
+          "lengthRatio": 0.9884393063583815
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.1289151604509272,
+          "hausdorff": 1,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9902102664510087,
+          "lengthRatio": 0.9953650057937428
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.16641629843728842,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9876822523881348,
+          "lengthRatio": 0.9942263279445728
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 0.7680392795138888,
+      "nodes": 159,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.12885583900774286,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9902870522938166,
+          "lengthRatio": 0.9953757225433526
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.11016966728238548,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9917432754511406,
+          "lengthRatio": 0.996523754345307
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.1459919974219883,
+          "hausdorff": 1,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9891923592493298,
+          "lengthRatio": 0.9930715935334873
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 8.210611979166666,
+      "nodes": 80,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.8189472486612395,
+          "hausdorff": 7.0710678118654755,
+          "hausdorff95": 2,
+          "precision": 0.8737288135593221,
+          "recall": 0.8587962962962963,
+          "fScore": 0.8661982037474015,
+          "iou": 0.8235958683021304,
+          "lengthRatio": 0.9104938271604939
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.8611672520593926,
+          "hausdorff": 7.0710678118654755,
+          "hausdorff95": 2,
+          "precision": 0.8575063613231552,
+          "recall": 0.8060836501901141,
+          "fScore": 0.8310002500770587,
+          "iou": 0.818887853370612,
+          "lengthRatio": 0.8965779467680608
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.8111284255796412,
+          "hausdorff": 6.082762530298219,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8553299492385786,
+          "recall": 0.8091254752851711,
+          "fScore": 0.8315864053870087,
+          "iou": 0.8336542734409718,
+          "lengthRatio": 0.8988593155893536
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 8.210611979166666,
+      "nodes": 80,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 5
+          },
+          "svg": {
+            "components": 4,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.8189472486612395,
+          "hausdorff": 7.0710678118654755,
+          "hausdorff95": 2,
+          "precision": 0.8737288135593221,
+          "recall": 0.8587962962962963,
+          "fScore": 0.8661982037474015,
+          "iou": 0.8235958683021304,
+          "lengthRatio": 0.9104938271604939
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.8611672520593926,
+          "hausdorff": 7.0710678118654755,
+          "hausdorff95": 2,
+          "precision": 0.8575063613231552,
+          "recall": 0.8060836501901141,
+          "fScore": 0.8310002500770587,
+          "iou": 0.818887853370612,
+          "lengthRatio": 0.8965779467680608
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.8111284255796412,
+          "hausdorff": 6.082762530298219,
+          "hausdorff95": 2.8284271247461903,
+          "precision": 0.8553299492385786,
+          "recall": 0.8091254752851711,
+          "fScore": 0.8315864053870087,
+          "iou": 0.8336542734409718,
+          "lengthRatio": 0.8988593155893536
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 4.645317925347222,
+      "nodes": 117,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 8,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.4893629591923753,
+          "hausdorff": 9,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9703703703703703,
+          "recall": 0.9513888888888888,
+          "fScore": 0.9607858882732406,
+          "iou": 0.8942275042444822,
+          "lengthRatio": 0.9375
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.410294871741384,
+          "hausdorff": 9.055385138137417,
+          "hausdorff95": 1,
+          "precision": 0.9827727645611156,
+          "recall": 0.9581749049429658,
+          "fScore": 0.9703179689584129,
+          "iou": 0.9109498680738787,
+          "lengthRatio": 0.9269961977186312
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.42368053989057886,
+          "hausdorff": 10,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9781021897810219,
+          "recall": 0.955893536121673,
+          "fScore": 0.9668703486319632,
+          "iou": 0.911783042394015,
+          "lengthRatio": 0.9376425855513308
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 3.210177951388889,
+      "nodes": 166,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 8,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 3,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 1,
+            "holes": 4
+          },
+          "svg": {
+            "components": 5,
+            "holes": 3
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.3404875896711592,
+          "hausdorff": 6.708203932499369,
+          "hausdorff95": 1,
+          "precision": 0.9927007299270073,
+          "recall": 0.9768518518518519,
+          "fScore": 0.9847125233773143,
+          "iou": 0.9257926306769494,
+          "lengthRatio": 0.9513888888888888
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.30512548183137783,
+          "hausdorff": 6.082762530298219,
+          "hausdorff95": 1,
+          "precision": 0.9918831168831169,
+          "recall": 0.9642585551330799,
+          "fScore": 0.9778757794785028,
+          "iou": 0.9358147229114971,
+          "lengthRatio": 0.9368821292775665
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.333650252751094,
+          "hausdorff": 6.4031242374328485,
+          "hausdorff95": 1,
+          "precision": 0.9983766233766234,
+          "recall": 0.9642585551330799,
+          "fScore": 0.9810210383233752,
+          "iou": 0.9311594202898551,
+          "lengthRatio": 0.9368821292775665
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.9793023003472223,
+      "nodes": 151,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 1
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 4,
+            "holes": 3
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.13019609781395505,
+          "hausdorff": 3,
+          "hausdorff95": 1,
+          "precision": 0.9922720247295209,
+          "recall": 0.9992283950617284,
+          "fScore": 0.9957380604911561,
+          "iou": 0.9674556213017751,
+          "lengthRatio": 0.9984567901234568
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.12020448185009082,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 0.9969254419677172,
+          "recall": 1,
+          "fScore": 0.9984603541185527,
+          "iou": 0.9694117647058823,
+          "lengthRatio": 0.9893536121673003
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.30578558723990334,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 0.9961508852963818,
+          "recall": 0.9992395437262357,
+          "fScore": 0.997692824049082,
+          "iou": 0.9352112676056338,
+          "lengthRatio": 0.9878326996197718
+        }
+      ]
+    },
+    {
+      "name": "ikea",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 1.6504177517361112,
+      "nodes": 236,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 5,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 2
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 5,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 6,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 2
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.1180165358160746,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9984567901234568,
+          "fScore": 0.9992277992277991,
+          "iou": 0.9712092130518234,
+          "lengthRatio": 0.9783950617283951
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.09224999605503656,
+          "hausdorff": 1.4142135623730951,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 1,
+          "fScore": 1,
+          "iou": 0.9765982703069357,
+          "lengthRatio": 0.973384030418251
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.3686842155824013,
+          "hausdorff": 2,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9992395437262357,
+          "fScore": 0.9996196272346899,
+          "iou": 0.9236947791164659,
+          "lengthRatio": 0.976425855513308
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 6.320692274305555,
+      "nodes": 68,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.80759458801026,
+          "hausdorff": 7.0710678118654755,
+          "hausdorff95": 2,
+          "precision": 0.895933014354067,
+          "recall": 0.875,
+          "fScore": 0.8853427895981087,
+          "iou": 0.8435430463576159,
+          "lengthRatio": 0.908695652173913
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.8746028107369926,
+          "hausdorff": 6.708203932499369,
+          "hausdorff95": 2,
+          "precision": 0.865315852205006,
+          "recall": 0.837953091684435,
+          "fScore": 0.8514146826196136,
+          "iou": 0.8379392025266482,
+          "lengthRatio": 0.894456289978678
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.878505004220457,
+          "hausdorff": 7,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.869928400954654,
+          "recall": 0.8364779874213837,
+          "fScore": 0.8528753326149583,
+          "iou": 0.8418771202412363,
+          "lengthRatio": 0.8784067085953878
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 6.320692274305555,
+      "nodes": 68,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 4,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 5,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.80759458801026,
+          "hausdorff": 7.0710678118654755,
+          "hausdorff95": 2,
+          "precision": 0.895933014354067,
+          "recall": 0.875,
+          "fScore": 0.8853427895981087,
+          "iou": 0.8435430463576159,
+          "lengthRatio": 0.908695652173913
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.8746028107369926,
+          "hausdorff": 6.708203932499369,
+          "hausdorff95": 2,
+          "precision": 0.865315852205006,
+          "recall": 0.837953091684435,
+          "fScore": 0.8514146826196136,
+          "iou": 0.8379392025266482,
+          "lengthRatio": 0.894456289978678
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.878505004220457,
+          "hausdorff": 7,
+          "hausdorff95": 2.23606797749979,
+          "precision": 0.869928400954654,
+          "recall": 0.8364779874213837,
+          "fScore": 0.8528753326149583,
+          "iou": 0.8418771202412363,
+          "lengthRatio": 0.8784067085953878
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 2.821261935763889,
+      "nodes": 79,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 6,
+            "holes": 2
+          },
+          "svg": {
+            "components": 6,
+            "holes": 2
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.45988610422203735,
+          "hausdorff": 13.152946437965905,
+          "hausdorff95": 1,
+          "precision": 0.9835873388042204,
+          "recall": 0.9554347826086956,
+          "fScore": 0.9693066879941538,
+          "iou": 0.9210176991150443,
+          "lengthRatio": 0.9271739130434783
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.583773860604194,
+          "hausdorff": 13.152946437965905,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9883449883449883,
+          "recall": 0.9456289978678039,
+          "fScore": 0.9665152556746998,
+          "iou": 0.9137386913528298,
+          "lengthRatio": 0.9147121535181236
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.6239714052895374,
+          "hausdorff": 14,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9884925201380897,
+          "recall": 0.939203354297694,
+          "fScore": 0.9632178010274637,
+          "iou": 0.9118176364727054,
+          "lengthRatio": 0.910901467505241
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 2.1416015625,
+      "nodes": 121,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 6,
+            "holes": 2
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2772703725990182,
+          "hausdorff": 3.605551275463989,
+          "hausdorff95": 1,
+          "precision": 0.9954337899543378,
+          "recall": 0.975,
+          "fScore": 0.985110943746017,
+          "iou": 0.9396455014583801,
+          "lengthRatio": 0.9521739130434783
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.354718846502217,
+          "hausdorff": 4,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.976545842217484,
+          "fScore": 0.9881337648327939,
+          "iou": 0.9285108188375053,
+          "lengthRatio": 0.9424307036247335
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.3318869580045335,
+          "hausdorff": 3,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9737945492662474,
+          "fScore": 0.9867233138608603,
+          "iou": 0.9335224969598703,
+          "lengthRatio": 0.9287211740041929
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.3446451822916667,
+      "nodes": 123,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.15356451572668278,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9847826086956522,
+          "fScore": 0.9923329682365827,
+          "iou": 0.9668021680216802,
+          "lengthRatio": 0.9739130434782609
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.1749698317373439,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1,
+          "precision": 0.9989035087719298,
+          "recall": 0.9808102345415778,
+          "fScore": 0.9897741913769709,
+          "iou": 0.962891046386192,
+          "lengthRatio": 0.9722814498933902
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.2513982045478782,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9790356394129979,
+          "fScore": 0.989406779661017,
+          "iou": 0.9496651106149787,
+          "lengthRatio": 0.9559748427672956
+        }
+      ]
+    },
+    {
+      "name": "intel",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 1.0754665798611112,
+      "nodes": 172,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 6,
+            "holes": 1
+          },
+          "input": {
+            "components": 6,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 3
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 2
+          },
+          "input": {
+            "components": 7,
+            "holes": 1
+          },
+          "svg": {
+            "components": 7,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.1126363380509992,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9869565217391304,
+          "fScore": 0.9934354485776805,
+          "iou": 0.9753337859244173,
+          "lengthRatio": 0.9858695652173913
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.15446104061762544,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9840085287846482,
+          "fScore": 0.9919398173025255,
+          "iou": 0.9670353502494036,
+          "lengthRatio": 0.9680170575692963
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.2022517250608945,
+          "hausdorff": 3,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9884696016771488,
+          "fScore": 0.9942013705851344,
+          "iou": 0.9592084006462036,
+          "lengthRatio": 0.9580712788259959
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.8401692708333333,
+      "nodes": 25,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.5892457920965357,
+          "hausdorff": 16.15549442140351,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9766081871345029,
+          "recall": 0.930939226519337,
+          "fScore": 0.9532270221288777,
+          "iou": 0.932050757265657,
+          "lengthRatio": 0.9447513812154696
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.6779285086838727,
+          "hausdorff": 17.08800749063506,
+          "hausdorff95": 2,
+          "precision": 0.9795918367346939,
+          "recall": 0.9162162162162162,
+          "fScore": 0.9468447237496727,
+          "iou": 0.9314420803782506,
+          "lengthRatio": 0.927027027027027
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.7814974219475341,
+          "hausdorff": 18.384776310850235,
+          "hausdorff95": 2,
+          "precision": 0.9737609329446064,
+          "recall": 0.9013333333333333,
+          "fScore": 0.9361483348812525,
+          "iou": 0.924980959634425,
+          "lengthRatio": 0.9146666666666666
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.8401692708333333,
+      "nodes": 25,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.5892457920965357,
+          "hausdorff": 16.15549442140351,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9766081871345029,
+          "recall": 0.930939226519337,
+          "fScore": 0.9532270221288777,
+          "iou": 0.932050757265657,
+          "lengthRatio": 0.9447513812154696
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.6779285086838727,
+          "hausdorff": 17.08800749063506,
+          "hausdorff95": 2,
+          "precision": 0.9795918367346939,
+          "recall": 0.9162162162162162,
+          "fScore": 0.9468447237496727,
+          "iou": 0.9314420803782506,
+          "lengthRatio": 0.927027027027027
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.7814974219475341,
+          "hausdorff": 18.384776310850235,
+          "hausdorff95": 2,
+          "precision": 0.9737609329446064,
+          "recall": 0.9013333333333333,
+          "fScore": 0.9361483348812525,
+          "iou": 0.924980959634425,
+          "lengthRatio": 0.9146666666666666
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 0.8025716145833334,
+      "nodes": 32,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.3113876863255783,
+          "hausdorff": 5.0990195135927845,
+          "hausdorff95": 1,
+          "precision": 0.9916201117318436,
+          "recall": 0.9806629834254144,
+          "fScore": 0.986111111111111,
+          "iou": 0.9514644351464435,
+          "lengthRatio": 0.988950276243094
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.2947494074817332,
+          "hausdorff": 6.082762530298219,
+          "hausdorff95": 1,
+          "precision": 0.9944289693593314,
+          "recall": 0.972972972972973,
+          "fScore": 0.9835839742853864,
+          "iou": 0.9574468085106383,
+          "lengthRatio": 0.9702702702702702
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.3366182631076788,
+          "hausdorff": 7.280109889280518,
+          "hausdorff95": 1,
+          "precision": 0.9944289693593314,
+          "recall": 0.96,
+          "fScore": 0.9769112365315545,
+          "iou": 0.9549164399533618,
+          "lengthRatio": 0.9573333333333334
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 0.6878255208333334,
+      "nodes": 51,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.33834810440319796,
+          "hausdorff": 10.44030650891055,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9585635359116023,
+          "fScore": 0.9788434414668548,
+          "iou": 0.9583853516437786,
+          "lengthRatio": 0.9475138121546961
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.398474909994137,
+          "hausdorff": 11.180339887498949,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9351351351351351,
+          "fScore": 0.9664804469273743,
+          "iou": 0.954854174990012,
+          "lengthRatio": 0.9297297297297298
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.40419655354600365,
+          "hausdorff": 11.40175425099138,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9306666666666666,
+          "fScore": 0.9640883977900552,
+          "iou": 0.9576534576534577,
+          "lengthRatio": 0.9253333333333333
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 0.4889051649305556,
+      "nodes": 39,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.14268063786642685,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9972375690607734,
+          "fScore": 0.9986168741355463,
+          "iou": 0.9772344013490725,
+          "lengthRatio": 0.9972375690607734
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.1445118969274426,
+          "hausdorff": 4,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9918918918918919,
+          "fScore": 0.9959294436906377,
+          "iou": 0.9784989858012171,
+          "lengthRatio": 0.9891891891891892
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.13549176542483043,
+          "hausdorff": 5.0990195135927845,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9813333333333333,
+          "fScore": 0.9905787348586811,
+          "iou": 0.98114689709348,
+          "lengthRatio": 0.9733333333333334
+        }
+      ]
+    },
+    {
+      "name": "nike",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 0.2913953993055556,
+      "nodes": 84,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 1,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 0
+          },
+          "svg": {
+            "components": 1,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.07647954600717327,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9972375690607734,
+          "fScore": 0.9986168741355463,
+          "iou": 0.9873417721518988,
+          "lengthRatio": 0.9917127071823204
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.10888111954327373,
+          "hausdorff": 4.123105625617661,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9918918918918919,
+          "fScore": 0.9959294436906377,
+          "iou": 0.983746444534742,
+          "lengthRatio": 0.981081081081081
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.13417050156276256,
+          "hausdorff": 5.385164807134504,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9813333333333333,
+          "fScore": 0.9905787348586811,
+          "iou": 0.981139489194499,
+          "lengthRatio": 0.9786666666666667
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 32,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 9.785753038194445,
+      "nodes": 99,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 10,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 5,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.8314032644611316,
+          "hausdorff": 10.295630140987,
+          "hausdorff95": 6.082762530298219,
+          "precision": 0.7365384615384616,
+          "recall": 0.4887573964497041,
+          "fScore": 0.5875946099053669,
+          "iou": 0.595324833029751,
+          "lengthRatio": 0.6153846153846154
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.8682577847575075,
+          "hausdorff": 10.44030650891055,
+          "hausdorff95": 6.708203932499369,
+          "precision": 0.7325581395348837,
+          "recall": 0.48413631022326675,
+          "fScore": 0.5829861306081194,
+          "iou": 0.6322432587492829,
+          "lengthRatio": 0.6063454759106933
+        },
+        {
+          "threshold": 208,
+          "chamfer": 1.8090796135498808,
+          "hausdorff": 10.770329614269007,
+          "hausdorff95": 6.708203932499369,
+          "precision": 0.7615384615384615,
+          "recall": 0.5149700598802395,
+          "fScore": 0.614440876123119,
+          "iou": 0.673491975650249,
+          "lengthRatio": 0.6227544910179641
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 32,
+      "refinement": true,
+      "refined": false,
+      "shared": 0,
+      "mae": 9.785753038194445,
+      "nodes": 99,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 10,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 5,
+            "holes": 0
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 1,
+            "holes": 2
+          },
+          "svg": {
+            "components": 3,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.8314032644611316,
+          "hausdorff": 10.295630140987,
+          "hausdorff95": 6.082762530298219,
+          "precision": 0.7365384615384616,
+          "recall": 0.4887573964497041,
+          "fScore": 0.5875946099053669,
+          "iou": 0.595324833029751,
+          "lengthRatio": 0.6153846153846154
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.8682577847575075,
+          "hausdorff": 10.44030650891055,
+          "hausdorff95": 6.708203932499369,
+          "precision": 0.7325581395348837,
+          "recall": 0.48413631022326675,
+          "fScore": 0.5829861306081194,
+          "iou": 0.6322432587492829,
+          "lengthRatio": 0.6063454759106933
+        },
+        {
+          "threshold": 208,
+          "chamfer": 1.8090796135498808,
+          "hausdorff": 10.770329614269007,
+          "hausdorff95": 6.708203932499369,
+          "precision": 0.7615384615384615,
+          "recall": 0.5149700598802395,
+          "fScore": 0.614440876123119,
+          "iou": 0.673491975650249,
+          "lengthRatio": 0.6227544910179641
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 48,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 5.83544921875,
+      "nodes": 219,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 8,
+            "holes": 0
+          },
+          "svg": {
+            "components": 6,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 4
+          },
+          "svg": {
+            "components": 6,
+            "holes": 1
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 6,
+            "holes": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 1.0762159804356983,
+          "hausdorff": 6,
+          "hausdorff95": 4,
+          "precision": 0.8585055643879174,
+          "recall": 0.7136094674556213,
+          "fScore": 0.7793802440679427,
+          "iou": 0.7111926605504587,
+          "lengthRatio": 0.744378698224852
+        },
+        {
+          "threshold": 160,
+          "chamfer": 1.0256403067590205,
+          "hausdorff": 6,
+          "hausdorff95": 4,
+          "precision": 0.8734177215189873,
+          "recall": 0.7262044653349001,
+          "fScore": 0.7930370742321533,
+          "iou": 0.7431693989071039,
+          "lengthRatio": 0.7426556991774383
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.9822199080151801,
+          "hausdorff": 7,
+          "hausdorff95": 3.1622776601683795,
+          "precision": 0.8995215311004785,
+          "recall": 0.7604790419161677,
+          "fScore": 0.8241771518320993,
+          "iou": 0.7732595966167859,
+          "lengthRatio": 0.7508982035928143
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 48,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 2.8806694878472223,
+      "nodes": 140,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 8,
+            "holes": 0
+          },
+          "svg": {
+            "components": 9,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 4
+          },
+          "svg": {
+            "components": 8,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 2,
+            "holes": 1
+          },
+          "svg": {
+            "components": 8,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.49285811658026035,
+          "hausdorff": 5,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9972489683631361,
+          "recall": 0.9183431952662722,
+          "fScore": 0.9561709652720948,
+          "iou": 0.8360794254330376,
+          "lengthRatio": 0.8603550295857988
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.47227711080186985,
+          "hausdorff": 5,
+          "hausdorff95": 1.4142135623730951,
+          "precision": 0.9933155080213903,
+          "recall": 0.9341950646298472,
+          "fScore": 0.9628486176732115,
+          "iou": 0.853358925143954,
+          "lengthRatio": 0.8789659224441834
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.3854190508578686,
+          "hausdorff": 4,
+          "hausdorff95": 1,
+          "precision": 0.9959404600811907,
+          "recall": 0.9652694610778443,
+          "fScore": 0.9803651315408934,
+          "iou": 0.882480173035328,
+          "lengthRatio": 0.8850299401197604
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 80,
+      "refinement": false,
+      "refined": false,
+      "shared": 0,
+      "mae": 1.8403862847222223,
+      "nodes": 155,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 2
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.3180666266889639,
+          "hausdorff": 4,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9715976331360947,
+          "fScore": 0.985594237695078,
+          "iou": 0.8860310421286031,
+          "lengthRatio": 0.9337278106508876
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.2974780933653654,
+          "hausdorff": 4.123105625617661,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9858989424206815,
+          "fScore": 0.9928994082840236,
+          "iou": 0.8997192137986362,
+          "lengthRatio": 0.9424206815511164
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.24914917628859212,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 0.995049504950495,
+          "recall": 0.9988023952095808,
+          "fScore": 0.9969224181764659,
+          "iou": 0.9188275084554679,
+          "lengthRatio": 0.9676646706586827
+        }
+      ]
+    },
+    {
+      "name": "samsung",
+      "size": 80,
+      "refinement": true,
+      "refined": true,
+      "shared": 0,
+      "mae": 1.0903862847222223,
+      "nodes": 204,
+      "topology": [
+        {
+          "threshold": 96,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 160,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 0
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        },
+        {
+          "threshold": 208,
+          "reference": {
+            "components": 7,
+            "holes": 0
+          },
+          "input": {
+            "components": 7,
+            "holes": 2
+          },
+          "svg": {
+            "components": 7,
+            "holes": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "threshold": 96,
+          "chamfer": 0.2128965221523804,
+          "hausdorff": 3.605551275463989,
+          "hausdorff95": 1,
+          "precision": 1,
+          "recall": 0.9905325443786982,
+          "fScore": 0.9952437574316291,
+          "iou": 0.9213737008585631,
+          "lengthRatio": 0.9526627218934911
+        },
+        {
+          "threshold": 160,
+          "chamfer": 0.17651036827316272,
+          "hausdorff": 2.23606797749979,
+          "hausdorff95": 1,
+          "precision": 0.9975520195838433,
+          "recall": 0.9976498237367802,
+          "fScore": 0.9976009192631478,
+          "iou": 0.9370888157894737,
+          "lengthRatio": 0.9600470035252644
+        },
+        {
+          "threshold": 208,
+          "chamfer": 0.18965655250364052,
+          "hausdorff": 3.1622776601683795,
+          "hausdorff95": 1,
+          "precision": 0.9841463414634146,
+          "recall": 0.9988023952095808,
+          "fScore": 0.9914202065955918,
+          "iou": 0.9416445623342176,
+          "lengthRatio": 0.9820359281437125
+        }
+      ]
+    }
+  ],
+  "weightsSha256": "3ce99d39c3e9af82166e7e381b7d6471c998504f4f247ccf302e2135a769219a"
+}
