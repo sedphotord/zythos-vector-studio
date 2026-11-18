@@ -94,7 +94,7 @@ async function main() {
           reference: structure(target, 192, 192, threshold),
           input: structure(raster, 192, 192, threshold), svg: structure(drawing, 192, 192, threshold) }));
         const edges = [96, 160, 208].map(threshold => ({ threshold, ...edgeMetrics(target, drawing, 192, 192, threshold) }));
-        rows.push({ name, size, refinement, refined: result.stats.coverageRefined,
+        rows.push({ name, size, refinement, refined: result.stats.coverageRefined, shared: result.stats.sharedRegionCount,
           mae: error / (192 * 192 * 3), nodes: result.stats.totalNodes, topology, edges });
         if (refinement && size !== 32) {
           if (size === 48) drawPixels(raster, 1);

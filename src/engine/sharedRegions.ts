@@ -1,5 +1,6 @@
 // Interfaces in screen coordinates, oriented with their region on the right.
 // Both faces reference the same interface, in opposite traversal directions.
+import { fitOpenChain } from './tracer';
 import type { TracePoint } from './tracer';
 import type { VectorCommand } from './vectorizer';
 
@@ -21,7 +22,7 @@ export interface SharedRegionPatch {
 
 function tracePatch(
   labels: Int32Array, pixels: Uint8ClampedArray, width: number,
-  palette: RGB[], background: RGB, bounds: SharedRegionPatch['bounds']
+  palette: RGB[], background: RGB, bounds: SharedRegionPatch['bounds'], fit: boolean
 ): Map<number, VectorCommand[][]> | null {
   const [x0, y0, x1, y1] = bounds;
   const points: TracePoint[] = [];
@@ -102,7 +103,7 @@ function tracePatch(
     const end = path[path.length - 1];
     const right = forward ? first.right : first.left;
     const left = forward ? first.left : first.right;
-    const commands = roundChain(samples);
+    const commands: Segment[] = fit ? fitOpenChain(samples, 0.42, 38) : roundChain(samples);
     if (right >= 0) arcs.push({ from: start, to: end, color: right, commands });
     if (left >= 0) {
       const reversed = commands.map((segment, i): Segment => {
@@ -264,10 +265,75 @@ function repairNeutralTints(
   return changes;
 }
 
+/** Flatten closed contours and fill them with the even-odd rule at pixel centres. */
+function rasterizeContours(contours: VectorCommand[][], bounds: SharedRegionPatch['bounds']): Uint8Array {
+  const [x0, y0, x1, y1] = bounds;
+  const w = x1 - x0 + 1, h = y1 - y0 + 1;
+  const crossings: number[][] = Array.from({ length: h }, () => []);
+  for (const path of contours) {
+    const polygon: TracePoint[] = [];
+    let cx = 0, cy = 0;
+    for (const c of path) {
+      if (c.type === 'M' || c.type === 'L') { polygon.push({ x: c.x, y: c.y }); cx = c.x; cy = c.y; }
+      else if (c.type === 'C') {
+        for (let i = 1; i <= 8; i++) {
+          const t = i / 8, m = 1 - t;
+          polygon.push({
+            x: m * m * m * cx + 3 * m * m * t * c.x1 + 3 * m * t * t * c.x2 + t * t * t * c.x,
+            y: m * m * m * cy + 3 * m * m * t * c.y1 + 3 * m * t * t * c.y2 + t * t * t * c.y,
+          });
+        }
+        cx = c.x; cy = c.y;
+      }
+    }
+    for (let i = 0; i < polygon.length; i++) {
+      const a = polygon[i], b = polygon[(i + 1) % polygon.length];
+      if (a.y === b.y) continue;
+      const lo = Math.max(y0, Math.ceil(Math.min(a.y, b.y) - 0.5)), hi = Math.min(y1, Math.ceil(Math.max(a.y, b.y) - 0.5) - 1);
+      for (let y = lo; y <= hi; y++) {
+        crossings[y - y0].push(a.x + (y + 0.5 - a.y) * (b.x - a.x) / (b.y - a.y));
+      }
+    }
+  }
+  const out = new Uint8Array(w * h);
+  for (let row = 0; row < h; row++) {
+    const xs = crossings[row].sort((p, q) => p - q);
+    for (let i = 0; i + 1 < xs.length; i += 2) {
+      for (let x = Math.max(x0, Math.ceil(xs[i] - 0.5)); x <= Math.min(x1, Math.ceil(xs[i + 1] - 0.5) - 1); x++) out[row * w + x - x0] = 1;
+    }
+  }
+  return out;
+}
+
+/**
+ * Compare the fitted geometry with the label raster it was fitted to. Returns the worst
+ * per-colour mismatch (fraction of that colour's area, XOR) so a bad fit can be rejected.
+ */
+function worstMismatch(
+  contours: Map<number, VectorCommand[][]>, labels: Int32Array, width: number, bounds: SharedRegionPatch['bounds']
+): number {
+  const [x0, y0, x1, y1] = bounds;
+  const w = x1 - x0 + 1;
+  let worst = 0;
+  for (const [color, paths] of contours) {
+    const filled = rasterizeContours(paths, bounds);
+    let area = 0, diff = 0;
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const want = labels[y * width + x] === color ? 1 : 0;
+        area += want;
+        if (want !== filled[(y - y0) * w + x - x0]) diff++;
+      }
+    }
+    if (area > 0) worst = Math.max(worst, diff / area);
+  }
+  return worst;
+}
+
 /** Trace isolated, multitone emblems whose neighboring fills share visible seams. */
 export function traceSharedNeutralRegions(
   labels: Int32Array, pixels: Uint8ClampedArray, width: number, height: number,
-  palette: RGB[], background: RGB, repairTints = true
+  palette: RGB[], background: RGB, repairTints = true, general = false
 ): SharedRegionPatch[] {
   const visited = new Uint8Array(labels.length);
   const queue = new Int32Array(labels.length);
@@ -298,10 +364,10 @@ export function traceSharedNeutralRegions(
         }
       }
     }
-    if (size < 900 || neutralArea < size * 0.65 || x0 < 2 || y0 < 2 || x1 >= width - 2 || y1 >= height - 2) continue;
+    if (size < (general ? 400 : 900) || (!general && neutralArea < size * 0.65) || x0 < 2 || y0 < 2 || x1 >= width - 2 || y1 >= height - 2) continue;
     const supportingColors = counts.filter(n => n >= size * 0.035).length;
     const footprint = (x1 - x0 + 1) * (y1 - y0 + 1);
-    if (supportingColors < 3 || footprint > 170000) continue;
+    if (supportingColors < (general ? 2 : 3) || footprint > 170000) continue;
     let inBounds = 0;
     for (let y = y0 - 1; y <= y1 + 1; y++) {
       for (let x = x0 - 1; x <= x1 + 1; x++) if (labels[y * width + x] >= 0) inBounds++;
@@ -311,7 +377,14 @@ export function traceSharedNeutralRegions(
     const originalColors = Array.from(counts.keys()).filter(color => counts[color] > 0);
     const paletteSize = palette.length;
     const changes = repairTints ? repairNeutralTints(labels, pixels, queue, size, palette) : [];
-    const contours = tracePatch(labels, pixels, width, palette, background, bounds);
+    // General mode fits lines and cubics to every shared chain and keeps the result only when
+    // it still reproduces each colour's label raster; otherwise it falls back to bend rounding.
+    let contours: Map<number, VectorCommand[][]> | null = null;
+    if (general) {
+      const fitted = tracePatch(labels, pixels, width, palette, background, bounds, true);
+      if (fitted && worstMismatch(fitted, labels, width, bounds) <= 0.04) contours = fitted;
+    }
+    if (!contours) contours = tracePatch(labels, pixels, width, palette, background, bounds, false);
     if (contours) patches.push({ bounds, contours, originalColors });
     else {
       for (const [p, color] of changes) labels[p] = color;

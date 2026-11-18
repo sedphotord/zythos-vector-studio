@@ -3526,6 +3526,7 @@ interface QuantizedStageCache {
   rawLoopsByColor: SubpixelLoop[][];
   sharedBoundaries: boolean;
   neutralMetalTones: boolean;
+  generalSharedBoundaries: boolean;
   coverageRefinement: boolean;
   coverageRefined: boolean;
   sharedContours: Map<number, VectorCommand[][]>;
@@ -3595,6 +3596,7 @@ function canReuseQuantizedStage(
     cache.removeBg === params.removeBg &&
     cache.sharedBoundaries === (params.sharedBoundaries !== false && params.curveSmoothing > 0) &&
     cache.neutralMetalTones === (params.neutralMetalTones !== false && params.colorCount === 0) &&
+    cache.generalSharedBoundaries === (params.generalSharedBoundaries !== false) &&
     cache.coverageRefinement === (params.coverageRefinement === true) &&
     cache.monochromeMode === params.monochromeMode &&
     cache.localProcessing === (params.localProcessing === true)
@@ -3786,7 +3788,7 @@ export function vectorizeSourceCanvas(
     const sharedBoundaries = params.sharedBoundaries !== false && params.curveSmoothing > 0;
     const neutralMetalTones = params.neutralMetalTones !== false && params.colorCount === 0;
     const patches = sharedBoundaries && bgInfo && edgePixels !== smoothed && !params.monochromeMode
-      ? traceSharedNeutralRegions(labels, edgePixels, procW, procH, palette, bgInfo.rgb, neutralMetalTones)
+      ? traceSharedNeutralRegions(labels, edgePixels, procW, procH, palette, bgInfo.rgb, neutralMetalTones, params.generalSharedBoundaries !== false)
       : [];
     const sharedContours = new Map<number, VectorCommand[][]>();
     for (const { bounds: [x0, y0, x1, y1], contours, originalColors } of patches) {
@@ -3852,6 +3854,7 @@ export function vectorizeSourceCanvas(
       rawLoopsByColor,
       sharedBoundaries,
       neutralMetalTones,
+      generalSharedBoundaries: params.generalSharedBoundaries !== false,
       sharedContours,
       sharedRegionCount: patches.length,
       traceNoiseScale,

@@ -18,6 +18,8 @@ export interface VectorizerParams {
   monochromeMode: boolean;
   sharedBoundaries?: boolean;
   neutralMetalTones?: boolean;
+  /** Share fitted interfaces between touching fills of any colour (default on). */
+  generalSharedBoundaries?: boolean;
   simplifyContours?: boolean;
   coverageRefinement?: boolean;
   localProcessing?: boolean;
