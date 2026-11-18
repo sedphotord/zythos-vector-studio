@@ -437,3 +437,22 @@ No declarar «perfecto», «calibrado para todo» o un porcentaje de igualdad co
 4. Leer `dev-tests/automatic/README.md` y las decisiones por región. Revisar especialmente grupos texto/símbolo, regiones descartadas, Santander y coste de la lámina. La selección manual ya no existe: preservar detección automática, respaldo global, escáner y caché.
 5. Implementar y probar una corrección general de la causa identificada, ampliando casos independientes; continuar con las fases pendientes según la evidencia.
 6. Informar al usuario de qué mejoró, qué pruebas pasaron y qué sigue fallando, sin pedirle que encuentre todos los defectos manualmente.
+
+## Corrección del 18 de noviembre de 2026: procesamiento solo de imagen completa
+
+Por petición del usuario se eliminó el análisis independiente por logo (`automaticVectorizer.ts`, `regionDetection.ts`, escáner de regiones y sus comparaciones). Ahora `cachedVectorizer.ts` procesa la imagen completa y conserva la caché de ambos estados del fondo.
+
+Causas medidas del resultado deficiente en la web (imagen de 1200 × 700 y la lámina av_28077 de 5000 px):
+
+- `jointRepeats` (ajuste conjunto de círculos) subió el error de 4,555 a 4,686/255 en la imagen de 1200 px. Ahora es opcional (`jointRepeats: true`).
+- `generalSharedBoundaries` en la lámina completa añadió unos 9.700 nodos y subió el error de 3,311 a 3,338. Ahora es opcional.
+- En `lowResRestore.ts`, `resolveSmallObjects` explicaba el cromo gris de Audi como tinta negra sobre blanco. Se limitó a 2500 px en entradas HD y se omiten los objetos cuyos tonos intermedios forman mesetas (sombreado real, no borde suavizado).
+
+Resultado (error medio RGB /255 contra la lámina; imagen de 1200 px contra sí misma):
+
+| Entrada | Antes | Ahora |
+| --- | ---: | ---: |
+| Lámina 5000 px | 3,311 (30.710 nodos) | 3,188 (32.322 nodos) |
+| Imagen 1200 px | 4,555 (12.002 nodos) | 4,206 (13.629 nodos) |
+
+El SVG anterior `logos-reconstruido.svg` obtiene 3,580 sobre la lámina. Los aros de Audi vuelven a tener gris. No se ha medido con el navegador real ni se ha desplegado.

@@ -12,7 +12,7 @@ import {
 } from './engine/vectorizer';
 import { vectorizeInBackground } from './engine/vectorizeClient';
 import { downloadPosition } from './downloadPosition';
-import type { ProcessingProgress } from './engine/automaticVectorizer';
+import type { ProcessingProgress } from './engine/cachedVectorizer';
 import {
   exportToDxf,
   exportToEps,
@@ -91,8 +91,6 @@ const processingBadge = getEl<HTMLDivElement>('processing-badge');
 const processingText = getEl<HTMLSpanElement>('processing-text');
 const scanSurface = getEl<HTMLDivElement>('scan-surface');
 const scanPreview = getEl<HTMLCanvasElement>('scan-preview');
-const scanRegion = getEl<HTMLDivElement>('scan-region');
-const processingProgress = getEl<HTMLProgressElement>('processing-progress');
 const processingSummary = getEl<HTMLParagraphElement>('processing-summary');
 
 const splitControlBar = getEl<HTMLDivElement>('split-control-bar');
@@ -648,32 +646,19 @@ let backgroundOperation: 'remove'|'restore'|null = null;
 
 function showProcessingProgress(progress: ProcessingProgress): void {
   const labels: Record<ProcessingProgress['phase'],string> = {
-    detecting:'Detectando regiones…', background:'Eliminando fondo…', palette:'Analizando colores…',
+    background:'Eliminando fondo…', palette:'Analizando colores…',
     contours:'Reconstruyendo contornos…', fitting:'Ajustando líneas y curvas…',
-    region:'Analizando región…', composing:'Recomponiendo imagen completa…', cached:'Recuperando resultado guardado…',
-    validation:'Validando huecos y piezas…', decision:progress.selected ? 'Aceptando ajuste local…' : 'Conservando trazado global…',
+    cached:'Recuperando resultado guardado…',
   };
   const prefix = backgroundOperation === 'remove' && progress.phase !== 'background' ? 'Eliminando fondo · '
     : backgroundOperation === 'restore' ? 'Restaurando fondo · ' : '';
-  const detail = progress.current && progress.total ? ` Región ${progress.current} de ${progress.total}` : '';
-  const complexity = progress.complexity ? ({panel:'panel y letras',typography:'tipografía','repeated-shapes':'formas repetidas',mixed:'formas y colores'}[progress.complexity] ?? '') : '';
-  processingText.textContent = prefix + labels[progress.phase] + detail + (complexity ? ` · ${complexity}` : '');
-  if (progress.region) {
-    const b=progress.region,w=state.sourceCanvas.width,h=state.sourceCanvas.height;
-    scanRegion.hidden=false; scanRegion.style.left=`${b.x/w*100}%`; scanRegion.style.top=`${b.y/h*100}%`;
-    scanRegion.style.width=`${b.width/w*100}%`; scanRegion.style.height=`${b.height/h*100}%`;
-  } else scanRegion.hidden=true;
-  processingProgress.hidden = !progress.total;
-  if (progress.total) { processingProgress.max=progress.total; processingProgress.value=progress.phase==='composing'?progress.total
-    :progress.phase==='decision'?(progress.current??0):Math.max(0,(progress.current??1)-1); }
-  else processingProgress.removeAttribute('value');
+  processingText.textContent = prefix + labels[progress.phase];
   comparisonStage.dataset.processingPhase=progress.phase;
-  scanRegion.dataset.decision=progress.selected===undefined?'pending':progress.selected?'local':'global';
 }
 
 function beginSourceLoad(message: string): number {
   backgroundOperation = null;
-  scanSurface.hidden=true; scanRegion.hidden=true; processingProgress.hidden=true;
+  scanSurface.hidden=true;
   processingSummary.textContent='';
   const token = ++imageLoadToken;
   ++vectorizeToken; // A previous image must never render during the new decode.
@@ -700,7 +685,6 @@ function beginSourceLoad(message: string): number {
 }
 
 function showSourceError(message: string, decodeFailed = false): void {
-  processingProgress.hidden=true; scanRegion.hidden=true;
   sourceDecodePending = decodeFailed;
   comparisonStage.dataset.sourceState = 'error';
   comparisonStage.setAttribute('aria-busy', 'false');
@@ -741,10 +725,7 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
       comparisonStage.dataset.sourceState = 'ready';
       comparisonStage.setAttribute('aria-busy', 'false');
       backgroundOperation=null;
-      processingProgress.hidden=true;
-      processingSummary.textContent = result.stats.detectedRegions
-        ? `${result.stats.detectedRegions} regiones detectadas · ${result.stats.locallyProcessedRegions ?? 0} ajustes locales · ${result.stats.cacheHit ? 'resultado guardado' : 'imagen completa recompuesta'}`
-        : result.stats.cacheHit ? 'Resultado guardado recuperado.' : 'Imagen procesada.';
+      processingSummary.textContent = result.stats.cacheHit ? 'Resultado guardado recuperado.' : 'Imagen procesada.';
     })
     .catch((err) => {
       if (token !== vectorizeToken) return;
@@ -767,7 +748,7 @@ async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> 
   processingText.textContent = 'Cargando IA local (ESRGAN)…';
   comparisonStage.dataset.sourceState='loading';
   comparisonStage.setAttribute('aria-busy','true');
-  scanSurface.hidden=false;processingProgress.hidden=true;
+  scanSurface.hidden=false;
   aiSrStatus.classList.add('is-active');
   aiSrStatus.textContent = 'Ejecutando Super-Resolución neuronal local…';
 

@@ -6,7 +6,7 @@
  */
 import type { VectorizerParams } from './presets';
 import type { VectorizationResult } from './vectorizer';
-import { createAutomaticVectorizer, type ProcessingProgress } from './automaticVectorizer';
+import { createCachedVectorizer, type ProcessingProgress } from './cachedVectorizer';
 import type { WorkerRequest } from './vectorize.worker';
 
 interface Pending {
@@ -31,7 +31,7 @@ let sentSource: HTMLCanvasElement | null = null;
 let sentAiKey: string | null = null;
 let activeId = 0;
 let fallbackVersion = 0;
-const vectorizeAutomatically = createAutomaticVectorizer();
+const vectorizeAutomatically = createCachedVectorizer();
 
 function getWorker(): Worker | null {
   if (workerFailed) return null;

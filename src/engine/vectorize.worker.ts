@@ -5,7 +5,7 @@
  * worker keeps one OffscreenCanvas per revision so the engine's stage cache still hits
  * when only fitting parameters change.
  */
-import { createAutomaticVectorizer } from './automaticVectorizer';
+import { createCachedVectorizer } from './cachedVectorizer';
 import type { VectorizerParams } from './presets';
 
 export interface WorkerRequest {
@@ -31,7 +31,7 @@ function toCanvas(img: { width: number; height: number; pixels: Uint8ClampedArra
 }
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
-const vectorizeAutomatically = createAutomaticVectorizer();
+const vectorizeAutomatically = createCachedVectorizer();
 let cancellation = 0;
 
 scope.onmessage = async (ev: MessageEvent<WorkerRequest | {cancel:true}>) => {

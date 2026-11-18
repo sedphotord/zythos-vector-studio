@@ -1,5 +1,5 @@
 import type { VectorizerParams } from './presets';
-import type { ProcessingProgress, RegionDecision } from './automaticVectorizer';
+import type { ProcessingProgress } from './cachedVectorizer';
 import { traceSharedNeutralRegions } from './sharedRegions';
 import { harmonizeCircles } from './jointFit';
 import {
@@ -67,9 +67,6 @@ export interface VectorLayer {
 }
 
 export interface VectorizationStats {
-  detectedRegions?: number;
-  locallyProcessedRegions?: number;
-  regionDecisions?: RegionDecision[];
   cacheHit?: boolean;
   width: number;
   height: number;
@@ -3597,7 +3594,7 @@ function canReuseQuantizedStage(
     cache.removeBg === params.removeBg &&
     cache.sharedBoundaries === (params.sharedBoundaries !== false && params.curveSmoothing > 0) &&
     cache.neutralMetalTones === (params.neutralMetalTones !== false && params.colorCount === 0) &&
-    cache.generalSharedBoundaries === (params.generalSharedBoundaries !== false) &&
+    cache.generalSharedBoundaries === (params.generalSharedBoundaries === true) &&
     cache.coverageRefinement === (params.coverageRefinement === true) &&
     cache.monochromeMode === params.monochromeMode &&
     cache.localProcessing === (params.localProcessing === true)
@@ -3789,7 +3786,7 @@ export function vectorizeSourceCanvas(
     const sharedBoundaries = params.sharedBoundaries !== false && params.curveSmoothing > 0;
     const neutralMetalTones = params.neutralMetalTones !== false && params.colorCount === 0;
     const patches = sharedBoundaries && bgInfo && edgePixels !== smoothed && !params.monochromeMode
-      ? traceSharedNeutralRegions(labels, edgePixels, procW, procH, palette, bgInfo.rgb, neutralMetalTones, params.generalSharedBoundaries !== false)
+      ? traceSharedNeutralRegions(labels, edgePixels, procW, procH, palette, bgInfo.rgb, neutralMetalTones, params.generalSharedBoundaries === true)
       : [];
     const sharedContours = new Map<number, VectorCommand[][]>();
     for (const { bounds: [x0, y0, x1, y1], contours, originalColors } of patches) {
@@ -3855,7 +3852,7 @@ export function vectorizeSourceCanvas(
       rawLoopsByColor,
       sharedBoundaries,
       neutralMetalTones,
-      generalSharedBoundaries: params.generalSharedBoundaries !== false,
+      generalSharedBoundaries: params.generalSharedBoundaries === true,
       sharedContours,
       sharedRegionCount: patches.length,
       traceNoiseScale,
@@ -4060,7 +4057,7 @@ export function vectorizeSourceCanvas(
     }
   }
 
-  if (params.jointRepeats !== false) harmonizeCircles(allCircleCandidates, Math.max(1, Math.max(origW, origH) / 500));
+  if (params.jointRepeats === true) harmonizeCircles(allCircleCandidates, Math.max(1, Math.max(origW, origH) / 500));
 
   onProgress?.({phase:'fitting'});
   // Stage 5: Fit Schneider least-squares cubic Beziers + exact straight lines

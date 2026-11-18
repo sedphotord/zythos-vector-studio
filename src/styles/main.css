@@ -904,14 +904,10 @@
   .scan-surface { position: relative; inline-size: min(100%, calc(32vh * var(--scan-ratio, 1)), 420px);
     overflow: hidden; border: 1px solid var(--border-control); background: white; }
   #scan-preview { display: block; inline-size: 100%; block-size: 100%; }
-  .scan-region { position: absolute; box-sizing: border-box; border: 2px solid var(--brand-color); background: rgb(0 102 204 / 9%); }
-  .scan-region[data-decision="local"] { border-color: #16834b; background: rgb(22 131 75 / 10%); }
-  .scan-region[data-decision="global"] { border-color: #8b6713; background: rgb(139 103 19 / 8%); }
   .scan-sweep { position: absolute; inset-inline: 0; block-size: 2px; background: var(--brand-color);
     box-shadow: 0 -10px 24px rgb(0 102 204 / 20%); animation: scan-sweep 2.8s ease-in-out infinite alternate; }
   @keyframes scan-sweep { from { top: 0; } to { top: calc(100% - 2px); } }
   .processing-pill:has(.scan-surface:not([hidden])) .processing-spinner { display: none; }
-  .processing-progress { inline-size: min(100%, 20rem); accent-color: var(--brand-color); }
   .processing-summary { margin: 0; color: var(--ink-secondary); font-size: 0.8rem; }
   .processing-summary:empty { display: none; }
   .comparison-stage[data-source-state="error"] .scan-sweep { display: none; }
