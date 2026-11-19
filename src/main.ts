@@ -13,6 +13,7 @@ import {
 import { vectorizeInBackground } from './engine/vectorizeClient';
 import { downloadPosition } from './downloadPosition';
 import type { ProcessingProgress } from './engine/cachedVectorizer';
+import { createScanDrawing } from './scanDrawing';
 import {
   exportToDxf,
   exportToEps,
@@ -94,6 +95,11 @@ const scanPreview = getEl<HTMLCanvasElement>('scan-preview');
 const scanEdges = getEl<HTMLCanvasElement>('scan-edges');
 const scanVectors = getEl<SVGSVGElement>('scan-vectors');
 const scanCursor = getEl<HTMLDivElement>('scan-cursor');
+const scanMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const scanDrawing = createScanDrawing(() => scanMotionPreference.matches);
+scanMotionPreference.addEventListener('change', () => {
+  if (scanMotionPreference.matches) scanDrawing.reset();
+});
 const processingSummary = getEl<HTMLParagraphElement>('processing-summary');
 
 const splitControlBar = getEl<HTMLDivElement>('split-control-bar');
@@ -679,10 +685,14 @@ function showProcessingProgress(progress: ProcessingProgress): void {
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     line.setAttribute('d', path);
     scanVectors.append(line);
+    scanSurface.dataset.drawing = 'true';
+    scanDrawing.draw(line);
   }
 }
 
 function resetScanPreview(): void {
+  scanDrawing.reset();
+  delete scanSurface.dataset.drawing;
   delete comparisonStage.dataset.processingPhase;
   scanVectors.replaceChildren();
   scanEdges.getContext('2d')?.clearRect(0, 0, scanEdges.width, scanEdges.height);
@@ -719,6 +729,7 @@ function beginSourceLoad(message: string): number {
 }
 
 function showSourceError(message: string, decodeFailed = false): void {
+  resetScanPreview();
   scanSurface.hidden = true;
   sourceDecodePending = decodeFailed;
   comparisonStage.dataset.sourceState = 'error';
@@ -746,7 +757,7 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
   const coverageRefinement = state.aiEnabled && state.aiMode === 'coverage';
   vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey,
     progress => { if(token===vectorizeToken)showProcessingProgress(progress); })
-    .then((result) => {
+    .then(async (result) => {
       if (!result || token !== vectorizeToken) return;
       state.result = result;
       state.paletteCustomized = false;
@@ -757,6 +768,12 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
         aiSrStatus.textContent = result.stats.coverageRefined
           ? 'Activo: refinamiento local de bordes'
           : 'Motor geométrico · El modelo requiere un logo oscuro sobre blanco, cuadrado, de 48–80 px y sin suavizado previo';
+      }
+      if (!result.stats.cacheHit && scanDrawing.pending) {
+        processingText.textContent = 'Resultado listo · dibujando contornos…';
+        comparisonStage.dataset.processingPhase = 'preview';
+        await scanDrawing.finish();
+        if (token !== vectorizeToken) return;
       }
       processingBadge.hidden = true;
       comparisonStage.dataset.sourceState = 'ready';
@@ -772,6 +789,8 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
 }
 
 async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> {
+  ++vectorizeToken; // An older reveal must not dismiss a new neural-model load.
+  resetScanPreview();
   cancelActiveAiRun();
   const token = activeAiToken;
   const startRevision = state.sourceRevision;

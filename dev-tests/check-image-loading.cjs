@@ -12,6 +12,8 @@ async function main() {
     disableCSSFileLoading: true, disableJavaScriptFileLoading: true, disableComputedStyleRendering: true,
   } });
   window.document.write(fs.readFileSync('index.html', 'utf8'));
+  let reduceScanMotion = true;
+  window.matchMedia = () => ({get matches() { return reduceScanMotion; }, addEventListener() {}});
   for (const name of ['window', 'document', 'HTMLElement', 'HTMLButtonElement', 'HTMLCanvasElement',
     'HTMLDialogElement', 'HTMLInputElement', 'File', 'ResizeObserver']) global[name] = name === 'window' ? window : window[name];
   global.requestAnimationFrame = window.requestAnimationFrame.bind(window);
@@ -176,6 +178,37 @@ async function main() {
   assert.equal(classicRequest.args[1].presetId,'illustration');
   classicRequest.resolve(result('classic-profile'));await tick();
   assert.equal(recent.checked,false,'switching back left both profiles selected');
+  // A completed worker must finish its real stroke reveal, and an obsolete reveal
+  // must never dismiss the loading state of a newer upload.
+  reduceScanMotion = false;
+  const animations=[];
+  window.SVGElement.prototype.animate = function() {
+    let done,fail;
+    const animation={finished:new Promise((resolve,reject)=>{done=resolve;fail=reject}),
+      cancel(){fail(new DOMException('cancel','AbortError'));},done(){done();}};
+    animations.push(animation);return animation;
+  };
+  const startDrawing = async () => {
+    byId('opt-remove-bg').checked=!byId('opt-remove-bg').checked;
+    byId('opt-remove-bg').dispatchEvent(new window.Event('change'));
+    await new Promise(resolve=>setTimeout(resolve,30));
+    const request=requests.shift();
+    request.args[5]({phase:'fitting',vectorPreview:{width:640,height:320,path:'M1 2L3 4Z'}});
+    request.resolve(result('animated'));await tick();
+    assert.equal(stage.dataset.processingPhase,'preview');
+    assert.ok(byId('processing-text').textContent.includes('Resultado listo'));
+  };
+  await startDrawing();
+  assert.equal(stage.dataset.sourceState,'loading');
+  animations.at(-1).done();await tick();
+  assert.equal(stage.dataset.sourceState,'ready');
+  await startDrawing();
+  upload('after-animation.png');await tick();
+  assert.equal(stage.dataset.sourceState,'loading');
+  assert.equal(byId('processing-text').textContent,'Cargando imagen…');
+  assert.equal(byId('svg-render-container').innerHTML,'');
+  decodes[7].resolve();await tick();requests.shift().resolve(result('after-animation'));await tick();
+  assert.equal(stage.dataset.sourceState,'ready');
   await window.happyDOM.close();
   console.log('Verified loading races, scanner progress, original resolution, removed manual controls and background/cache messages.');
 }

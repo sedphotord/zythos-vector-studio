@@ -60,6 +60,13 @@ Detalles: `dev-tests/profiles/README.md`. El aviso de tamaño de ESRGAN en Vite 
 
 ## Interfaz y escáner — 19 de noviembre
 
+Actualización posterior: el usuario pidió retirar los trazos decorativos y el exceso de redondeado, conservando los botones. Sidebar, visor, inspector, menús, métricas, paleta y cortina quedan sin marcos con radio de 4 px; se retiraron separadores interiores. Los botones, tarjetas de perfil seleccionables y contornos de foco conservan su estilo.
+
+El nuevo `src/scanDrawing.ts` anima el recorrido de cada path real mediante `pathLength=1` y guiones SVG. El mapa raster pasa a segundo plano al llegar los vectores. Al terminar el cálculo, el mensaje es «Resultado listo · dibujando contornos…» durante el recorrido pendiente (650 ms por path, simultáneos; espera máxima de 750 ms). No se retrasa la caché. Sin soporte de animación o con movimiento reducido se presenta el trazo completo de inmediato. Una nueva pasada cancela las animaciones y un token impide que su finalización antigua oculte la carga nueva. No se alteraron motores, parámetros ni pesos.
+
+`check-scan-drawing.cjs` valida finalización, cancelación, movimiento reducido, fallback y espera acotada. `check-image-loading.cjs` incluye una carga nueva mientras termina la animación anterior. La prueba DOM habitual usa movimiento reducido para comprobar también el camino inmediato.
+
+
 - Se quitaron las sombras decorativas de tarjetas, botones, menús, controles y visor. Se conservan bordes y contornos de foco.
 - Solo queda **Colibrí Prisma** en las muestras de la interfaz; los otros generadores siguen como fixtures de pruebas.
 - Los cuatro modos de vista están en el sidebar izquierdo; el zoom (hasta 2000%) está abajo, centrado dentro del visor. Las métricas pasan al inspector para dar altura a la imagen.

@@ -893,6 +893,7 @@
   #scan-preview { display: block; inline-size: 100%; block-size: 100%; opacity: 0.12; filter: grayscale(1); }
   #scan-edges, #scan-vectors { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
   #scan-vectors path { fill: none; stroke: #9ee8ff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .scan-surface[data-drawing="true"] #scan-edges { opacity: 0.15; }
   .scan-cursor { position: absolute; inset-inline: 0; top: var(--scan-position, 0%); block-size: 1px; background: #61c9ee; }
   .scan-cursor[hidden] { display: none; }
   .processing-pill:has(.scan-surface:not([hidden])) .processing-spinner { display: none; }
@@ -1614,6 +1615,28 @@
     display: flex;
     gap: 0.5rem;
   }
+  /* Flat surfaces; interactive buttons retain their existing shape and outlines. */
+  .studio-header,
+  .comparison-stage,
+  .inspector-panel,
+  .split-control-bar,
+  .telemetry-bar,
+  .download-menu,
+  .code-dialog,
+  .dialog-code-wrapper,
+  .drop-overlay,
+  .palette-chip,
+  .stage-corner-badge {
+    border: 0;
+    border-radius: 4px;
+  }
+  .inspector-section,
+  .pane-caption {
+    border-block-end: 0;
+  }
+  .ai-sr-controls { border-block-start: 0; }
+  .zoom-controls { border: 0; border-radius: 4px; }
+  .side-by-side-viewport { background: transparent; gap: 0.5rem; }
   .inspector-panel .telemetry-bar { display: flex; align-items: stretch; background: transparent; border: 0; border-radius: 0; padding: 0; }
   .inspector-panel .telemetry-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
   .inspector-panel .telemetry-item { border: 0; padding: 0; }
@@ -1623,7 +1646,7 @@
   .studio-header .segmented-control { display: grid; gap: 0.3rem; padding: 0; background: transparent; }
   .studio-header .segment-pill { padding: 0.65rem 0.75rem; min-block-size: 40px; }
   .studio-header .segment-pill:has(:checked) { color: var(--brand-color); background: var(--brand-tint-subtle); border-color: var(--brand-color); }
-  .zoom-controls { position: absolute; z-index: 15; inset-block-end: 0.8rem; inset-inline-start: 50%; transform: translateX(-50%); max-inline-size: calc(100% - 1rem); padding: 0.35rem; border: 1px solid var(--border-control); background: var(--surface-elevated); }
+  .zoom-controls { position: absolute; z-index: 15; inset-block-end: 0.8rem; inset-inline-start: 50%; transform: translateX(-50%); max-inline-size: calc(100% - 1rem); padding: 0.35rem; background: var(--surface-elevated); }
   .zoom-controls button { min-block-size: 36px; white-space: nowrap; }
   .ai-sr-row { display: grid; gap: 0.5rem; }
   .apple-select { inline-size: 100%; max-inline-size: none; min-block-size: 42px; padding: 0.65rem 0.75rem; font-size: 0.82rem; border-radius: 10px; }
