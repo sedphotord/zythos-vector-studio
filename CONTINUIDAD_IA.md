@@ -60,6 +60,13 @@ Detalles: `dev-tests/profiles/README.md`. El aviso de tamaño de ESRGAN en Vite 
 
 ## Interfaz y escáner — 19 de noviembre
 
+Última petición: ajuste permanente al ancho. El lienzo a 100% ocupa todo el ancho del visor (`100cqw`, sin límite por altura), conservando proporciones; cada panel de «Lado a lado» usa todo su propio ancho. Las imágenes más altas que la ventana se pueden arrastrar incluso a 100%; el tirador sigue moviendo la cortina. El zoom se aplica sobre ese ancho base.
+
+`syncScanViewport()` toma el rectángulo real de la imagen renderizada (incluidos zoom y desplazamiento) y posiciona el escáner exactamente sobre él. Se actualiza al cargar, cambiar zoom, arrastrar, cambiar vista y redimensionar. `scan-clip` limita el dibujo al panel correspondiente para que un zoom alto en «Lado a lado» no invada el otro panel. El texto de estado y el zoom permanecen fijos sobre el visor. El overlay de proceso mantiene siempre el mismo origen, también antes del siguiente frame.
+
+Se corrigió además que el viewport individual quedaba con `display:grid` aunque tuviera `hidden`; ahora se oculta explícitamente al cambiar a «Lado a lado». Pruebas DOM: alineación al rectángulo real con zoom/desplazamiento y recorte de panel. Comprobado en Chrome: ancho total y coincidencia de rectángulos al 400% en ambas vistas (desviación menor de 0.02 px por redondeo). La carga por la extensión está bloqueada por su permiso de archivos locales; no afirmar que se completó una carga manual real. Las pruebas automatizadas de carga y las comprobaciones visuales se realizaron por separado, usando la muestra en el navegador.
+
+
 Actualización posterior: el usuario pidió retirar los trazos decorativos y el exceso de redondeado, conservando los botones. Sidebar, visor, inspector, menús, métricas, paleta y cortina quedan sin marcos con radio de 4 px; se retiraron separadores interiores. Los botones, tarjetas de perfil seleccionables y contornos de foco conservan su estilo.
 
 El nuevo `src/scanDrawing.ts` anima el recorrido de cada path real mediante `pathLength=1` y guiones SVG. El mapa raster pasa a segundo plano al llegar los vectores. Al terminar el cálculo, el mensaje es «Resultado listo · dibujando contornos…» durante el recorrido pendiente (650 ms por path, simultáneos; espera máxima de 750 ms). No se retrasa la caché. Sin soporte de animación o con movimiento reducido se presenta el trazo completo de inmediato. Una nueva pasada cancela las animaciones y un token impide que su finalización antigua oculte la carga nueva. No se alteraron motores, parámetros ni pesos.
@@ -70,7 +77,7 @@ El nuevo `src/scanDrawing.ts` anima el recorrido de cada path real mediante `pat
 - Se quitaron las sombras decorativas de tarjetas, botones, menús, controles y visor. Se conservan bordes y contornos de foco.
 - Solo queda **Colibrí Prisma** en las muestras de la interfaz; los otros generadores siguen como fixtures de pruebas.
 - Los cuatro modos de vista están en el sidebar izquierdo; el zoom (hasta 2000%) está abajo, centrado dentro del visor. Las métricas pasan al inspector para dar altura a la imagen.
-- En escritorio, a partir de 1001 px, la columna del visor usa `position: sticky`; en móvil los paneles se apilan. La imagen se ajusta al espacio disponible sin el antiguo tope de 440 px, conservando proporción. El ajuste también se aplica al modo lado a lado.
+- En escritorio, a partir de 1001 px, la columna del visor usa `position: sticky`; en móvil los paneles se apilan. La imagen se ajusta al ancho disponible sin el antiguo tope de 440 px, conservando proporción; ver la última petición arriba. El ajuste también se aplica al modo lado a lado.
 - El selector `param-ai-model` usa `appearance: base-select` con opciones personalizadas en navegadores compatibles; conserva un select nativo en los demás. No se reemplazó su interacción de teclado.
 - `scanPreview.ts` calcula bordes RGB **y alfa** sobre una copia de como máximo 512 px; envía franjas reales completadas de 48 filas, con cancelación entre tareas. Es una previsualización para la interfaz, no un nuevo refiner ni una modificación de la imagen de entrada.
 - Ambos motores emiten `vectorPreview` con el `pathData` real al terminar cada capa. `main.ts` acumula esos trazos sobre el mapa de bordes. No hay un barrido periódico simulado: la línea marca el avance real de las filas calculadas. Una imagen rápida puede completarse antes de que se perciban todas las actualizaciones.

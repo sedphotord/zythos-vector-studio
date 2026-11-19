@@ -180,11 +180,13 @@
             <!-- Estado de Procesamiento -->
             <div id="processing-badge" class="processing-pill" hidden role="status" aria-live="polite">
               <progress class="processing-spinner" aria-label="Procesando imagen"></progress>
-              <div id="scan-surface" class="scan-surface" hidden aria-hidden="true">
-                <canvas id="scan-preview"></canvas>
-                <canvas id="scan-edges"></canvas>
-                <svg id="scan-vectors" aria-hidden="true"></svg>
-                <div id="scan-cursor" class="scan-cursor" hidden></div>
+              <div id="scan-clip" class="scan-clip" aria-hidden="true">
+                <div id="scan-surface" class="scan-surface" hidden>
+                  <canvas id="scan-preview"></canvas>
+                  <canvas id="scan-edges"></canvas>
+                  <svg id="scan-vectors" aria-hidden="true"></svg>
+                  <div id="scan-cursor" class="scan-cursor" hidden></div>
+                </div>
               </div>
               <span id="processing-text">Vectorizando curvas…</span>
             </div>

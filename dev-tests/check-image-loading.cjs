@@ -209,6 +209,23 @@ async function main() {
   assert.equal(byId('svg-render-container').innerHTML,'');
   decodes[7].resolve();await tick();requests.shift().resolve(result('after-animation'));await tick();
   assert.equal(stage.dataset.sourceState,'ready');
+  // The overlay follows the displayed DOM rectangle rather than a separate fit calculation.
+  const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height,x:left,y:top});
+  stage.getBoundingClientRect=()=>rect(10,20,800,600);
+  byId('artboard-frame').getBoundingClientRect=()=>rect(-150,-80,1600,800);
+  byId('sbs-svg-container').getBoundingClientRect=()=>rect(410,50,400,200);
+  byId('sbs-svg-container').parentElement.getBoundingClientRect=()=>rect(410,50,400,500);
+  byId('zoom-hd-btn').click();
+  assert.equal(byId('scan-surface').style.width,'1600px');
+  assert.equal(byId('scan-surface').style.height,'800px');
+  assert.equal(byId('scan-surface').style.left,'-160px');
+  assert.equal(byId('scan-surface').style.top,'-100px');
+  const sbsMode=window.document.querySelector('input[name="view-mode"][value="side-by-side"]');
+  sbsMode.checked=true;sbsMode.dispatchEvent(new window.Event('change'));
+  assert.equal(byId('scan-surface').style.width,'400px');
+  assert.equal(byId('scan-surface').style.left,'400px');
+  assert.equal(byId('scan-surface').style.top,'30px');
+  assert.equal(byId('scan-clip').style.clipPath,'inset(30px 0px 70px 400px)');
   await window.happyDOM.close();
   console.log('Verified loading races, scanner progress, original resolution, removed manual controls and background/cache messages.');
 }

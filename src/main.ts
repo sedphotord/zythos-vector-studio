@@ -91,6 +91,7 @@ const dropOverlay = getEl<HTMLDivElement>('drop-overlay');
 const processingBadge = getEl<HTMLDivElement>('processing-badge');
 const processingText = getEl<HTMLSpanElement>('processing-text');
 const scanSurface = getEl<HTMLDivElement>('scan-surface');
+const scanClip = getEl<HTMLDivElement>('scan-clip');
 const scanPreview = getEl<HTMLCanvasElement>('scan-preview');
 const scanEdges = getEl<HTMLCanvasElement>('scan-edges');
 const scanVectors = getEl<SVGSVGElement>('scan-vectors');
@@ -253,6 +254,24 @@ function syncAllParameterInputsToDOM(): void {
 
 let wireframeBaseFrameWidth = 520;
 
+/** Anchor the scan to the actual displayed image, including its current zoom and pan. */
+function syncScanViewport(): void {
+  const target = state.viewMode === 'side-by-side' ? sbsSvgContainer : artboardFrame;
+  const image = target.getBoundingClientRect();
+  if (image.width <= 0 || image.height <= 0) return;
+  const stage = comparisonStage.getBoundingClientRect();
+  scanSurface.style.left = `${image.left - stage.left - comparisonStage.clientLeft}px`;
+  scanSurface.style.top = `${image.top - stage.top - comparisonStage.clientTop}px`;
+  scanSurface.style.width = `${image.width}px`;
+  scanSurface.style.height = `${image.height}px`;
+  const viewport = (state.viewMode === 'side-by-side' ? target.parentElement! : singleViewport).getBoundingClientRect();
+  const top = Math.max(0, viewport.top - stage.top - comparisonStage.clientTop);
+  const left = Math.max(0, viewport.left - stage.left - comparisonStage.clientLeft);
+  const right = Math.max(0, stage.right - comparisonStage.clientLeft - viewport.right);
+  const bottom = Math.max(0, stage.bottom - comparisonStage.clientTop - viewport.bottom);
+  scanClip.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
+}
+
 function getSplitSweepBounds(): {
   vpLeft: number;
   vpWidth: number;
@@ -338,6 +357,7 @@ function updateZoomVisuals(): void {
   zoomResetBtn.textContent = `${Math.round(state.zoomScale * 100)}%`;
   updateWireframeScale();
   syncSplitOverlayPosition();
+  syncScanViewport();
 }
 
 function setViewMode(mode: ViewMode): void {
@@ -349,6 +369,8 @@ function setViewMode(mode: ViewMode): void {
   sideBySideViewport.hidden = !isSideBySide;
   splitControlBar.hidden = mode !== 'compare';
   splitDividerLine.hidden = mode !== 'compare';
+  syncScanViewport();
+  requestAnimationFrame(syncScanViewport);
 
   const modeRadios = document.querySelectorAll<HTMLInputElement>('input[name="view-mode"]');
   for (const radio of modeRadios) {
@@ -410,6 +432,7 @@ function drawSourceCanvases(src: HTMLCanvasElement = state.sourceCanvas): void {
   artboardFrame.style.setProperty('--art-ratio', String(src.width / src.height));
   comparisonStage.style.setProperty('--art-aspect', `${src.width} / ${src.height}`);
   comparisonStage.style.setProperty('--art-ratio', String(src.width / src.height));
+  syncScanViewport();
   syncSplitOverlayPosition();
   updateWireframeScale();
   requestAnimationFrame(() => {
@@ -750,6 +773,7 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
   comparisonStage.dataset.sourceState='loading';
   comparisonStage.setAttribute('aria-busy','true');
   scanSurface.hidden=false;
+  syncScanViewport();
   processingText.textContent = backgroundOperation==='remove' ? 'Eliminando fondo…'
     : backgroundOperation==='restore' ? 'Restaurando fondo…' : 'Analizando imagen…';
   const aiKey =
@@ -805,6 +829,7 @@ async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> 
   comparisonStage.dataset.sourceState='loading';
   comparisonStage.setAttribute('aria-busy','true');
   scanSurface.hidden=false;
+  syncScanViewport();
   aiSrStatus.classList.add('is-active');
   aiSrStatus.textContent = 'Ejecutando Super-Resolución neuronal local…';
 
@@ -1081,6 +1106,8 @@ function setupStageInteractions(): void {
   let startPanX = 0;
   let startPanY = 0;
   let splitDragOffset = 0;
+  const canScrubAtBaseZoom = () => state.zoomScale <= 1.05 &&
+    artboardFrame.getBoundingClientRect().height <= singleViewport.clientHeight + 1;
 
   const updateSplitFromClientX = (clientX: number) => {
     const { vpLeft, rangeLeft, rangeRight } = getSplitSweepBounds();
@@ -1105,8 +1132,8 @@ function setupStageInteractions(): void {
         vpLeft + rangeLeft + ((rangeRight - rangeLeft) * state.splitPercent) / 100;
       const nearDivider = clickedDivider || Math.abs(e.clientX - dividerClientX) <= 32;
 
-      // Drag divider handle at any zoom, or scrub anywhere at 1x zoom; otherwise pan
-      if (nearDivider || state.zoomScale <= 1.05) {
+      // Width-fit tall images can be panned even at 100%, including on touch screens.
+      if (nearDivider || canScrubAtBaseZoom()) {
         dragMode = 'split';
         splitDragOffset = nearDivider ? e.clientX - dividerClientX : 0;
         singleViewport.style.cursor = 'ew-resize';
@@ -1134,9 +1161,9 @@ function setupStageInteractions(): void {
         (e.target instanceof Element && e.target.closest('#split-divider-line') !== null) ||
         Math.abs(e.clientX - dividerClientX) <= 28;
       singleViewport.style.cursor =
-        nearDivider || state.zoomScale <= 1.05 ? 'ew-resize' : 'grab';
+        nearDivider || canScrubAtBaseZoom() ? 'ew-resize' : 'grab';
     } else {
-      singleViewport.style.cursor = state.zoomScale > 1.05 ? 'grab' : 'default';
+      singleViewport.style.cursor = 'grab';
     }
   });
 
@@ -1180,8 +1207,11 @@ function setupStageInteractions(): void {
     const stageResizeObserver = new ResizeObserver(() => {
       updateWireframeScale();
       syncSplitOverlayPosition();
+      syncScanViewport();
     });
     stageResizeObserver.observe(singleViewport);
+    stageResizeObserver.observe(artboardFrame);
+    stageResizeObserver.observe(sbsSvgContainer);
   }
 
   // Drag & Drop File Upload

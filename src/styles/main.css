@@ -599,13 +599,16 @@
     container-type: size;
     inline-size: 100%;
     block-size: 100%;
-    padding: 2.75rem 0.75rem 4.5rem;
+    padding: 0;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     overflow: hidden;
     touch-action: none;
     cursor: ew-resize;
   }
+
+  .stage-viewport[hidden] { display: none; }
 
   .comparison-stage[data-view-mode="vector-only"] .stage-viewport,
   .comparison-stage[data-view-mode="wireframe"] .stage-viewport {
@@ -614,6 +617,7 @@
 
   .stage-transform-layer {
     position: relative;
+    inline-size: 100%;
     display: grid;
     place-items: center;
     transform-origin: center center;
@@ -622,7 +626,7 @@
 
   .artboard-frame {
     position: relative;
-    inline-size: min(96cqw, calc(94cqh * var(--art-ratio, 1)));
+    inline-size: 100cqw;
     aspect-ratio: var(--art-aspect, 1 / 1);
     background-color: transparent;
     border-radius: 0;
@@ -804,16 +808,17 @@
 
   .pane-canvas-box {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
-    padding: 0.75rem 0.5rem 4.5rem;
+    padding: 0;
     container-type: size;
     overflow: hidden;
   }
 
   .sbs-media {
     max-inline-size: 100%;
-    max-block-size: 100%;
-    inline-size: min(96cqw, calc(94cqh * var(--art-ratio, 1)));
+    max-block-size: none;
+    inline-size: 100cqw;
     aspect-ratio: var(--art-aspect, 1 / 1);
     transform: scale(var(--zoom-scale, 1));
     transform-origin: center center;
@@ -863,17 +868,12 @@
 
   .processing-pill {
     position: absolute;
-    inset-block-end: 0.9rem;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
+    inset: 0;
     z-index: 12;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.8rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--ink-primary);
-    color: #ffffff;
+    display: block;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
     font-size: 0.76rem;
     font-weight: 600;
   }
@@ -882,11 +882,12 @@
     display: none;
   }
 
+  .scan-clip { position: absolute; inset: 0; overflow: hidden; }
   .scan-surface {
-    position: relative;
-    inline-size: min(100%, calc((100cqh - 3.5rem) * var(--scan-ratio, 1)));
-    flex: 0 0 auto;
-    min-block-size: 0;
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    inline-size: 100%;
     overflow: hidden;
     background: #101b27;
   }
@@ -941,20 +942,40 @@
   .comparison-stage[data-source-state="error"] .processing-pill {
     inset: 0;
     transform: none;
-    justify-content: center;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 2.75rem 0.75rem 4.5rem;
-    container-type: size;
+    display: block;
+    padding: 0;
     border-radius: 0;
     background: transparent;
     color: var(--ink-secondary);
     font-size: 0.95rem;
     text-align: center;
     overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+
+  #processing-text {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-end: 4.6rem;
+    transform: translateX(-50%);
+    inline-size: max-content;
+    max-inline-size: calc(100% - 1.5rem);
+    padding: 0.45rem 0.75rem;
+    border-radius: 4px;
+    background: var(--surface-elevated);
+    color: var(--ink-primary);
+    font-size: 0.82rem;
+  }
+
+  .processing-pill:has(.scan-surface[hidden]) #processing-text {
+    inset-block-end: 50%;
+    transform: translate(-50%, 50%);
   }
 
   .comparison-stage[data-source-state="loading"] .processing-spinner {
+    position: absolute;
+    inset-inline-start: calc(50% - 1rem);
+    inset-block-start: calc(50% - 4rem);
     inline-size: 2rem;
     block-size: 2rem;
     color: var(--brand-color);
