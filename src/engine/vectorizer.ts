@@ -67,6 +67,7 @@ export interface VectorLayer {
 }
 
 export interface VectorizationStats {
+  engineVersion?: 'classic' | 'recent';
   cacheHit?: boolean;
   width: number;
   height: number;
@@ -3534,6 +3535,11 @@ interface QuantizedStageCache {
 }
 
 let cachedQuantizedStage: QuantizedStageCache | null = null;
+
+/** Release large working buffers when another engine is selected. */
+export function releaseQuantizedStage(): void {
+  cachedQuantizedStage = null;
+}
 
 /**
  * Builds the label map for a restored low-res input: keeps the restoration's exact labels,

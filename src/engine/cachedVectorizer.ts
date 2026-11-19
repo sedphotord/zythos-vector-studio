@@ -1,4 +1,5 @@
-import { vectorizeSourceCanvas, type VectorizationResult } from "./vectorizer";
+import type { VectorizationResult } from "./vectorizer";
+import { vectorizeProfileSourceCanvas } from "./profileEngine";
 import type { VectorizerParams } from "./presets";
 import type { AnyCanvas } from "./canvas";
 
@@ -54,7 +55,7 @@ export function createCachedVectorizer() {
     const start = performance.now();
     await yieldTask();
     check();
-    const result = vectorizeSourceCanvas(input, params, sourceRevision, ai, (p) =>
+    const result = vectorizeProfileSourceCanvas(input, params, sourceRevision, ai, (p) =>
       progress(p as ProcessingProgress),
     );
     check();

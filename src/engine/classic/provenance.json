@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "5b8ec9fb1b7869cb55ebc010048176e4b72aca20",
+  "changes": "Shared imports, progress callbacks and a working-buffer release adapter; geometry, restoration and weights unchanged.",
+  "files": {
+    "vectorizer.ts": "df85330d35be872607c950b82a54bb3cc1d8d01f0d6e55793fd17755ba748062",
+    "tracer.ts": "12d6fd4fd9ac8f39522c90a8f9eff911600f0c558f8d841960d384aaa01e02cf",
+    "lowResRestore.ts": "4ec171f977418392ae55d1aa6fb3949f5444dd46a8051f40573e94da66142620",
+    "sharedRegions.ts": "dfe97f44634934daaaed6c9a842e0e8f811e34b59c1c4b57e1d9b9db8919bb0a",
+    "coverageRefiner.ts": "beca8bba6f69a8e47d5b548d9926dc0fdebfab4c0da1d7cc01bfb8bc175ce5ef"
+  },
+  "sharedFiles": {
+    "canvas.ts": "0e22eb73c9206b68892262eab4d1e51abd97922183467aea43e4447ddd42d609",
+    "shapeFit.ts": "c57803d9721f527bb4dc20a7cb4420456386141834c5baa873c121d5d14b7d14",
+    "coverageWeights.json": "66236b71968daddf6f036d4178d36c7928d07e4830b288589b2c716c264ecfca"
+  }
+}

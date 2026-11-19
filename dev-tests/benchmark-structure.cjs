@@ -1,4 +1,4 @@
-// node dev-tests/benchmark-structure.cjs <native-dependencies-cache> [output.json] [candidate-weights.json]
+// node dev-tests/benchmark-structure.cjs <native-dependencies-cache> [output.json] [candidate-weights.json] [--classic]
 // Reference, degraded raster and rendered SVG are measured on the same 192px grid.
 const fs = require('node:fs');
 const { createRequire, Module } = require('node:module');
@@ -54,11 +54,12 @@ function pixels(source) {
   return ctx.getImageData(0, 0, 192, 192).data;
 }
 async function main() {
-  const weights = process.argv[4] ? resolve(process.argv[4]) : null;
+  const weights = process.argv[4] && !process.argv[4].startsWith('--') ? resolve(process.argv[4]) : null;
   const plugins = weights ? [{ name: 'evaluate-candidate-weights', setup(builder) {
-    builder.onResolve({ filter: /^\.\/coverageWeights\.json$/ }, () => ({ path: weights }));
+    builder.onResolve({ filter: /^\.{1,2}\/coverageWeights\.json$/ }, () => ({ path: weights }));
   } }] : [];
-  const bundle = await build({ entryPoints: ['src/engine/vectorizer.ts'], bundle: true,
+  const engine = process.argv.includes('--classic') ? 'src/engine/classic/vectorizer.ts' : 'src/engine/vectorizer.ts';
+  const bundle = await build({ entryPoints: [engine], bundle: true,
     platform: 'node', format: 'cjs', write: false, plugins });
   const mod = new Module('structure-benchmark');
   mod._compile(bundle.outputFiles[0].text, 'structure-benchmark.cjs');

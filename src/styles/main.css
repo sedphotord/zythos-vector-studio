@@ -1120,7 +1120,7 @@
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
-  .preset-card:last-child {
+  .preset-card:last-child:nth-of-type(odd) {
     grid-column: span 2;
   }
 

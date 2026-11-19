@@ -150,6 +150,23 @@ async function main() {
   restoring.resolve(saved);await tick();
   assert.equal(stage.dataset.sourceState,'ready');
   assert.ok(byId('processing-summary').textContent.includes('guardado'));
+  const recent=window.document.querySelector('input[name="studio-preset"][value="recent"]');
+  assert.ok(recent,'the separate recent profile is missing');
+  assert.equal(window.document.querySelectorAll('input[name="studio-preset"]').length,6);
+  recent.checked=true;recent.dispatchEvent(new window.Event('change',{bubbles:true}));
+  await new Promise(resolve=>setTimeout(resolve,30));
+  const recentRequest=requests.shift();
+  assert.equal(recentRequest.args[1].presetId,'recent');
+  assert.equal(recentRequest.args[1].pathPrecision,9);
+  recentRequest.resolve(result('recent-profile'));await tick();
+  assert.equal(recent.checked,true);
+  const illustration=window.document.querySelector('input[name="studio-preset"][value="illustration"]');
+  illustration.checked=true;illustration.dispatchEvent(new window.Event('change',{bubbles:true}));
+  await new Promise(resolve=>setTimeout(resolve,30));
+  const classicRequest=requests.shift();
+  assert.equal(classicRequest.args[1].presetId,'illustration');
+  classicRequest.resolve(result('classic-profile'));await tick();
+  assert.equal(recent.checked,false,'switching back left both profiles selected');
   await window.happyDOM.close();
   console.log('Verified loading races, scanner progress, original resolution, removed manual controls and background/cache messages.');
 }

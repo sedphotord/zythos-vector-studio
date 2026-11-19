@@ -35,7 +35,7 @@ const params = {
 };
 async function main() {
   const { createCachedVectorizer } = load("src/engine/cachedVectorizer.ts");
-  const { vectorizeSourceCanvas } = load("src/engine/vectorizer.ts");
+  const { vectorizeProfileSourceCanvas: vectorizeSourceCanvas } = load("src/engine/profileEngine.ts");
   const pipeline = createCachedVectorizer();
   // A sheet of independent logos, each with a counter hole and a separate piece.
   const source = createCanvas(1200, 800);

@@ -1,24 +1,41 @@
-# Zythos: continuidad de la versión recuperada
+# Zythos: continuidad de perfiles y motores
 
 ## Estado vigente — 18 de noviembre de 2026
 
-El usuario aclaró que había comparado imágenes de distinta calidad y pidió recuperar todos los cambios anteriores a la conversación de hoy, **excepto el análisis independiente por logos**.
+El usuario pidió guardar la versión actual en un perfil aparte y confirmó: **«Actual aparte; demás como antes»**.
 
-Se recuperó el producto de `5e7be9910e72211a9c490f7179ea5b91c672f42f`, del 18/11/2026 a las 00:41:36 (America/La_Paz), estado que existía antes de la restauración histórica y de las investigaciones de hoy. Esa revisión ya procesa la imagen completa, sin división por logos. No se aplican a producción los controles de diagnóstico ni los motores reconstruidos durante la auditoría.
+Hay seis opciones en «Perfil de Estudio»:
 
-## Funciones recuperadas
+| Perfil | Motor | Valores iniciales |
+| --- | --- | --- |
+| Logo Nítido | Clásico, base `5b8ec9f` | Los de siempre |
+| Ilustración Pro | Clásico, base `5b8ec9f` | Los de siempre |
+| Tinta Monocromo | Clásico, base `5b8ec9f` | Los de siempre |
+| Póster Pop | Clásico, base `5b8ec9f` | Los de siempre |
+| Contorno Técnico | Clásico, base `5b8ec9f` | Los de siempre |
+| **Versión reciente** | Reciente, base `5e7be99` / `331ec83` | Ilustración Pro, que estaba seleccionada en la captura |
 
-- Motor completo y pesos de la revisión indicada, restaurador, paletas, tipografías, primitivas y protección estructural que ya existían en ella.
-- Procesamiento de la imagen completa mediante `src/engine/cachedVectorizer.ts`; no hay `automaticVectorizer.ts`, `regionDetection.ts`, selector manual ni recomposición por logos.
-- Escáner de actividad sobre la imagen actual y mensajes de etapas reales: colores, fondo, contornos y ajuste. No hay recuadros ni contador de logos.
-- Mensajes de «Eliminando fondo» y «Restaurando fondo».
-- Caché en memoria de cuatro variantes por fuente/IA. Cada estado del fondo se calcula una primera vez y después se reutiliza al alternar. Cambiar fuente o IA la invalida; muchas combinaciones pueden desplazar resultados. No persiste al recargar la página.
-- Carga coordinada de imágenes, ocultación de resultados anteriores e invalidación de trabajos obsoletos.
-- Correcciones de pico, pupila y blanco interior del colibrí al quitar el fondo en modo ilustración.
-- Zythos, favicon transparente, sidebar, descargas SVG/PDF/EPS/DXF/PNG y opciones de Illustrator mediante PDF y CorelDRAW mediante SVG; zoom hasta 2000 %.
-- Ajuste de tonos grises de cromados de la revisión recuperada. `jointRepeats` y `generalSharedBoundaries` conservan su comportamiento opcional; no activarlos por defecto solo porque sus módulos existen.
+El nuevo perfil no está seleccionado por defecto. Los controles habituales permiten ajustar sus valores. El usuario puede comparar sin restaurar toda la aplicación ni perder la imagen cargada.
 
-No se cambiaron los pesos por candidatos experimentales ni se inició entrenamiento. No presentar los controles de precisión/tolerancia de la auditoría como correcciones publicadas.
+## Arquitectura
+
+- `src/engine/profileEngine.ts` decide el motor. Solo `presetId: 'recent'` usa el reciente, traducido a la semántica interna de `illustration`. Los otros cinco identificadores usan el clásico.
+- `src/engine/classic/` conserva cinco módulos de la revisión `5b8ec9fb1b7869cb55ebc010048176e4b72aca20` (17/11 19:51). Solo se adaptaron imports, notificaciones de progreso y liberación de buffers inactivos. `provenance.json` y `check-profile-engine.cjs` verifican la identidad del código original retirando únicamente esas adaptaciones.
+- `src/engine/vectorizer.ts` y sus módulos habituales siguen siendo el motor reciente recuperado anteriormente de `5e7be9910e72211a9c490f7179ea5b91c672f42f` (18/11 00:41). No se aplicaron controles de precisión/tolerancia de la auditoría al producto.
+- Canvas, primitivas y pesos sin cambios son compartidos. No se duplicaron pesos ni se entrenaron otros.
+- `cachedVectorizer.ts` usa el selector de perfiles. Worker y respaldo sin worker recorren la misma ruta.
+- La caché conserva hasta cuatro variantes por fuente/IA e incluye el identificador del perfil; dos perfiles con los mismos números no comparten indebidamente resultados. Cambiar fuente/IA invalida; muchas combinaciones pueden expulsar entradas. No persiste al recargar la página.
+- Al calcular con otro motor se liberan los buffers de cuantización del inactivo; sus SVG terminados pueden seguir en la caché común sin conservar dos juegos grandes de memoria de trabajo.
+
+**No hay análisis por logos separados**, selección manual ni recomposición regional. Ambos motores procesan la imagen completa. El modo interno `localProcessing` heredado no constituye una selección por logo en la interfaz.
+
+## Interfaz que se conserva
+
+Zythos, favicon transparente, sidebar, descargas SVG/PDF/EPS/DXF/PNG, Illustrator mediante PDF y CorelDRAW mediante SVG; zoom hasta 2000 %. Carga coordinada e invalidación de respuestas obsoletas. Escáner de actividad y fases reales de colores/fondo/contornos/ajuste. «Eliminando fondo», «Restaurando fondo» y recuperación de resultados guardados.
+
+El panel usa radios nativos bajo el mismo fieldset y legend. Seis tarjetas quedan en tres filas de dos. Solo una queda seleccionada; no se recarga la página al cambiar perfil.
+
+Cada motor conserva su comportamiento histórico, incluido el tratamiento de blancos interiores o detalles al quitar fondo. Las correcciones recientes del pico/pupila/anillo del colibrí pertenecen al motor reciente. No afirmar que todas las correcciones algorítmicas recientes se aplican también al clásico ni mezclar los dos motores silenciosamente.
 
 ## Pruebas vigentes
 
@@ -28,37 +45,36 @@ npm ci
 npm test
 npm run benchmark
 node dev-tests/check-benchmark.cjs
+npm run benchmark:classic
+node dev-tests/check-benchmark.cjs dev-tests/profiles/classic-structure.json
 npm run build
 ```
 
-`npm test` vuelve a ejecutar el conjunto completo de métricas de bordes, fronteras compartidas opcionales, círculos repetidos opcionales, topología, muestras, cargas, cancelación, mensajes y caché del procesamiento global. `check-automatic.cjs` conserva un nombre histórico, pero en esta revisión comprueba procesamiento de imagen completa y caché, sin regiones por logo.
+- `check-profile-engine.cjs`: identidad del clásico, paridad de los cinco perfiles con el motor anterior, paridad de Versión reciente con el motor reciente de Ilustración Pro, casos que distinguen realmente ambos y cachés de perfiles/fondo aisladas.
+- `check-image-loading.cjs`: HTML y main reales con Happy DOM; seis radios, ida/vuelta de perfiles, petición correcta al worker, cargas, mensajes y resultados obsoletos.
+- Banco habitual: 60 SVG del motor reciente. Banco adicional: 60 SVG del clásico. Se conservan referencias y presupuestos existentes; no se relajan para acomodar el cambio.
+- Las pruebas directas de `src/engine/vectorizer.ts` prueban el motor reciente. Para probar lo que usa la aplicación entrar por `profileEngine.ts` o `cachedVectorizer.ts`.
+- `check-restored-release.cjs`, `check-restored-samples.cjs` y `dev-tests/restored-release/` corresponden a la restauración temporal de toda la aplicación a `5b8ec9f`; no son el contrato actual. No modificar ese manifiesto histórico para que finja coincidir.
 
-Las pruebas `check-restored-release.cjs`, `check-restored-samples.cjs` y el manifiesto de `dev-tests/restored-release/` corresponden a la recuperación temporal de la revisión `5b8ec9f`; **no son el contrato del producto actual**. No ejecutarlas como criterio de aceptación de esta versión ni modificar su manifiesto para fingir que coincide.
+Detalles: `dev-tests/profiles/README.md`. El aviso de tamaño de ESRGAN en Vite es conocido y no equivale a fallo de compilación. La automatización visual del navegador sigue fallando al iniciar por un error de archivos del kernel; no confundir las pruebas DOM con una inspección visual real en escritorio/móvil.
 
-Comprobado localmente antes de publicar esta recuperación: `npm test`, 60 SVG del benchmark, sus presupuestos de regresión y `npm run build` pasan. El producto preparado coincide con `5e7be99` en fuentes, recursos públicos, HTML, dependencias y configuración. Los recursos generados son `index-B6Kejopy.js`, `index-wqKueaMe.css` y `vectorize.worker-B6Vyyy7m.js`; verificar su coincidencia al comprobar el dominio publicado.
+Comprobado localmente: conjunto completo de pruebas, paridad/aislamiento de motores, banco clásico de 60 SVG con los presupuestos existentes y compilación pasan. El control habitual del banco reciente también pasa. Recursos de la compilación: `index-DV2tGDHy.js`, `index-D4NV2xB5.css`, `vectorize.worker-0j67Dfnk.js`. En publicación verificar identidad de estos recursos y presencia de las seis opciones; la revisión automática completa ejecuta ambos bancos de nuevo.
 
-El aviso de tamaño del módulo ESRGAN en Vite es conocido; no equivale a un fallo de compilación. Las pruebas de opciones experimentales no implican que estén activadas por defecto.
+## Investigación anterior
 
-## Investigación de hoy, conservada como diagnóstico
+El usuario había aclarado que comparó archivos de distinta calidad. Después de recuperar la versión reciente completa, decidió conservarla como opción aparte y recuperar el motor anterior para los cinco perfiles habituales. Esta es la decisión vigente; no volver a sustituir todo el producto por fechas.
 
-El historial completo permanece intacto. La rama `archive/refinement-before-restore-2026-11-18` conserva `5e7be99`; `archive/restored-8pm-before-reapply-2026-11-18` conserva `195ebf0`.
+Los diagnósticos locales de hoy están en `dev-tests/history-audit/` y su continuidad archivada en `CONTINUIDAD_POST_AUDITORIA.md`. Se compararon el PNG `logos-reconstruido.png` (1200 × 700), `av_28077.webp` (5000 × 2813), copias antiguas y seis estados de motor anteriores a Git. No identificaron de forma concluyente una versión universalmente «casi perfecta». No activar sus controles experimentales en producción por una media ni presentarlos como una mejora publicada.
 
-Los informes y reconstrucciones locales están en `dev-tests/history-audit/`, y la continuidad anterior se copió a `dev-tests/history-audit/CONTINUIDAD_POST_AUDITORIA.md`. Son material de diagnóstico local; no forman parte de la aplicación ni de esta publicación.
-
-Se probaron el PNG `C:/Users/Dell/Downloads/logos-reconstruido.png` (1200 × 700) y `av_28077.webp` (5000 × 2813), copias antiguas y seis motores anteriores a Git recuperados del registro de trabajo. El mismo motor conserva mejor las curvas de Colgate en la lámina de mayor resolución. En el PNG pequeño se aisló un efecto de las tolerancias de ajuste sobre las letras. Estos resultados no identificaron con certeza una versión universalmente «casi perfecta» y no justifican nuevas restauraciones ni cambiar parámetros de producción sin validar.
-
-El usuario decidió volver al estado previo a las investigaciones de hoy para probarlo por su cuenta. Esperar su evaluación antes de modificar otra vez el motor basándose en las hipótesis de la auditoría.
+El historial permanece intacto, con las ramas locales `archive/refinement-before-restore-2026-11-18` y `archive/restored-8pm-before-reapply-2026-11-18`. No se reescribieron commits ni se usó push forzado.
 
 ## Repositorio y publicación
 
 - Carpeta: `C:/Users/Dell/Downloads/zythoscodex`.
 - GitHub privado: `https://github.com/sedphotord/zythos-vector-studio`, rama `main`.
 - Producción: `https://zythos.vercel.app`.
-- Equipo Vercel: `willksoft`, ID `team_eKsWFs5njxrH6T1PlAVHwQlp`.
+- Equipo: `willksoft`, ID `team_eKsWFs5njxrH6T1PlAVHwQlp`.
 - Proyecto: `zythos-vector-studio`, ID `prj_YDaTtzX3z9bH885wKz52FL7wJE9k`.
-- La conexión Git funciona: el push a main publica automáticamente. Probar antes, comprobar después el SHA desplegado, READY, dominio principal y recursos. GitHub Actions se ejecuta por separado y no bloquea automáticamente la publicación.
-- La recuperación se registra como un commit nuevo; no se reescribe el historial ni se usa push forzado.
+- Push a main publica automáticamente. Probar antes y verificar luego SHA, READY y recursos del dominio principal. GitHub Actions se ejecuta por separado y no bloquea automáticamente el despliegue.
 
-## Límites de las verificaciones
-
-Comparar siempre el mismo archivo, tamaño, preset y parámetros antes de atribuir una diferencia al motor. Distinguir el SVG de referencia de Vectorizer de una captura rasterizada de ese SVG. No afirmar perfección ni porcentajes de cercanía a Vectorizer sin evidencia. El entorno de automatización visual del navegador ha fallado al iniciar; las pruebas DOM, Canvas nativo y recursos publicados no sustituyen una revisión visual completa en navegador real.
+Esperar la evaluación del usuario antes de cambiar de nuevo los motores. Comparar siempre el mismo archivo, tamaño, perfil y parámetros; no prometer perfección ni porcentajes de igualdad con Vectorizer.

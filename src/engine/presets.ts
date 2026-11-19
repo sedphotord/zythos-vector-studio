@@ -3,7 +3,8 @@ export type PresetId =
   | 'illustration'
   | 'monochrome'
   | 'poster'
-  | 'lineart';
+  | 'lineart'
+  | 'recent';
 
 export interface VectorizerParams {
   presetId: PresetId;
@@ -112,6 +113,24 @@ export const STUDIO_PRESETS: StudioPreset[] = [
       preBlur: 0,
       removeBg: true,
       antiGap: false,
+      monochromeMode: false,
+    },
+  },
+  {
+    id: 'recent',
+    label: 'Versión reciente',
+    subtitle: 'Motor alternativo',
+    // Preserve the current illustration profile shown when the user requested
+    // this option. The five established profiles use the prior engine.
+    params: {
+      colorCount: 16,
+      curveSmoothing: 75,
+      pathPrecision: 9,
+      minArea: 5,
+      cornerAngle: 60,
+      preBlur: 1,
+      removeBg: false,
+      antiGap: true,
       monochromeMode: false,
     },
   },

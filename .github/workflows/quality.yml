@@ -21,4 +21,6 @@ jobs:
       - run: npm test
       - run: npm run benchmark
       - run: node dev-tests/check-benchmark.cjs
+      - run: npm run benchmark:classic
+      - run: node dev-tests/check-benchmark.cjs dev-tests/profiles/classic-structure.json
       - run: npm run build
