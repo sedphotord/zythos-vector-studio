@@ -1,0 +1,34 @@
+const assert = require('node:assert/strict');
+const {Module} = require('node:module');
+const {buildSync} = require('esbuild');
+const {createCanvas} = require('@napi-rs/canvas');
+global.OffscreenCanvas = function(w,h) { return createCanvas(w,h); };
+const code = buildSync({entryPoints:['src/engine/scanPreview.ts'],bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles[0].text;
+const m = new Module(__filename); m._compile(code,__filename+'.bundle.cjs');
+const {scanImageEdges} = m.exports;
+async function run() {
+  const source=createCanvas(128,128),ctx=source.getContext('2d');
+  ctx.fillStyle='white';ctx.fillRect(0,0,128,128);
+  const blank=[];await scanImageEdges(source,p=>blank.push(p),()=>{});
+  assert.ok(blank.every(p=>p.pixels.every((v,i)=>i%4!==3||v===0)),'flat pixels acquired invented edges');
+  ctx.fillStyle='black';ctx.fillRect(32,32,64,64);
+  const output=new Uint8ClampedArray(128*128*4),ys=[];
+  await scanImageEdges(source,p=>{ys.push(p.y);output.set(p.pixels,p.y*128*4);},()=>{});
+  assert.deepEqual(ys,[0,48,96]);
+  const alpha=(x,y)=>output[(y*128+x)*4+3];
+  assert.equal(alpha(64,64),0);assert.equal(alpha(10,10),0);
+  assert.ok(alpha(32,64)>200 && alpha(95,64)>200 && alpha(64,32)>200,'scan did not follow the real rectangle');
+  assert.equal(ctx.getImageData(64,64,1,1).data[0],0,'display analysis mutated source');
+  const transparent=createCanvas(128,128);transparent.getContext('2d').fillRect(32,32,64,64);
+  let transparentEdge=0;await scanImageEdges(transparent,p=>{if(p.y===48)transparentEdge=p.pixels[(16*128+32)*4+3];},()=>{});
+  assert.ok(transparentEdge>200,'alpha boundary was lost');
+  transparent.getContext('2d').fillStyle='white';transparent.getContext('2d').fillRect(32,32,64,64);
+  await scanImageEdges(transparent,p=>{if(p.y===48)transparentEdge=p.pixels[(16*128+32)*4+3];},()=>{});
+  assert.ok(transparentEdge>200,'white artwork on transparency was invisible to the scan');
+  let chunks=0;await assert.rejects(scanImageEdges(source,()=>chunks++,()=>{if(chunks===1)throw new DOMException('cancel','AbortError');}),{name:'AbortError'});
+  assert.equal(chunks,1,'cancelled scan kept emitting strips');
+  const wide=createCanvas(2048,128);let last;
+  await scanImageEdges(wide,p=>last=p,()=>{});assert.equal(last.width,512);assert.equal(last.height,32);
+  console.log('Verified real RGB/alpha edges, progressive row coverage, bounded resolution, source immutability and cancellation.');
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

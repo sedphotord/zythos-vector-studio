@@ -2,10 +2,13 @@ import type { VectorizationResult } from "./vectorizer";
 import { vectorizeProfileSourceCanvas } from "./profileEngine";
 import type { VectorizerParams } from "./presets";
 import type { AnyCanvas } from "./canvas";
+import { scanImageEdges, type ScanEdges } from "./scanPreview";
 
 /** Whole-image processing only: the engine reads the complete sheet and builds one shared palette. */
 export interface ProcessingProgress {
-  phase: "background" | "palette" | "contours" | "fitting" | "cached";
+  phase: "edges" | "background" | "palette" | "contours" | "fitting" | "cached";
+  edges?: ScanEdges;
+  vectorPreview?: { width: number; height: number; path: string };
 }
 
 const yieldTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -55,6 +58,7 @@ export function createCachedVectorizer() {
     const start = performance.now();
     await yieldTask();
     check();
+    await scanImageEdges(ai ?? input, edges => progress({ phase: "edges", edges }), check);
     const result = vectorizeProfileSourceCanvas(input, params, sourceRevision, ai, (p) =>
       progress(p as ProcessingProgress),
     );

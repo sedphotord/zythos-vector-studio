@@ -63,23 +63,34 @@
           <h1 class="brand-name">Zythos</h1>
         </div>
 
-        <nav class="samples-nav" aria-label="Muestras">
-          <span class="samples-label">Muestras:</span>
+        <nav class="samples-nav" aria-label="Ejemplo">
+          <span class="samples-label">Ejemplo</span>
           <div class="samples-pill-group" id="sample-buttons">
             <button type="button" class="sample-chip is-active" data-sample="hummingbird">
               Colibrí Prisma
             </button>
-            <button type="button" class="sample-chip" data-sample="cupertino">
-              Isotipo Cupertino
-            </button>
-            <button type="button" class="sample-chip" data-sample="botanical">
-              Botánica Zen
-            </button>
-            <button type="button" class="sample-chip" data-sample="badge">
-              Sello Tipográfico
-            </button>
           </div>
         </nav>
+
+        <fieldset class="segmented-control">
+          <legend class="sidebar-label">Vista del lienzo</legend>
+          <label class="segment-pill">
+            <input type="radio" name="view-mode" value="compare" class="sr-only" checked />
+            <span>Antes / Después</span>
+          </label>
+          <label class="segment-pill">
+            <input type="radio" name="view-mode" value="side-by-side" class="sr-only" />
+            <span>Lado a Lado</span>
+          </label>
+          <label class="segment-pill">
+            <input type="radio" name="view-mode" value="vector-only" class="sr-only" />
+            <span>Solo Vector</span>
+          </label>
+          <label class="segment-pill">
+            <input type="radio" name="view-mode" value="wireframe" class="sr-only" />
+            <span>Nodos (Rayos X)</span>
+          </label>
+        </fieldset>
 
         <div class="header-actions" id="sidebar-actions">
           <label for="image-file-input" class="btn btn-secondary file-upload-trigger">
@@ -143,62 +154,6 @@
       <main class="studio-workspace">
         <!-- Columna Central: Escenario de Comparación Antes / Después -->
         <section class="stage-column" aria-label="Visor comparativo Antes y Después">
-          <!-- Barra Flotante Superior -->
-          <div class="stage-toolbar">
-            <fieldset class="segmented-control">
-              <legend class="sr-only">Modo de visualización del lienzo</legend>
-              <label class="segment-pill">
-                <input type="radio" name="view-mode" value="compare" class="sr-only" checked />
-                <span>Antes / Después</span>
-              </label>
-              <label class="segment-pill">
-                <input type="radio" name="view-mode" value="side-by-side" class="sr-only" />
-                <span>Lado a Lado</span>
-              </label>
-              <label class="segment-pill">
-                <input type="radio" name="view-mode" value="vector-only" class="sr-only" />
-                <span>Solo Vector</span>
-              </label>
-              <label class="segment-pill">
-                <input type="radio" name="view-mode" value="wireframe" class="sr-only" />
-                <span>Nodos (Rayos X)</span>
-              </label>
-            </fieldset>
-
-            <div class="zoom-controls" role="group" aria-label="Controles de aumento de inspección">
-              <button type="button" id="zoom-out-btn" class="icon-btn" aria-label="Reducir zoom">
-                −
-              </button>
-              <button
-                type="button"
-                id="zoom-reset-btn"
-                class="zoom-readout-btn"
-                title="Restablecer zoom al 100%"
-              >
-                100%
-              </button>
-              <button type="button" id="zoom-in-btn" class="icon-btn" aria-label="Aumentar zoom">
-                +
-              </button>
-              <button
-                type="button"
-                id="zoom-hd-btn"
-                class="zoom-preset-btn"
-                title="Inspeccionar píxeles vs vector al 400%"
-              >
-                400% HD
-              </button>
-              <button
-                type="button"
-                id="zoom-max-btn"
-                class="zoom-preset-btn"
-                title="Inspección máxima al 2000%"
-              >
-                2000%
-              </button>
-            </div>
-          </div>
-
           <!-- Viewport Principal -->
           <div
             id="comparison-stage"
@@ -227,7 +182,9 @@
               <progress class="processing-spinner" aria-label="Procesando imagen"></progress>
               <div id="scan-surface" class="scan-surface" hidden aria-hidden="true">
                 <canvas id="scan-preview"></canvas>
-                <div class="scan-sweep"></div>
+                <canvas id="scan-edges"></canvas>
+                <svg id="scan-vectors" aria-hidden="true"></svg>
+                <div id="scan-cursor" class="scan-cursor" hidden></div>
               </div>
               <span id="processing-text">Vectorizando curvas…</span>
             </div>
@@ -292,6 +249,38 @@
                 </div>
               </figure>
             </div>
+            <div class="zoom-controls" role="group" aria-label="Controles de aumento de inspección">
+              <button type="button" id="zoom-out-btn" class="icon-btn" aria-label="Reducir zoom">
+                −
+              </button>
+              <button
+                type="button"
+                id="zoom-reset-btn"
+                class="zoom-readout-btn"
+                title="Restablecer zoom al 100%"
+              >
+                100%
+              </button>
+              <button type="button" id="zoom-in-btn" class="icon-btn" aria-label="Aumentar zoom">
+                +
+              </button>
+              <button
+                type="button"
+                id="zoom-hd-btn"
+                class="zoom-preset-btn"
+                title="Inspeccionar píxeles vs vector al 400%"
+              >
+                400% HD
+              </button>
+              <button
+                type="button"
+                id="zoom-max-btn"
+                class="zoom-preset-btn"
+                title="Inspección máxima al 2000%"
+              >
+                2000%
+              </button>
+            </div>
           </div>
 
           <p id="processing-summary" class="processing-summary" role="status" aria-live="polite"></p>
@@ -314,50 +303,7 @@
             />
           </div>
 
-          <!-- Barra de Telemetría Vectorial y Primitivas Geométricas -->
-          <div class="telemetry-bar" aria-label="Métricas del resultado vectorial y primitivas ajustadas">
-            <ul class="telemetry-list">
-              <li class="telemetry-item">
-                <span class="telemetry-key">Resolución</span>
-                <strong id="stat-dimensions" class="telemetry-val mono-value">512 × 512 px</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Capas</span>
-                <strong id="stat-colors" class="telemetry-val mono-value">0 colores</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Círculos Reales</span>
-                <strong id="stat-circles" class="telemetry-val mono-value">0</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Elipses / Arcos / Rect. Red.</span>
-                <strong id="stat-shapes" class="telemetry-val mono-value">0 / 0 / 0</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Rectas Exactas</span>
-                <strong id="stat-lines" class="telemetry-val mono-value">0</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Esquinas Nítidas</span>
-                <strong id="stat-corners" class="telemetry-val mono-value">0</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Curvas Bézier</span>
-                <strong id="stat-curves" class="telemetry-val mono-value">0</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Trazos / Nodos</span>
-                <strong id="stat-paths" class="telemetry-val mono-value">0 / 0</strong>
-              </li>
-              <li class="telemetry-item">
-                <span class="telemetry-key">Peso / Tiempo</span>
-                <strong id="stat-size" class="telemetry-val mono-value">0 KB · 0 ms</strong>
-              </li>
-            </ul>
-            <p class="drop-hint">
-              Motor geométrico meticuloso: ajusta círculos reales, esquinas nítidas y curvas suaves para PNG, JPG, GIF y WebP — arrastra o pega (<kbd>Ctrl</kbd>+<kbd>V</kbd>).
-            </p>
-          </div>
+
         </section>
 
         <!-- Columna Derecha: Inspector de Precisión -->
@@ -393,7 +339,7 @@
             <div class="ai-sr-controls" id="ai-sr-controls">
               <div class="ai-sr-row">
                 <label for="param-ai-model" class="ai-sr-label">Modelo neuronal local</label>
-                <select id="param-ai-model" class="apple-select">
+                <select id="param-ai-model" name="local-model" class="apple-select">
                   <option value="auto" selected>Auto (Restauración low-res)</option>
                   <option value="coverage">Bordes de logo (48–80 px)</option>
                   <option value="slim-2x">Slim 2× (Rápido)</option>
@@ -567,6 +513,51 @@
             <ul id="palette-list" class="palette-list" aria-live="polite"></ul>
           </section>
 
+          <!-- Barra de Telemetría Vectorial y Primitivas Geométricas -->
+          <section class="inspector-section telemetry-bar" aria-label="Métricas del resultado vectorial y primitivas ajustadas">
+            <h2 class="section-title">Resultado</h2>
+            <ul class="telemetry-list">
+              <li class="telemetry-item">
+                <span class="telemetry-key">Resolución</span>
+                <strong id="stat-dimensions" class="telemetry-val mono-value">512 × 512 px</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Capas</span>
+                <strong id="stat-colors" class="telemetry-val mono-value">0 colores</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Círculos Reales</span>
+                <strong id="stat-circles" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Elipses / Arcos / Rect. Red.</span>
+                <strong id="stat-shapes" class="telemetry-val mono-value">0 / 0 / 0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Rectas Exactas</span>
+                <strong id="stat-lines" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Esquinas Nítidas</span>
+                <strong id="stat-corners" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Curvas Bézier</span>
+                <strong id="stat-curves" class="telemetry-val mono-value">0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Trazos / Nodos</span>
+                <strong id="stat-paths" class="telemetry-val mono-value">0 / 0</strong>
+              </li>
+              <li class="telemetry-item">
+                <span class="telemetry-key">Peso / Tiempo</span>
+                <strong id="stat-size" class="telemetry-val mono-value">0 KB · 0 ms</strong>
+              </li>
+            </ul>
+            <p class="drop-hint">
+              Motor geométrico meticuloso: ajusta círculos reales, esquinas nítidas y curvas suaves para PNG, JPG, GIF y WebP — arrastra o pega (<kbd>Ctrl</kbd>+<kbd>V</kbd>).
+            </p>
+          </section>
         </aside>
       </main>
     </div>

@@ -18,6 +18,7 @@ for(const[name,expected]of Object.entries(provenance.files)){
   .replace("import type { ProcessingProgress } from '../cachedVectorizer';\n",'')
   .replace('  aiUpscaledCanvas: AnyCanvas | null = null,\n  onProgress?: (event: ProcessingProgress) => void','  aiUpscaledCanvas: AnyCanvas | null = null')
   .replace('\n/** Release large working buffers when another engine is selected. */\nexport function releaseQuantizedStage(): void {\n  cachedQuantizedStage = null;\n}\n','')
+  .replace("    onProgress?.({phase:'fitting',vectorPreview:{width:origW,height:origH,path:pathData}});\n",'')
   .replace(/^[ \t]*onProgress\?\.\(\{phase:'(?:palette|background|contours|fitting)'\}\);\n/gm,'');
  assert.equal(crypto.createHash('sha256').update(source).digest('hex'),expected,'Classic engine changed outside its documented adapters: '+name);
 }
@@ -45,7 +46,9 @@ async function main(){
  const recentPreset=STUDIO_PRESETS.find(p=>p.id==='recent');
  assert.deepEqual(recentPreset.params,STUDIO_PRESETS.find(p=>p.id==='illustration').params);
  const bird=generateSampleRaster('hummingbird'),settings={presetId:'recent',...recentPreset.params,removeBg:true};
- const actual=route(bird,settings),expected=recent(bird,{...settings,presetId:'illustration'});
+ const previews=[];
+ const actual=route(bird,settings,0,null,event=>{if(event.vectorPreview)previews.push(event.vectorPreview.path)}),expected=recent(bird,{...settings,presetId:'illustration'});
+ assert.deepEqual(previews,actual.wireframePaths,'live trace preview did not match the actual fitted result');
  assert.equal(actual.stats.engineVersion,'recent');
  assert.equal(actual.svgString,expected.svgString,'recent profile did not preserve the current illustration engine');
  assert.notEqual(actual.svgString,classic(bird,{...settings,presetId:'illustration'}).svgString,'recent test did not distinguish the two engines');

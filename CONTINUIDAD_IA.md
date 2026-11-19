@@ -1,6 +1,6 @@
 # Zythos: continuidad de perfiles y motores
 
-## Estado vigente — 18 de noviembre de 2026
+## Estado vigente — 19 de noviembre de 2026
 
 El usuario pidió guardar la versión actual en un perfil aparte y confirmó: **«Actual aparte; demás como antes»**.
 
@@ -56,9 +56,23 @@ npm run build
 - Las pruebas directas de `src/engine/vectorizer.ts` prueban el motor reciente. Para probar lo que usa la aplicación entrar por `profileEngine.ts` o `cachedVectorizer.ts`.
 - `check-restored-release.cjs`, `check-restored-samples.cjs` y `dev-tests/restored-release/` corresponden a la restauración temporal de toda la aplicación a `5b8ec9f`; no son el contrato actual. No modificar ese manifiesto histórico para que finja coincidir.
 
-Detalles: `dev-tests/profiles/README.md`. El aviso de tamaño de ESRGAN en Vite es conocido y no equivale a fallo de compilación. La automatización visual del navegador sigue fallando al iniciar por un error de archivos del kernel; no confundir las pruebas DOM con una inspección visual real en escritorio/móvil.
+Detalles: `dev-tests/profiles/README.md`. El aviso de tamaño de ESRGAN en Vite es conocido y no equivale a fallo de compilación.
 
-Comprobado localmente: conjunto completo de pruebas, paridad/aislamiento de motores, banco clásico de 60 SVG con los presupuestos existentes y compilación pasan. El control habitual del banco reciente también pasa. Recursos de la compilación: `index-DV2tGDHy.js`, `index-D4NV2xB5.css`, `vectorize.worker-0j67Dfnk.js`. En publicación verificar identidad de estos recursos y presencia de las seis opciones; la revisión automática completa ejecuta ambos bancos de nuevo.
+## Interfaz y escáner — 19 de noviembre
+
+- Se quitaron las sombras decorativas de tarjetas, botones, menús, controles y visor. Se conservan bordes y contornos de foco.
+- Solo queda **Colibrí Prisma** en las muestras de la interfaz; los otros generadores siguen como fixtures de pruebas.
+- Los cuatro modos de vista están en el sidebar izquierdo; el zoom (hasta 2000%) está abajo, centrado dentro del visor. Las métricas pasan al inspector para dar altura a la imagen.
+- En escritorio, a partir de 1001 px, la columna del visor usa `position: sticky`; en móvil los paneles se apilan. La imagen se ajusta al espacio disponible sin el antiguo tope de 440 px, conservando proporción. El ajuste también se aplica al modo lado a lado.
+- El selector `param-ai-model` usa `appearance: base-select` con opciones personalizadas en navegadores compatibles; conserva un select nativo en los demás. No se reemplazó su interacción de teclado.
+- `scanPreview.ts` calcula bordes RGB **y alfa** sobre una copia de como máximo 512 px; envía franjas reales completadas de 48 filas, con cancelación entre tareas. Es una previsualización para la interfaz, no un nuevo refiner ni una modificación de la imagen de entrada.
+- Ambos motores emiten `vectorPreview` con el `pathData` real al terminar cada capa. `main.ts` acumula esos trazos sobre el mapa de bordes. No hay un barrido periódico simulado: la línea marca el avance real de las filas calculadas. Una imagen rápida puede completarse antes de que se perciban todas las actualizaciones.
+- Se vacían las previsualizaciones y mensajes anteriores al comenzar; se mantiene el filtrado de progreso obsoleto por ID/token. Los aciertos de caché siguen siendo inmediatos, sin repetir la animación.
+- La geometría, selección de motores, parámetros y pesos permanecen iguales. El guard de procedencia solo descuenta la nueva línea de notificación de trazos; no se relajaron hashes ni presupuestos.
+- `check-scan-preview.cjs` comprueba bordes de rectángulos, fondo plano sin bordes inventados, transparencia (también blanco), cobertura de filas, límite de resolución, cancelación y entrada intacta. La prueba de perfiles verifica además que los trazos emitidos coinciden con los del SVG terminado; la de carga comprueba limpieza entre pasadas.
+- Verificación real en Chrome: visor mantiene su posición al desplazar 541 px, selector nativo personalizado abierto, y vista móvil de 390 px sin desbordamiento horizontal. Se observó el mapa de bordes progresivo del colibrí. Las capturas CDP de pestañas de fondo pueden fallar; usar la pestaña creada y activa, con `tab.screenshot` y restablecer el viewport al terminar.
+
+Comprobados: conjunto completo de pruebas, procedencia y paridad de motores, pruebas nuevas del escáner y compilación. No se entrena ningún modelo en este cambio de UI. La publicación se realiza por push a `main`; comprobar después READY y recursos del dominio principal.
 
 ## Investigación anterior
 

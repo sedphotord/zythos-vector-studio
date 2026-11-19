@@ -91,6 +91,9 @@ const processingBadge = getEl<HTMLDivElement>('processing-badge');
 const processingText = getEl<HTMLSpanElement>('processing-text');
 const scanSurface = getEl<HTMLDivElement>('scan-surface');
 const scanPreview = getEl<HTMLCanvasElement>('scan-preview');
+const scanEdges = getEl<HTMLCanvasElement>('scan-edges');
+const scanVectors = getEl<SVGSVGElement>('scan-vectors');
+const scanCursor = getEl<HTMLDivElement>('scan-cursor');
 const processingSummary = getEl<HTMLParagraphElement>('processing-summary');
 
 const splitControlBar = getEl<HTMLDivElement>('split-control-bar');
@@ -400,6 +403,7 @@ function drawSourceCanvases(src: HTMLCanvasElement = state.sourceCanvas): void {
   artboardFrame.style.setProperty('--art-aspect', `${src.width} / ${src.height}`);
   artboardFrame.style.setProperty('--art-ratio', String(src.width / src.height));
   comparisonStage.style.setProperty('--art-aspect', `${src.width} / ${src.height}`);
+  comparisonStage.style.setProperty('--art-ratio', String(src.width / src.height));
   syncSplitOverlayPosition();
   updateWireframeScale();
   requestAnimationFrame(() => {
@@ -646,6 +650,7 @@ let backgroundOperation: 'remove'|'restore'|null = null;
 
 function showProcessingProgress(progress: ProcessingProgress): void {
   const labels: Record<ProcessingProgress['phase'],string> = {
+    edges:'Detectando bordes de la imagen…',
     background:'Eliminando fondo…', palette:'Analizando colores…',
     contours:'Reconstruyendo contornos…', fitting:'Ajustando líneas y curvas…',
     cached:'Recuperando resultado guardado…',
@@ -654,9 +659,38 @@ function showProcessingProgress(progress: ProcessingProgress): void {
     : backgroundOperation === 'restore' ? 'Restaurando fondo · ' : '';
   processingText.textContent = prefix + labels[progress.phase];
   comparisonStage.dataset.processingPhase=progress.phase;
+  if (progress.edges) {
+    const {width, height, y, rows, pixels} = progress.edges;
+    if (scanEdges.width !== width || scanEdges.height !== height) {
+      scanEdges.width = width; scanEdges.height = height;
+    }
+    const ctx = scanEdges.getContext('2d');
+    if (ctx) {
+      const strip = ctx.createImageData(width, rows);
+      strip.data.set(pixels);
+      ctx.putImageData(strip, 0, y);
+    }
+    scanCursor.style.setProperty('--scan-position', `${(y + rows) / height * 100}%`);
+    scanCursor.hidden = y + rows >= height;
+  }
+  if (progress.vectorPreview) {
+    const {width, height, path} = progress.vectorPreview;
+    scanVectors.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    line.setAttribute('d', path);
+    scanVectors.append(line);
+  }
+}
+
+function resetScanPreview(): void {
+  delete comparisonStage.dataset.processingPhase;
+  scanVectors.replaceChildren();
+  scanEdges.getContext('2d')?.clearRect(0, 0, scanEdges.width, scanEdges.height);
+  scanCursor.hidden = true;
 }
 
 function beginSourceLoad(message: string): number {
+  resetScanPreview();
   backgroundOperation = null;
   scanSurface.hidden=true;
   processingSummary.textContent='';
@@ -685,6 +719,7 @@ function beginSourceLoad(message: string): number {
 }
 
 function showSourceError(message: string, decodeFailed = false): void {
+  scanSurface.hidden = true;
   sourceDecodePending = decodeFailed;
   comparisonStage.dataset.sourceState = 'error';
   comparisonStage.setAttribute('aria-busy', 'false');
@@ -698,6 +733,8 @@ function showSourceError(message: string, decodeFailed = false): void {
  */
 function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
   const token = ++vectorizeToken;
+  resetScanPreview();
+  processingSummary.textContent = '';
   processingBadge.hidden = false;
   comparisonStage.dataset.sourceState='loading';
   comparisonStage.setAttribute('aria-busy','true');

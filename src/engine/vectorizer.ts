@@ -4252,6 +4252,7 @@ export function vectorizeSourceCanvas(
 
     const pathData = layerPathParts.join(' ');
     wireframePaths.push(pathData);
+    onProgress?.({phase:'fitting',vectorPreview:{width:origW,height:origH,path:pathData}});
     const [r, g, b] = palette[entry.colorIdx];
     const hex = rgbToHex(r, g, b);
 
