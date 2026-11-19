@@ -5,7 +5,8 @@
  * - Falls back to running on the main thread if workers are unavailable.
  */
 import type { VectorizerParams } from './presets';
-import { vectorizeSourceCanvas, type VectorizationResult } from './vectorizer';
+import type { VectorizationResult } from './vectorizer';
+import { createCachedVectorizer, type ProcessingProgress } from './cachedVectorizer';
 import type { WorkerRequest } from './vectorize.worker';
 
 interface Pending {
@@ -16,6 +17,7 @@ interface Pending {
   aiKey: string | null;
   resolve: (r: VectorizationResult | null) => void;
   reject: (e: unknown) => void;
+  progress?: (progress: ProcessingProgress) => void;
 }
 
 let worker: Worker | null = null;
@@ -27,32 +29,39 @@ let nextId = 1;
 let sentRevision = -1;
 let sentSource: HTMLCanvasElement | null = null;
 let sentAiKey: string | null = null;
+let activeId = 0;
+let fallbackVersion = 0;
+const vectorizeAutomatically = createCachedVectorizer();
 
 function getWorker(): Worker | null {
   if (workerFailed) return null;
   if (worker) return worker;
   try {
     worker = new Worker(new URL('./vectorize.worker.ts', import.meta.url), { type: 'module' });
-    worker.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; result?: VectorizationResult; error?: string }>) => {
+    const instance = worker;
+    worker.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; result?: VectorizationResult; error?: string; progress?: ProcessingProgress; cancelled?:boolean }>) => {
+      if (ev.data.id !== activeId) return;
+      if (ev.data.progress) { current?.progress?.(ev.data.progress); return; }
       const done = current;
       current = null;
       busy = false;
       if (done) {
-        if (ev.data.ok && ev.data.result) done.resolve(ev.data.result);
+        if (ev.data.cancelled) done.resolve(null);
+        else if (ev.data.ok && ev.data.result) done.resolve(ev.data.result);
         else done.reject(new Error(ev.data.error ?? 'Error en el worker'));
       }
       pump();
     };
     worker.onerror = (ev) => {
+      if(worker!==instance)return;
       console.warn('Worker de vectorización no disponible, usando el hilo principal:', ev.message);
       workerFailed = true;
       worker?.terminate();
       worker = null;
       const done = current;
-      current = null;
-      busy = false;
+      activeId = 0; current = done; busy = done !== null;
       if (done) void runOnMainThread(done);
-      pump();
+      else pump();
     };
     return worker;
   } catch {
@@ -68,10 +77,14 @@ function pixelsOf(c: HTMLCanvasElement): { width: number; height: number; pixels
 }
 
 async function runOnMainThread(p: Pending): Promise<void> {
+  const version = fallbackVersion;
   try {
-    p.resolve(vectorizeSourceCanvas(p.source, p.params, p.revision, p.ai));
+    p.resolve(await vectorizeAutomatically(p.source, p.params, p.revision, p.ai, p.progress,()=>version!==fallbackVersion));
   } catch (e) {
-    p.reject(e);
+    if(e instanceof DOMException && e.name==='AbortError')p.resolve(null);
+    else p.reject(e);
+  } finally {
+    busy = false; current = null; pump();
   }
 }
 
@@ -81,6 +94,7 @@ function pump(): void {
   queued = null;
   const w = getWorker();
   if (!w) {
+    busy = true; current = p;
     void runOnMainThread(p);
     return;
   }
@@ -92,6 +106,7 @@ function pump(): void {
     params: { ...p.params },
     aiKey: p.aiKey,
   };
+  activeId = req.id;
   const transfer: Transferable[] = [];
   if (p.revision !== sentRevision || p.source !== sentSource) {
     req.source = pixelsOf(p.source);
@@ -116,11 +131,18 @@ export function vectorizeInBackground(
   params: VectorizerParams,
   revision: number,
   ai: HTMLCanvasElement | null,
-  aiKey: string | null
+  aiKey: string | null,
+  progress?: (progress: ProcessingProgress) => void
 ): Promise<VectorizationResult | null> {
   return new Promise((resolve, reject) => {
+    if (worker && current && (current.source!==source || current.revision!==revision)) {
+      worker.terminate();worker=null;
+      current.resolve(null);current=null;busy=false;
+      activeId=0;sentRevision=-1;sentSource=null;sentAiKey=null;
+    } else if (worker && busy) worker.postMessage({cancel:true});
+    else if (busy) fallbackVersion++;
     if (queued) queued.resolve(null); // superseded before it ever ran
-    queued = { source, params, revision, ai, aiKey, resolve, reject };
+    queued = { source, params, revision, ai, aiKey, resolve, reject, progress };
     pump();
   });
 }

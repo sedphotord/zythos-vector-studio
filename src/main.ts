@@ -12,6 +12,7 @@ import {
 } from './engine/vectorizer';
 import { vectorizeInBackground } from './engine/vectorizeClient';
 import { downloadPosition } from './downloadPosition';
+import type { ProcessingProgress } from './engine/cachedVectorizer';
 import {
   exportToDxf,
   exportToEps,
@@ -22,7 +23,6 @@ import type { AiModelVariant, AiUpscaleMode } from './engine/superRes';
 import {
   canRestoreArtwork,
   LOW_RES_RESTORE_MAX_DIM,
-  artworkWorkingScale,
 } from './engine/lowResRestore';
 
 /** Last stop of the colors slider means "Auto" (palette size detected from the image). */
@@ -89,6 +89,9 @@ const sbsSvgContainer = getEl<HTMLDivElement>('sbs-svg-container');
 const dropOverlay = getEl<HTMLDivElement>('drop-overlay');
 const processingBadge = getEl<HTMLDivElement>('processing-badge');
 const processingText = getEl<HTMLSpanElement>('processing-text');
+const scanSurface = getEl<HTMLDivElement>('scan-surface');
+const scanPreview = getEl<HTMLCanvasElement>('scan-preview');
+const processingSummary = getEl<HTMLParagraphElement>('processing-summary');
 
 const splitControlBar = getEl<HTMLDivElement>('split-control-bar');
 const compareSplitSlider = getEl<HTMLInputElement>('compare-split-slider');
@@ -353,15 +356,21 @@ function setViewMode(mode: ViewMode): void {
   }
 }
 
-function drawSourceCanvases(): void {
-  const src = state.sourceCanvas;
+function drawSourceCanvases(src: HTMLCanvasElement = state.sourceCanvas): void {
+  const scanScale = Math.min(1, 800 / Math.max(src.width, src.height));
+  scanPreview.width = Math.max(1,Math.round(src.width*scanScale));
+  scanPreview.height = Math.max(1,Math.round(src.height*scanScale));
+  scanPreview.getContext('2d')?.drawImage(src,0,0,scanPreview.width,scanPreview.height);
+  scanSurface.hidden = false;
+  scanSurface.style.aspectRatio = `${src.width} / ${src.height}`;
+  scanSurface.style.setProperty('--scan-ratio',String(src.width/src.height));
   const targets = [rasterPreviewCanvas, sbsRasterCanvas];
 
   // For crisp synthetic studio samples, render the "Before (Raster)" preview through a
   // 160x160 bitmap buffer so genuine pixel steps are immediately visible against the vector.
   let visualSource: HTMLCanvasElement = src;
-  if (state.isSampleArtwork) {
-    const previewMax = 160;
+  if (Math.max(src.width,src.height)>1600 || state.isSampleArtwork) {
+    const previewMax = state.isSampleArtwork ? 160 : 1600;
     const previewScale = Math.min(1, previewMax / Math.max(src.width, src.height));
     const bw = Math.max(16, Math.round(src.width * previewScale));
     const bh = Math.max(16, Math.round(src.height * previewScale));
@@ -484,14 +493,15 @@ function renderSvgAndTelemetry(res: VectorizationResult): void {
   const sizeLabel = bytes >= 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
 
   statDimensions.textContent = `${res.stats.width} × ${res.stats.height} px`;
-  statColors.textContent = `${visibleLayers.length} ${visibleLayers.length === 1 ? 'color' : 'colores'}`;
+  const colorCount = new Set(visibleLayers.map(layer=>layer.hex)).size;
+  statColors.textContent = `${colorCount} ${colorCount === 1 ? 'color' : 'colores'}`;
   statCircles.textContent = String(res.stats.circlesCount);
   statShapes.textContent = `${res.stats.ellipsesCount} / ${res.stats.ellipticArcsCount} / ${res.stats.roundRectsCount}`;
   statLines.textContent = String(res.stats.linesCount);
   statCorners.textContent = String(res.stats.cornersCount);
   statCurves.textContent = String(res.stats.curvesCount);
   statPaths.textContent = `${activePaths} / ${activeNodes}`;
-  statSize.textContent = `${sizeLabel} · ${res.stats.elapsedMs} ms`;
+  statSize.textContent = `${sizeLabel} · ${res.stats.cacheHit ? 'guardado' : `${res.stats.elapsedMs} ms`}`;
 
   updateCodePreview();
 }
@@ -508,7 +518,10 @@ function renderPaletteList(res: VectorizationResult): void {
     return;
   }
 
-  for (const layer of res.layers) {
+  const groups = new Map<string, typeof res.layers>();
+  for(const layer of res.layers){const members=groups.get(layer.hex)??[];members.push(layer);groups.set(layer.hex,members);}
+  for (const members of groups.values()) {
+    const layer = members[0];
     const li = document.createElement('li');
     li.className = `palette-chip${layer.visible ? '' : ' is-hidden'}`;
 
@@ -524,7 +537,7 @@ function renderPaletteList(res: VectorizationResult): void {
 
     colorInput.addEventListener('input', () => {
       const nextHex = colorInput.value.toUpperCase();
-      layer.hex = nextHex;
+      for(const member of members)member.hex = nextHex;
       swatchWrap.style.backgroundColor = nextHex;
       hexSpan.textContent = nextHex;
       state.paletteCustomized = true;
@@ -543,7 +556,7 @@ function renderPaletteList(res: VectorizationResult): void {
 
     const pctSpan = document.createElement('span');
     pctSpan.className = 'palette-pct';
-    pctSpan.textContent = `${layer.areaPercentage.toFixed(1)}% · ${layer.pathCount}t`;
+    pctSpan.textContent = `${members.reduce((s,l)=>s+l.areaPercentage,0).toFixed(1)}% · ${members.reduce((s,l)=>s+l.pathCount,0)}t`;
 
     meta.append(hexSpan, pctSpan);
 
@@ -556,6 +569,7 @@ function renderPaletteList(res: VectorizationResult): void {
 
     visBtn.addEventListener('click', () => {
       layer.visible = !layer.visible;
+      for(const member of members)member.visible = layer.visible;
       li.classList.toggle('is-hidden', !layer.visible);
       visBtn.setAttribute('aria-pressed', String(layer.visible));
       visBtn.textContent = layer.visible ? '◉' : '○';
@@ -626,6 +640,57 @@ function updateAiIdleStatus(): void {
 }
 
 let vectorizeToken = 0;
+let imageLoadToken = 0;
+let sourceDecodePending = false;
+let backgroundOperation: 'remove'|'restore'|null = null;
+
+function showProcessingProgress(progress: ProcessingProgress): void {
+  const labels: Record<ProcessingProgress['phase'],string> = {
+    background:'Eliminando fondo…', palette:'Analizando colores…',
+    contours:'Reconstruyendo contornos…', fitting:'Ajustando líneas y curvas…',
+    cached:'Recuperando resultado guardado…',
+  };
+  const prefix = backgroundOperation === 'remove' && progress.phase !== 'background' ? 'Eliminando fondo · '
+    : backgroundOperation === 'restore' ? 'Restaurando fondo · ' : '';
+  processingText.textContent = prefix + labels[progress.phase];
+  comparisonStage.dataset.processingPhase=progress.phase;
+}
+
+function beginSourceLoad(message: string): number {
+  backgroundOperation = null;
+  scanSurface.hidden=true;
+  processingSummary.textContent='';
+  const token = ++imageLoadToken;
+  ++vectorizeToken; // A previous image must never render during the new decode.
+  cancelActiveAiRun();
+  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  sourceDecodePending = true;
+  state.result = null;
+  state.aiCache = null;
+  state.paletteCustomized = false;
+  svgRenderContainer.replaceChildren();
+  sbsSvgContainer.replaceChildren();
+  wireframeOverlay.replaceChildren();
+  paletteList.replaceChildren();
+  codePreviewContent.textContent = '';
+  resetPaletteBtn.hidden = true;
+  for (const stat of [statDimensions, statColors, statCircles, statShapes, statLines,
+    statCorners, statCurves, statPaths, statSize]) stat.textContent = '—';
+  document.querySelectorAll<HTMLButtonElement>('[data-export]').forEach(button => { button.disabled = true; });
+  comparisonStage.dataset.sourceState = 'loading';
+  comparisonStage.setAttribute('aria-busy', 'true');
+  processingText.textContent = message;
+  processingBadge.hidden = false;
+  return token;
+}
+
+function showSourceError(message: string, decodeFailed = false): void {
+  sourceDecodePending = decodeFailed;
+  comparisonStage.dataset.sourceState = 'error';
+  comparisonStage.setAttribute('aria-busy', 'false');
+  processingText.textContent = message;
+  processingBadge.hidden = false;
+}
 
 /**
  * Vectorizes in a Web Worker so the UI never freezes; the processing badge stays visible
@@ -634,11 +699,16 @@ let vectorizeToken = 0;
 function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
   const token = ++vectorizeToken;
   processingBadge.hidden = false;
-  processingText.textContent = 'Vectorizando curvas…';
+  comparisonStage.dataset.sourceState='loading';
+  comparisonStage.setAttribute('aria-busy','true');
+  scanSurface.hidden=false;
+  processingText.textContent = backgroundOperation==='remove' ? 'Eliminando fondo…'
+    : backgroundOperation==='restore' ? 'Restaurando fondo…' : 'Analizando imagen…';
   const aiKey =
     aiCanvas && state.aiCache ? `${state.aiCache.sourceRevision}:${state.aiCache.variant}` : null;
   const coverageRefinement = state.aiEnabled && state.aiMode === 'coverage';
-  vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey)
+  vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey,
+    progress => { if(token===vectorizeToken)showProcessingProgress(progress); })
     .then((result) => {
       if (!result || token !== vectorizeToken) return;
       state.result = result;
@@ -652,12 +722,15 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
           : 'Motor geométrico · El modelo requiere un logo oscuro sobre blanco, cuadrado, de 48–80 px y sin suavizado previo';
       }
       processingBadge.hidden = true;
+      comparisonStage.dataset.sourceState = 'ready';
+      comparisonStage.setAttribute('aria-busy', 'false');
+      backgroundOperation=null;
+      processingSummary.textContent = result.stats.cacheHit ? 'Resultado guardado recuperado.' : 'Imagen procesada.';
     })
     .catch((err) => {
       if (token !== vectorizeToken) return;
       console.error('Error al vectorizar:', err);
-      processingText.textContent = 'Error al vectorizar';
-      processingBadge.hidden = true;
+      showSourceError('No se pudo vectorizar la imagen. Prueba otra imagen o ajusta las opciones.');
     });
 }
 
@@ -673,6 +746,9 @@ async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> 
 
   processingBadge.hidden = false;
   processingText.textContent = 'Cargando IA local (ESRGAN)…';
+  comparisonStage.dataset.sourceState='loading';
+  comparisonStage.setAttribute('aria-busy','true');
+  scanSurface.hidden=false;
   aiSrStatus.classList.add('is-active');
   aiSrStatus.textContent = 'Ejecutando Super-Resolución neuronal local…';
 
@@ -720,6 +796,7 @@ async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> 
 }
 
 function scheduleVectorization(): void {
+  if (sourceDecodePending) return;
   if (rafId !== null) return;
   processingBadge.hidden = false;
   rafId = window.requestAnimationFrame(() => {
@@ -729,6 +806,7 @@ function scheduleVectorization(): void {
 }
 
 function runVectorizationNow(): void {
+  if (sourceDecodePending) return;
   const targetVariant = resolveTargetAiVariant();
   if (!targetVariant) {
     cancelActiveAiRun();
@@ -754,10 +832,11 @@ function runVectorizationNow(): void {
 // ---------- Image Loading (Samples, File Upload, Drag & Drop, Paste) ----------
 
 function loadSample(sampleId: string): void {
-  cancelActiveAiRun();
+  beginSourceLoad('Preparando muestra…');
   const sampleMeta = SAMPLE_ARTWORKS.find((s) => s.id === sampleId);
   state.sourceName = sampleId;
   state.sourceCanvas = generateSampleRaster(sampleId);
+  state.params.localProcessing = false;
   state.sourceRevision++;
   state.aiCache = null;
   state.isSampleArtwork = true;
@@ -775,19 +854,23 @@ function loadSample(sampleId: string): void {
 
   updateZoomVisuals();
   drawSourceCanvases();
+  sourceDecodePending = false;
   runVectorizationNow();
 }
 
 async function loadImageFile(file: File): Promise<void> {
   if (!file.type.startsWith('image/')) return;
+  const loadToken = beginSourceLoad('Cargando imagen…');
   const url = URL.createObjectURL(file);
 
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
+    if (loadToken !== imageLoadToken) return;
 
-    const scale = artworkWorkingScale(img.naturalWidth, img.naturalHeight);
+    const scale = Math.min(1, 6000 / Math.max(img.naturalWidth, img.naturalHeight),
+      Math.sqrt(16_000_000 / (img.naturalWidth * img.naturalHeight)));
     const targetW = Math.max(16, Math.round((img.naturalWidth || 512) * scale));
     const targetH = Math.max(16, Math.round((img.naturalHeight || 512) * scale));
 
@@ -795,7 +878,7 @@ async function loadImageFile(file: File): Promise<void> {
     canvas.width = targetW;
     canvas.height = targetH;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) throw new Error('No se pudo preparar la imagen');
     ctx.imageSmoothingQuality = 'high';
 
     ctx.drawImage(img, 0, 0, targetW, targetH);
@@ -816,7 +899,12 @@ async function loadImageFile(file: File): Promise<void> {
 
     updateZoomVisuals();
     drawSourceCanvases();
+    sourceDecodePending = false;
     runVectorizationNow();
+  } catch (error) {
+    if (loadToken !== imageLoadToken) return;
+    console.error('Error al cargar la imagen:', error);
+    showSourceError('No se pudo abrir la imagen. Prueba otro archivo.', true);
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -826,6 +914,7 @@ function applyPreset(presetId: PresetId, triggerVectorize = true): void {
   const preset = STUDIO_PRESETS.find((p) => p.id === presetId);
   if (!preset) return;
   state.params = {
+    localProcessing: state.params.localProcessing,
     presetId: preset.id,
     ...preset.params,
   };
@@ -1271,6 +1360,7 @@ function wireEvents(): void {
 
   // Checkboxes
   optRemoveBg.addEventListener('change', () => {
+    backgroundOperation = optRemoveBg.checked ? 'remove' : 'restore';
     state.params.removeBg = optRemoveBg.checked;
     comparisonStage.dataset.removeBg = String(state.params.removeBg);
     scheduleVectorization();
@@ -1352,7 +1442,6 @@ function wireEvents(): void {
 }
 
 // ---------- App Bootstrap ----------
-
 const TEST_LOGO_ASSETS: Record<string, { file: string; mime: string }> = {
   aurora: { file: 'aurora_logo.jpg', mime: 'image/jpeg' },
   images: { file: 'images.png', mime: 'image/png' },
@@ -1363,6 +1452,8 @@ const TEST_LOGO_ASSETS: Record<string, { file: string; mime: string }> = {
 };
 
 function init(): void {
+  beginSourceLoad('Preparando muestra…');
+  sourceDecodePending = false;
   syncAllParameterInputsToDOM();
   updateSplitVisuals(state.splitPercent);
   updateZoomVisuals();

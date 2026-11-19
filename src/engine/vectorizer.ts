@@ -1,5 +1,7 @@
 import type { VectorizerParams } from './presets';
+import type { ProcessingProgress } from './cachedVectorizer';
 import { traceSharedNeutralRegions } from './sharedRegions';
+import { harmonizeCircles } from './jointFit';
 import {
   fitCappedArch,
   fitStraightCutout,
@@ -65,6 +67,7 @@ export interface VectorLayer {
 }
 
 export interface VectorizationStats {
+  cacheHit?: boolean;
   width: number;
   height: number;
   processWidth: number;
@@ -86,6 +89,7 @@ export interface VectorizationStats {
 }
 
 export interface VectorizationResult {
+  primitives?: Array<{kind:'ellipse'|'roundrect'|'arc';x:number;y:number;count:number}>;
   svgString: string;
   layers: VectorLayer[];
   stats: VectorizationStats;
@@ -361,7 +365,8 @@ function detectAndRemoveBackground(
   rgba: Uint8ClampedArray,
   w: number,
   h: number,
-  transparentMask: Uint8Array
+  transparentMask: Uint8Array,
+  preserveInteriorFills = false
 ): BackgroundInfo | null {
   // Restored / flat artwork repeats few RGB values: memoize the OKLab conversion
   const labCache = new Map<number, OklabColor>();
@@ -489,6 +494,11 @@ function detectAndRemoveBackground(
     }
   }
 
+  if (preserveInteriorFills) {
+    // Illustration whites (eyes, highlights) are paint, not logo counters.
+    // The exterior flood above is the only background removal in this mode.
+    return { lab: bgLab, rgb: [bgR, bgG, bgB], hasChromaticLayers };
+  }
   if (!hasChromaticLayers) {
     // In achromatic/monochrome artwork on a solid background, any enclosed counter (O, R, A, e, B)
     // matching the background color is background space.
@@ -1583,12 +1593,19 @@ function quantizeColors(
     if (isAchromaticWithBg && bgLab && oklabDistSq(lab, bgLab) <= 0.32 * 0.32) {
       continue;
     }
-    if (bgLab && oklabDistSq(lab, bgLab) <= 0.055 * 0.055) {
-      continue;
-    }
-
     const x = p % w;
     const y = (p - x) / w;
+    if (bgLab && oklabDistSq(lab, bgLab) <= 0.055 * 0.055) {
+      // A pale retained region is not an exterior antialias fringe. Excluding
+      // its ink from the palette can make local neutral-stroke protection assign
+      // that entire region to a dark centroid, washing out small dark details.
+      const hasFlatInterior = bgInfo && a >= 230 && x > 0 && x + 1 < w && y > 0 && y + 1 < h &&
+        (params.presetId === 'illustration' ||
+          Math.max(Math.abs(r - bgInfo.rgb[0]), Math.abs(g - bgInfo.rgb[1]), Math.abs(b - bgInfo.rgb[2])) >= 10) &&
+        [p - 1, p + 1, p - w, p + w].every(n => !transparentMask[n] &&
+          Math.abs(rgba[n * 4] - r) + Math.abs(rgba[n * 4 + 1] - g) + Math.abs(rgba[n * 4 + 2] - b) <= 6);
+      if (!hasFlatInterior) continue;
+    }
     if (a >= 230 && x > 1 && x < w - 2 && y > 1 && y < h - 2) {
       const iL = (p - 1) * 4;
       const iR = (p + 1) * 4;
@@ -3335,7 +3352,7 @@ function fmt(n: number): string {
   return Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(2).replace(/\.?0+$/, '');
 }
 
-function commandsToSvgPath(cmds: VectorCommand[]): string {
+export function commandsToSvgPath(cmds: VectorCommand[]): string {
   let d = '';
   for (const cmd of cmds) {
     if (cmd.type === 'M') {
@@ -3483,6 +3500,7 @@ interface PreparedCircleCandidate {
 }
 
 interface QuantizedStageCache {
+  localProcessing: boolean;
   presetId: VectorizerParams['presetId'];
   sourceCanvas: AnyCanvas;
   sourceRevision: number;
@@ -3506,6 +3524,7 @@ interface QuantizedStageCache {
   rawLoopsByColor: SubpixelLoop[][];
   sharedBoundaries: boolean;
   neutralMetalTones: boolean;
+  generalSharedBoundaries: boolean;
   coverageRefinement: boolean;
   coverageRefined: boolean;
   sharedContours: Map<number, VectorCommand[][]>;
@@ -3524,14 +3543,15 @@ function labelsFromRestoration(
   restoredLabels: Int32Array,
   restoredPalette: [number, number, number][],
   transparentMask: Uint8Array,
-  bgInfo: BackgroundInfo | null
+  bgInfo: BackgroundInfo | null,
+  preserveInteriorFills = false
 ): QuantizedResult {
   const total = restoredLabels.length;
   const labels = new Int32Array(total);
   const used = new Int32Array(restoredPalette.length);
   // Palette entries matching the removed background become transparent (enclosed counters too)
   const isBg = restoredPalette.map(
-    ([r, g, b]) => bgInfo !== null && oklabDistSq(rgbToOklab(r, g, b), bgInfo.lab) <= 0.03 * 0.03
+    ([r, g, b]) => !preserveInteriorFills && bgInfo !== null && oklabDistSq(rgbToOklab(r, g, b), bgInfo.lab) <= 0.03 * 0.03
   );
   for (let i = 0; i < total; i++) {
     const raw = restoredLabels[i];
@@ -3574,8 +3594,10 @@ function canReuseQuantizedStage(
     cache.removeBg === params.removeBg &&
     cache.sharedBoundaries === (params.sharedBoundaries !== false && params.curveSmoothing > 0) &&
     cache.neutralMetalTones === (params.neutralMetalTones !== false && params.colorCount === 0) &&
+    cache.generalSharedBoundaries === (params.generalSharedBoundaries === true) &&
     cache.coverageRefinement === (params.coverageRefinement === true) &&
-    cache.monochromeMode === params.monochromeMode
+    cache.monochromeMode === params.monochromeMode &&
+    cache.localProcessing === (params.localProcessing === true)
   );
 }
 
@@ -3583,7 +3605,8 @@ export function vectorizeSourceCanvas(
   sourceCanvas: AnyCanvas,
   params: VectorizerParams,
   sourceRevision = 0,
-  aiUpscaledCanvas: AnyCanvas | null = null
+  aiUpscaledCanvas: AnyCanvas | null = null,
+  onProgress?: (progress: ProcessingProgress) => void
 ): VectorizationResult {
   const t0 = performance.now();
 
@@ -3609,6 +3632,7 @@ export function vectorizeSourceCanvas(
     let procH: number;
     let upsampledByBicubic = false;
 
+    onProgress?.({phase:'palette'});
     // Rebuild a clean flat-color version first (super-resolved for small inputs): pure
     // palette + edge-blend unmixing, so the tracer never sees AA fringes or JPEG noise.
     const refined = !aiUpscaledCanvas && params.coverageRefinement === true && params.preBlur === 0
@@ -3618,6 +3642,7 @@ export function vectorizeSourceCanvas(
         ? restoreLowResArtwork(refined ?? sourceCanvas, {
             maxColors: params.colorCount,
             monochrome: params.monochromeMode,
+            preserveNativeResolution: params.localProcessing === true && Math.max(origW, origH) >= 200,
           })
         : null;
     const hiResCanvas = aiUpscaledCanvas ?? restored?.canvas ?? null;
@@ -3677,15 +3702,17 @@ export function vectorizeSourceCanvas(
 
     let bgInfo: BackgroundInfo | null = null;
     if (params.removeBg) {
-      bgInfo = detectAndRemoveBackground(smoothed, procW, procH, transparentMask);
+      onProgress?.({phase:'background'});
+      bgInfo = detectAndRemoveBackground(smoothed, procW, procH, transparentMask, params.presetId === 'illustration');
     }
 
     // Stage 2: OKLab Quantization + Edge De-Aliasing + Sandwiched Ribbon Pruning + Despeckle
     // Restored low-res inputs already carry their exact palette and clean labels.
     const usesRestoredLabels =
       restored !== null && restored.canvas.width === procW && restored.canvas.height === procH;
+    onProgress?.({phase:'palette'});
     const { labels, palette } = usesRestoredLabels
-      ? labelsFromRestoration(restored.labels, restored.palette, transparentMask, bgInfo)
+      ? labelsFromRestoration(restored.labels, restored.palette, transparentMask, bgInfo, params.presetId === 'illustration')
       : quantizeColors(smoothed, procW, procH, transparentMask, params, bgInfo);
     // A palette swatch can be a real color in one logo and an edge blend in another.
     // Resolve those cases locally and recover coverage from the original working samples.
@@ -3725,6 +3752,7 @@ export function vectorizeSourceCanvas(
       .sort((a, b) => preCounts[b] - preCounts[a])
       .forEach((idx, rank) => (stackRank[idx] = rank));
 
+    onProgress?.({phase:'contours'});
     const rawLoopsByColor = extractSubpixelLayerContours(
       edgePixels,
       labels,
@@ -3758,7 +3786,7 @@ export function vectorizeSourceCanvas(
     const sharedBoundaries = params.sharedBoundaries !== false && params.curveSmoothing > 0;
     const neutralMetalTones = params.neutralMetalTones !== false && params.colorCount === 0;
     const patches = sharedBoundaries && bgInfo && edgePixels !== smoothed && !params.monochromeMode
-      ? traceSharedNeutralRegions(labels, edgePixels, procW, procH, palette, bgInfo.rgb, neutralMetalTones)
+      ? traceSharedNeutralRegions(labels, edgePixels, procW, procH, palette, bgInfo.rgb, neutralMetalTones, params.generalSharedBoundaries === true)
       : [];
     const sharedContours = new Map<number, VectorCommand[][]>();
     for (const { bounds: [x0, y0, x1, y1], contours, originalColors } of patches) {
@@ -3798,6 +3826,7 @@ export function vectorizeSourceCanvas(
         : 1;
 
     stage = {
+      localProcessing: params.localProcessing === true,
       presetId: params.presetId,
       sourceCanvas,
       sourceRevision,
@@ -3823,6 +3852,7 @@ export function vectorizeSourceCanvas(
       rawLoopsByColor,
       sharedBoundaries,
       neutralMetalTones,
+      generalSharedBoundaries: params.generalSharedBoundaries === true,
       sharedContours,
       sharedRegionCount: patches.length,
       traceNoiseScale,
@@ -4027,8 +4057,12 @@ export function vectorizeSourceCanvas(
     }
   }
 
+  if (params.jointRepeats === true) harmonizeCircles(allCircleCandidates, Math.max(1, Math.max(origW, origH) / 500));
+
+  onProgress?.({phase:'fitting'});
   // Stage 5: Fit Schneider least-squares cubic Beziers + exact straight lines
   const layers: VectorLayer[] = [];
+  const primitives: NonNullable<VectorizationResult['primitives']> = [];
   const allNodes: VectorNodePoint[] = [];
   const wireframePaths: string[] = [];
 
@@ -4098,6 +4132,7 @@ export function vectorizeSourceCanvas(
         circlesCount++;
         curvesCount += 4;
       } else if (item.shapeFit) {
+        primitives.push({kind:item.shapeFit.kind,x:item.shapeFit.cx*scaleX,y:item.shapeFit.cy*scaleY,count:1});
         const shaped = shapeCommands(item.shapeFit, scaleX, scaleY, item.isHole);
         const cmds = shaped.commands as VectorCommand[];
         layerCommands.push(...cmds);
@@ -4123,6 +4158,9 @@ export function vectorizeSourceCanvas(
         const cleanLetterEdges = params.simplifyContours !== false && params.presetId === 'logo' &&
           params.curveSmoothing >= 60 && params.pathPrecision <= 8 &&
           (stage.coverageRefined || Math.min(origW, origH) >= 200);
+        const smallLogo = params.simplifyContours !== false && params.presetId === 'logo' &&
+          params.curveSmoothing >= 60 && params.pathPrecision <= 8 &&
+          Math.min(origW, origH) >= 32 && Math.max(origW, origH) <= 160;
         const letterFitScale = cleanLetterEdges && !stage.coverageRefined
           ? Math.max(1, Math.min(1.8, procW / origW * 0.9)) : 1;
         const traced = polygon ?? fitTracedLoop(item.points, {
@@ -4141,14 +4179,19 @@ export function vectorizeSourceCanvas(
           : null;
         // Partial elliptic arcs: stretches following the contour's dominant ellipse (an
         // oval whose edge a letter touches) become exact arcs; the rest stays as traced.
-        const compact = cleanLetterEdges && !polygon
-          ? simplifyFittedSegments(traced, item.points, stage.coverageRefined ? 0.42 : 0.32, true)
+        const compact = (cleanLetterEdges || smallLogo) && !polygon
+          // Bound redundant-segment removal in source pixels after restoration;
+          // retain the original corner fit instead of smoothing glyphs again.
+          ? simplifyFittedSegments(traced, item.points,
+            smallLogo ? Math.min(1.1, Math.max(0.32, procW / origW * 0.08))
+              : stage.coverageRefined ? 0.42 : 0.32, true)
           : traced;
         const arced =
           params.curveSmoothing > 0 && !arch && !polygon ? applyEllipticArcs(compact, item.points, traceNoiseScale) : null;
         const fitted = arch ?? arced?.loop ?? (simplify && !polygon && !cleanLetterEdges
           ? simplifyFittedSegments(traced, item.points, 0.26) : compact);
         if (arced) ellipticArcsCount += arced.arcs;
+        if (arced) primitives.push({kind:'arc',x:traced.startX*scaleX,y:traced.startY*scaleY,count:arced.arcs});
 
         const fitX = (x: number) => Math.max(item.leftGuard ?? -Infinity,
           Math.min(item.rightGuard ?? Infinity, x)) * scaleX;
@@ -4233,6 +4276,7 @@ export function vectorizeSourceCanvas(
   const svgBytes = new Blob([svgString]).size;
 
   return {
+    primitives,
     svgString,
     layers,
     stats: {

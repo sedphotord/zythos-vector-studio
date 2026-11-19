@@ -18,8 +18,13 @@ export interface VectorizerParams {
   monochromeMode: boolean;
   sharedBoundaries?: boolean;
   neutralMetalTones?: boolean;
+  /** Share fitted interfaces between touching fills of any colour (opt-in: on a 70-logo sheet it added ~9,700 nodes and raised the error). */
+  generalSharedBoundaries?: boolean;
+  /** Enforce equal radius, shared axes and even pitch across repeated circles (opt-in: it raised the error on a 70-logo sheet). */
+  jointRepeats?: boolean;
   simplifyContours?: boolean;
   coverageRefinement?: boolean;
+  localProcessing?: boolean;
 }
 
 export interface StudioPreset {

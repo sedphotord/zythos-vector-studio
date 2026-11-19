@@ -47,6 +47,7 @@ export function artworkWorkingScale(width: number, height: number): number {
 const AUTO_MAX_COLORS = 64;
 
 export interface LowResRestoreOptions {
+  preserveNativeResolution?: boolean;
   maxColors: number;
   monochrome: boolean;
 }
@@ -1101,14 +1102,31 @@ function resolveSmallObjects(
       const vA = C.a - G.a;
       const vB = C.b - G.b;
       const len2 = vL * vL + vA * vA + vB * vB;
+      const coverage = (p: number) => Math.max(
+        0,
+        Math.min(
+          1,
+          ((lab[p * 3] - G.L) * vL + (lab[p * 3 + 1] - G.a) * vA + (lab[p * 3 + 2] - G.b) * vB) / len2
+        )
+      );
+      // A single ink over the background only explains mid tones along 1 px antialiased edges.
+      // Mid tones that form plateaus (neighbouring pixels sharing the same shade) are real
+      // shading, such as chrome rings, and must keep their own greys.
+      let plateau = 0;
       for (const p of members) {
-        const t = Math.max(
-          0,
-          Math.min(
-            1,
-            ((lab[p * 3] - G.L) * vL + (lab[p * 3 + 1] - G.a) * vA + (lab[p * 3 + 2] - G.b) * vB) / len2
-          )
-        );
+        const t = coverage(p);
+        if (t < 0.2 || t > 0.8) continue;
+        let same = 0;
+        for (const q of [p - 1, p + 1, p - w, p + w]) {
+          if (q < 0 || q >= N || comp[q] !== id) continue;
+          const u = coverage(q);
+          if (u >= 0.2 && u <= 0.8 && Math.abs(u - t) < 0.12) same++;
+        }
+        if (same >= 2) plateau++;
+      }
+      if (plateau > members.length * 0.12) continue;
+      for (const p of members) {
+        const t = coverage(p);
         if (t >= 0.5) {
           asg.labA[p] = ink;
           asg.labB[p] = t >= 0.98 ? -1 : bg;
@@ -1818,7 +1836,7 @@ export function restoreLowResArtwork(
     resolveOrphanStrokes(asg, lab, ci, alpha, flatMask, w, h, clusters);
     // The single-ink model is for small marks and glyphs. Applying it to large
     // achromatic components also explains chrome as ink over white, erasing its shades.
-    const maxSmallObjectArea = Math.max(w, h) > STANDARD_WORK_DIM ? 2500 : 20000;
+    const maxSmallObjectArea = 2500;
     resolveSmallObjects(asg, lab, alpha, w, h, clusters, transparentIdx, maxSmallObjectArea);
     mergeSmallRegions(asg, w, h, clusters, transparentIdx, 60, 0.13);
   }
@@ -1831,7 +1849,7 @@ export function restoreLowResArtwork(
   }
 
   // 4. Thin-feature preservation
-  const scale = restoredScaleFor(Math.max(w, h));
+  const scale = opts.preserveNativeResolution ? 1 : restoredScaleFor(Math.max(w, h));
   const kb = reconstructionKernel(w, h, scale);
   boostThinRidges(asg, w, h, hasTransparency ? transparentIdx : -1, kb);
 

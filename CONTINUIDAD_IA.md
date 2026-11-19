@@ -1,52 +1,53 @@
-# Zythos: continuidad tras restaurar la versión anterior
+# Zythos: continuidad de la versión recuperada
 
 ## Estado vigente — 18 de noviembre de 2026
 
-El usuario indicó que los resultados empeoraron y pidió volver a cómo estaba la web a las 8:00 p. m. del 17 de noviembre de 2026, zona America/La_Paz (UTC−04:00).
+El usuario aclaró que había comparado imágenes de distinta calidad y pidió recuperar todos los cambios anteriores a la conversación de hoy, **excepto el análisis independiente por logos**.
 
-La última versión guardada antes de esa hora es `5b8ec9fb1b7869cb55ebc010048176e4b72aca20`, del 17/11 a las 19:51:37. Se restauraron exactamente sus 34 archivos de producto (`src`, `public`, `index.html`, `tsconfig.json`, `vite.config.ts`) y se comprobaron sus dependencias de ejecución. Las dependencias de desarrollo posteriores se conservan para verificar la recuperación.
+Se recuperó el producto de `5e7be9910e72211a9c490f7179ea5b91c672f42f`, del 18/11/2026 a las 00:41:36 (America/La_Paz), estado que existía antes de la restauración histórica y de las investigaciones de hoy. Esa revisión ya procesa la imagen completa, sin división por logos. No se aplican a producción los controles de diagnóstico ni los motores reconstruidos durante la auditoría.
 
-Esto es una restauración histórica solicitada, no una nueva mejora de calidad. No reintroducir el análisis por logo ni los ajustes posteriores como predeterminados sin una comparación revisable y autorización del usuario.
+## Funciones recuperadas
 
-## Qué se preservó
+- Motor completo y pesos de la revisión indicada, restaurador, paletas, tipografías, primitivas y protección estructural que ya existían en ella.
+- Procesamiento de la imagen completa mediante `src/engine/cachedVectorizer.ts`; no hay `automaticVectorizer.ts`, `regionDetection.ts`, selector manual ni recomposición por logos.
+- Escáner de actividad sobre la imagen actual y mensajes de etapas reales: colores, fondo, contornos y ajuste. No hay recuadros ni contador de logos.
+- Mensajes de «Eliminando fondo» y «Restaurando fondo».
+- Caché en memoria de cuatro variantes por fuente/IA. Cada estado del fondo se calcula una primera vez y después se reutiliza al alternar. Cambiar fuente o IA la invalida; muchas combinaciones pueden desplazar resultados. No persiste al recargar la página.
+- Carga coordinada de imágenes, ocultación de resultados anteriores e invalidación de trabajos obsoletos.
+- Correcciones de pico, pupila y blanco interior del colibrí al quitar el fondo en modo ilustración.
+- Zythos, favicon transparente, sidebar, descargas SVG/PDF/EPS/DXF/PNG y opciones de Illustrator mediante PDF y CorelDRAW mediante SVG; zoom hasta 2000 %.
+- Ajuste de tonos grises de cromados de la revisión recuperada. `jointRepeats` y `generalSharedBoundaries` conservan su comportamiento opcional; no activarlos por defecto solo porque sus módulos existen.
 
-- Historial completo: no se reescribieron commits ni se hizo push forzado.
-- Rama local `archive/refinement-before-restore-2026-11-18`, que apunta a `5e7be9910e72211a9c490f7179ea5b91c672f42f`, el estado anterior a esta restauración.
-- Los experimentos, candidatos y mediciones de entrenamiento siguen en el historial y en las carpetas de desarrollo. No se borraron los datasets.
-- El documento de continuidad anterior se puede recuperar con `git show archive/refinement-before-restore-2026-11-18:CONTINUIDAD_IA.md`. Sus descripciones del producto son históricas y no describen esta versión restaurada.
+No se cambiaron los pesos por candidatos experimentales ni se inició entrenamiento. No presentar los controles de precisión/tolerancia de la auditoría como correcciones publicadas.
 
-## Comportamiento de esta versión
-
-- Procesamiento de la imagen completa, sin selección manual ni análisis automático independiente por logo.
-- Motor, restaurador, trazador, paleta, fronteras, presets y pesos exactamente como en la revisión de las 19:51.
-- Se conservan la marca Zythos, favicon corregido, sidebar, menú de descarga y formatos que ya existían a esa hora.
-- También vuelve la interfaz de carga de aquella versión: no hay escáner ni caché de resultados completos añadidos posteriormente. No afirmar que se conservaron esas funciones.
-- Las correcciones de fondo/carga de las 20:37 tampoco forman parte de esta restauración exacta. El colibrí con su preset recomendado se verifica; no afirmar que la eliminación de fondo conserva su pico/pupila/anillo blanco en todos los tamaños.
-- No se entrenaron ni sustituyeron pesos durante esta restauración. `CoverageNet` sigue siendo el refinador pequeño propio del proyecto; no es una red semántica general de marcas.
-
-## Verificaciones aplicables
+## Pruebas vigentes
 
 ```powershell
 $env:RAYON_NUM_THREADS='2'
 npm ci
 npm test
+npm run benchmark
+node dev-tests/check-benchmark.cjs
 npm run build
-# Opcional: prueba con la lámina original; requiere av_28077.webp en la raíz.
-node dev-tests/check-restored-samples.cjs . --sheet
 ```
 
-`npm test` comprueba:
+`npm test` vuelve a ejecutar el conjunto completo de métricas de bordes, fronteras compartidas opcionales, círculos repetidos opcionales, topología, muestras, cargas, cancelación, mensajes y caché del procesamiento global. `check-automatic.cjs` conserva un nombre histórico, pero en esta revisión comprueba procesamiento de imagen completa y caché, sin regiones por logo.
 
-1. Identidad de los 34 archivos de producto y dependencias de ejecución con la revisión solicitada, mediante hashes SHA-256. Solo se normalizan saltos de línea en texto para admitir Windows/Linux. El manifiesto es `dev-tests/restored-release/source-manifest.json`; no necesita descargar el historial completo en CI.
-2. Las cuatro muestras y los 40 posicionamientos del menú de descarga, usando los criterios que existían en la revisión restaurada. `check-restored-samples.cjs` adapta únicamente rutas de salida/defaults y añade la ejecución opcional de la lámina.
+Las pruebas `check-restored-release.cjs`, `check-restored-samples.cjs` y el manifiesto de `dev-tests/restored-release/` corresponden a la recuperación temporal de la revisión `5b8ec9f`; **no son el contrato del producto actual**. No ejecutarlas como criterio de aceptación de esta versión ni modificar su manifiesto para fingir que coincide.
 
-Las imágenes de comprobación se escriben en la carpeta temporal del sistema: `zythos-restored-samples.png` y, con `--sheet`, `zythos-restored-release/av_28077.png`, `.svg` y `.json`.
+Comprobado localmente antes de publicar esta recuperación: `npm test`, 60 SVG del benchmark, sus presupuestos de regresión y `npm run build` pasan. El producto preparado coincide con `5e7be99` en fuentes, recursos públicos, HTML, dependencias y configuración. Los recursos generados son `index-B6Kejopy.js`, `index-wqKueaMe.css` y `vectorize.worker-B6Vyyy7m.js`; verificar su coincidencia al comprobar el dominio publicado.
 
-Verificación local de esta restauración: identidad de producto correcta, cuatro muestras y 40 posiciones del menú correctas, compilación TypeScript/Vite correcta. La lámina real `av_28077.webp` se procesó completa con Logo Nítido y la misma reducción que usa la carga histórica (3200 × 1800): 2160 trazados, 30.051 nodos, 48 colores, 893.115 bytes de SVG, 48,5 s en el entorno nativo observado. Se revisaron las imágenes renderizadas; copias de la lámina, las muestras y sus estadísticas están en `dev-tests/restored-release/`. Esto verifica ejecución de la versión recuperada, no una mejora frente a Vectorizer ni una prueba visual en navegador real.
+El aviso de tamaño del módulo ESRGAN en Vite es conocido; no equivale a un fallo de compilación. Las pruebas de opciones experimentales no implican que estén activadas por defecto.
 
-Las pruebas posteriores de regiones, cancelación, topología y refinadores siguen como material experimental, pero no se incluyen en `npm test` porque verifican funciones posteriores retiradas. Tampoco se aplica el presupuesto del benchmark posterior como criterio de esta recuperación histórica. No se relajaron sus umbrales ni se sobrescribieron sus referencias para fingir que pasan. Si se retoman mejoras, comparar de nuevo contra esta base y validar estructura, calidad y tiempo antes de activarlas.
+## Investigación de hoy, conservada como diagnóstico
 
-GitHub Actions ejecuta identidad, muestras y compilación. Un resultado correcto prueba la restauración y funcionamiento cubierto, no perfección ni equivalencia con Vectorizer.AI.
+El historial completo permanece intacto. La rama `archive/refinement-before-restore-2026-11-18` conserva `5e7be99`; `archive/restored-8pm-before-reapply-2026-11-18` conserva `195ebf0`.
+
+Los informes y reconstrucciones locales están en `dev-tests/history-audit/`, y la continuidad anterior se copió a `dev-tests/history-audit/CONTINUIDAD_POST_AUDITORIA.md`. Son material de diagnóstico local; no forman parte de la aplicación ni de esta publicación.
+
+Se probaron el PNG `C:/Users/Dell/Downloads/logos-reconstruido.png` (1200 × 700) y `av_28077.webp` (5000 × 2813), copias antiguas y seis motores anteriores a Git recuperados del registro de trabajo. El mismo motor conserva mejor las curvas de Colgate en la lámina de mayor resolución. En el PNG pequeño se aisló un efecto de las tolerancias de ajuste sobre las letras. Estos resultados no identificaron con certeza una versión universalmente «casi perfecta» y no justifican nuevas restauraciones ni cambiar parámetros de producción sin validar.
+
+El usuario decidió volver al estado previo a las investigaciones de hoy para probarlo por su cuenta. Esperar su evaluación antes de modificar otra vez el motor basándose en las hipótesis de la auditoría.
 
 ## Repositorio y publicación
 
@@ -55,9 +56,9 @@ GitHub Actions ejecuta identidad, muestras y compilación. Un resultado correcto
 - Producción: `https://zythos.vercel.app`.
 - Equipo Vercel: `willksoft`, ID `team_eKsWFs5njxrH6T1PlAVHwQlp`.
 - Proyecto: `zythos-vector-studio`, ID `prj_YDaTtzX3z9bH885wKz52FL7wJE9k`.
-- La conexión Git de Vercel funciona: un push a main publica automáticamente. Probar antes de subir y comprobar después el SHA desplegado, estado READY y recursos del dominio principal. GitHub Actions no bloquea automáticamente la publicación.
-- La recuperación se publica como un commit nuevo encima del historial, sin alterar la autoría de los commits previos.
+- La conexión Git funciona: el push a main publica automáticamente. Probar antes, comprobar después el SHA desplegado, READY, dominio principal y recursos. GitHub Actions se ejecuta por separado y no bloquea automáticamente la publicación.
+- La recuperación se registra como un commit nuevo; no se reescribe el historial ni se usa push forzado.
 
-## Próximos cambios
+## Límites de las verificaciones
 
-Primero confirmar con el usuario la base visual recuperada. Mantener los experimentos fuera de la versión principal hasta tener evidencia visual y numérica por casos, incluidos logos que antes estaban correctos. Una media mejor no justifica empeorar casos visibles. No prometer perfección universal, un porcentaje de cercanía a Vectorizer ni que más entrenamiento resolverá por sí solo los defectos geométricos.
+Comparar siempre el mismo archivo, tamaño, preset y parámetros antes de atribuir una diferencia al motor. Distinguir el SVG de referencia de Vectorizer de una captura rasterizada de ese SVG. No afirmar perfección ni porcentajes de cercanía a Vectorizer sin evidencia. El entorno de automatización visual del navegador ha fallado al iniciar; las pruebas DOM, Canvas nativo y recursos publicados no sustituyen una revisión visual completa en navegador real.

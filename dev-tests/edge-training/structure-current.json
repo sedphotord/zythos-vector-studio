@@ -36,6 +36,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 2.4889051649305554,
       "nodes": 33,
       "topology": [
@@ -126,6 +127,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 2.4889051649305554,
       "nodes": 33,
       "topology": [
@@ -216,6 +218,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.6952853732638888,
       "nodes": 48,
       "topology": [
@@ -306,6 +309,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 0.8580186631944444,
       "nodes": 86,
       "topology": [
@@ -396,6 +400,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 0.6157497829861112,
       "nodes": 60,
       "topology": [
@@ -486,6 +491,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 0.4268663194444444,
       "nodes": 130,
       "topology": [
@@ -576,6 +582,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 9.878851996527779,
       "nodes": 69,
       "topology": [
@@ -666,6 +673,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 9.878851996527779,
       "nodes": 69,
       "topology": [
@@ -756,6 +764,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 5.697998046875,
       "nodes": 220,
       "topology": [
@@ -846,6 +855,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 3.15234375,
       "nodes": 132,
       "topology": [
@@ -936,6 +946,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.5167914496527777,
       "nodes": 111,
       "topology": [
@@ -1026,6 +1037,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 0.9389105902777778,
       "nodes": 178,
       "topology": [
@@ -1116,6 +1128,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 13.248399522569445,
       "nodes": 86,
       "topology": [
@@ -1206,6 +1219,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 13.248399522569445,
       "nodes": 86,
       "topology": [
@@ -1296,6 +1310,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 10.924886067708334,
       "nodes": 198,
       "topology": [
@@ -1386,6 +1401,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 7.731174045138889,
       "nodes": 231,
       "topology": [
@@ -1476,6 +1492,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 3.9180501302083335,
       "nodes": 241,
       "topology": [
@@ -1566,6 +1583,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 2.7972819010416665,
       "nodes": 341,
       "topology": [
@@ -1656,6 +1674,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 9.191351996527779,
       "nodes": 70,
       "topology": [
@@ -1746,6 +1765,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 9.191351996527779,
       "nodes": 70,
       "topology": [
@@ -1836,6 +1856,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 3.2684461805555554,
       "nodes": 69,
       "topology": [
@@ -1926,6 +1947,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 2.1661241319444446,
       "nodes": 121,
       "topology": [
@@ -2016,6 +2038,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.7417534722222223,
       "nodes": 91,
       "topology": [
@@ -2106,6 +2129,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 1.2634819878472223,
       "nodes": 200,
       "topology": [
@@ -2196,6 +2220,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 10.896321614583334,
       "nodes": 87,
       "topology": [
@@ -2286,6 +2311,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 10.896321614583334,
       "nodes": 87,
       "topology": [
@@ -2376,6 +2402,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 5.553358289930555,
       "nodes": 113,
       "topology": [
@@ -2466,6 +2493,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 4.313910590277778,
       "nodes": 153,
       "topology": [
@@ -2556,6 +2584,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 2.926974826388889,
       "nodes": 163,
       "topology": [
@@ -2646,6 +2675,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 2.268798828125,
       "nodes": 228,
       "topology": [
@@ -2736,6 +2766,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 4.406412760416667,
       "nodes": 43,
       "topology": [
@@ -2826,6 +2857,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 4.406412760416667,
       "nodes": 43,
       "topology": [
@@ -2916,6 +2948,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 2.039794921875,
       "nodes": 49,
       "topology": [
@@ -3006,6 +3039,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 1.56591796875,
       "nodes": 101,
       "topology": [
@@ -3096,6 +3130,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.2173394097222223,
       "nodes": 71,
       "topology": [
@@ -3186,6 +3221,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 0.7564561631944444,
       "nodes": 163,
       "topology": [
@@ -3276,6 +3312,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 8.210611979166666,
       "nodes": 80,
       "topology": [
@@ -3366,6 +3403,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 8.210611979166666,
       "nodes": 80,
       "topology": [
@@ -3456,6 +3494,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 4.645317925347222,
       "nodes": 117,
       "topology": [
@@ -3546,6 +3585,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 3.213161892361111,
       "nodes": 170,
       "topology": [
@@ -3636,6 +3676,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.9793023003472223,
       "nodes": 151,
       "topology": [
@@ -3726,6 +3767,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 1.6334364149305556,
       "nodes": 230,
       "topology": [
@@ -3816,6 +3858,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 6.320692274305555,
       "nodes": 68,
       "topology": [
@@ -3906,6 +3949,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 6.320692274305555,
       "nodes": 68,
       "topology": [
@@ -3996,6 +4040,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 2.821261935763889,
       "nodes": 79,
       "topology": [
@@ -4086,6 +4131,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 2.144504123263889,
       "nodes": 125,
       "topology": [
@@ -4176,6 +4222,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.3446451822916667,
       "nodes": 123,
       "topology": [
@@ -4266,6 +4313,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 1.0637749565972223,
       "nodes": 171,
       "topology": [
@@ -4356,6 +4404,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.8401692708333333,
       "nodes": 25,
       "topology": [
@@ -4446,6 +4495,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 1.8401692708333333,
       "nodes": 25,
       "topology": [
@@ -4536,6 +4586,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 0.8025716145833334,
       "nodes": 32,
       "topology": [
@@ -4626,6 +4677,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 0.6921657986111112,
       "nodes": 51,
       "topology": [
@@ -4716,6 +4768,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 0.4889051649305556,
       "nodes": 39,
       "topology": [
@@ -4806,6 +4859,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 0.2909342447916667,
       "nodes": 85,
       "topology": [
@@ -4896,6 +4950,7 @@
       "size": 32,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 9.785753038194445,
       "nodes": 99,
       "topology": [
@@ -4986,6 +5041,7 @@
       "size": 32,
       "refinement": true,
       "refined": false,
+      "shared": 0,
       "mae": 9.785753038194445,
       "nodes": 99,
       "topology": [
@@ -5076,6 +5132,7 @@
       "size": 48,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 5.83544921875,
       "nodes": 219,
       "topology": [
@@ -5166,6 +5223,7 @@
       "size": 48,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 3.0184733072916665,
       "nodes": 137,
       "topology": [
@@ -5256,6 +5314,7 @@
       "size": 80,
       "refinement": false,
       "refined": false,
+      "shared": 0,
       "mae": 1.8403862847222223,
       "nodes": 155,
       "topology": [
@@ -5346,6 +5405,7 @@
       "size": 80,
       "refinement": true,
       "refined": true,
+      "shared": 0,
       "mae": 1.0877549913194444,
       "nodes": 198,
       "topology": [
