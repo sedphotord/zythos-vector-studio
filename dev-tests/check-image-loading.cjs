@@ -182,7 +182,7 @@ async function main() {
   // must never dismiss the loading state of a newer upload.
   reduceScanMotion = false;
   const animations=[];
-  window.SVGElement.prototype.animate = function() {
+  window.SVGElement.prototype.animate = window.HTMLElement.prototype.animate = function() {
     let done,fail;
     const animation={finished:new Promise((resolve,reject)=>{done=resolve;fail=reject}),
       cancel(){fail(new DOMException('cancel','AbortError'));},done(){done();}};
@@ -201,8 +201,12 @@ async function main() {
   await startDrawing();
   assert.equal(stage.dataset.sourceState,'loading');
   animations.at(-1).done();await tick();
+  assert.equal(stage.dataset.sourceState,'revealing');
+  animations.at(-1).done();await tick();
   assert.equal(stage.dataset.sourceState,'ready');
   await startDrawing();
+  animations.at(-1).done();await tick();
+  assert.equal(stage.dataset.sourceState,'revealing');
   upload('after-animation.png');await tick();
   assert.equal(stage.dataset.sourceState,'loading');
   assert.equal(byId('processing-text').textContent,'Cargando imagen…');

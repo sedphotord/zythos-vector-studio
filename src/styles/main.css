@@ -872,7 +872,7 @@
     z-index: 12;
     display: block;
     padding: 0;
-    background: transparent;
+    background: var(--surface-elevated);
     pointer-events: none;
     font-size: 0.76rem;
     font-weight: 600;
@@ -895,11 +895,16 @@
   #scan-edges, #scan-vectors { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
   #scan-vectors path { fill: none; stroke: #9ee8ff; stroke-width: 1; vector-effect: non-scaling-stroke; }
   .scan-surface[data-drawing="true"] #scan-edges { opacity: 0.15; }
-  .scan-cursor { position: absolute; inset-inline: 0; top: var(--scan-position, 0%); block-size: 1px; background: #61c9ee; }
+  .scan-cursor { position: absolute; inset-inline: 0; top: 0; block-size: 1px; background: #61c9ee; }
   .scan-cursor[hidden] { display: none; }
   .processing-pill:has(.scan-surface:not([hidden])) .processing-spinner { display: none; }
   .processing-summary { margin: 0; color: var(--ink-secondary); font-size: 0.8rem; }
   .processing-summary:empty { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    #scan-edges { transition: opacity 350ms ease-out; }
+    #scan-preview { animation: scan-source-enter 220ms ease-out; }
+    @keyframes scan-source-enter { from {opacity:0;} to {opacity:0.12;} }
+  }
 
   .history-strip { display: grid; gap: 0.5rem; min-inline-size: 0; padding-block: 0.5rem; }
   .history-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
@@ -963,7 +968,7 @@
     display: block;
     padding: 0;
     border-radius: 0;
-    background: transparent;
+    background: var(--surface-elevated);
     color: var(--ink-secondary);
     font-size: 0.95rem;
     text-align: center;

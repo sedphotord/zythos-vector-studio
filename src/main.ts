@@ -820,8 +820,8 @@ function showProcessingProgress(progress: ProcessingProgress): void {
       strip.data.set(pixels);
       ctx.putImageData(strip, 0, y);
     }
-    scanCursor.style.setProperty('--scan-position', `${(y + rows) / height * 100}%`);
-    scanCursor.hidden = y + rows >= height;
+    scanCursor.hidden = false;
+    scanDrawing.revealEdges(scanEdges,(y + rows) / height * 100,scanCursor);
   }
   if (progress.vectorPreview) {
     const {width, height, path} = progress.vectorPreview;
@@ -840,7 +840,9 @@ function resetScanPreview(): void {
   delete comparisonStage.dataset.processingPhase;
   scanVectors.replaceChildren();
   scanEdges.getContext('2d')?.clearRect(0, 0, scanEdges.width, scanEdges.height);
+  scanEdges.style.clipPath='inset(0 0 100% 0)';
   scanCursor.hidden = true;
+  scanCursor.style.top='0%';scanCursor.style.opacity='1';
 }
 
 function beginSourceLoad(message: string): number {
@@ -926,6 +928,9 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null, cached?: 
         processingText.textContent = 'Resultado listo · dibujando contornos…';
         comparisonStage.dataset.processingPhase = 'preview';
         await scanDrawing.finish();
+        if (token !== vectorizeToken) return;
+        comparisonStage.dataset.sourceState = 'revealing';
+        await scanDrawing.fadeOut(processingBadge);
         if (token !== vectorizeToken) return;
       }
       processingBadge.hidden = true;
