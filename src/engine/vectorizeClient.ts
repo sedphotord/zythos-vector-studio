@@ -18,6 +18,7 @@ interface Pending {
   resolve: (r: VectorizationResult | null) => void;
   reject: (e: unknown) => void;
   progress?: (progress: ProcessingProgress) => void;
+  prefetch?: boolean;
 }
 
 let worker: Worker | null = null;
@@ -60,7 +61,8 @@ function getWorker(): Worker | null {
       worker = null;
       const done = current;
       activeId = 0; current = done; busy = done !== null;
-      if (done) void runOnMainThread(done);
+      if(done?.prefetch){done.resolve(null);current=null;busy=false;pump();}
+      else if (done) void runOnMainThread(done);
       else pump();
     };
     return worker;
@@ -94,6 +96,7 @@ function pump(): void {
   queued = null;
   const w = getWorker();
   if (!w) {
+    if (p.prefetch) { p.resolve(null); return; }
     busy = true; current = p;
     void runOnMainThread(p);
     return;
@@ -132,9 +135,12 @@ export function vectorizeInBackground(
   revision: number,
   ai: HTMLCanvasElement | null,
   aiKey: string | null,
-  progress?: (progress: ProcessingProgress) => void
+  progress?: (progress: ProcessingProgress) => void,
+  prefetch = false,
 ): Promise<VectorizationResult | null> {
   return new Promise((resolve, reject) => {
+    if (prefetch && (busy || queued)) { resolve(null); return; }
+    if (!prefetch && current?.prefetch) cancelVectorizationPrefetch();
     if (worker && current && (current.source!==source || current.revision!==revision)) {
       worker.terminate();worker=null;
       current.resolve(null);current=null;busy=false;
@@ -142,7 +148,15 @@ export function vectorizeInBackground(
     } else if (worker && busy) worker.postMessage({cancel:true});
     else if (busy) fallbackVersion++;
     if (queued) queued.resolve(null); // superseded before it ever ran
-    queued = { source, params, revision, ai, aiKey, resolve, reject, progress };
+    queued = { source, params, revision, ai, aiKey, resolve, reject, progress, prefetch };
     pump();
   });
+}
+
+/** Drop speculative work immediately; user requests never queue behind a warm-up. */
+export function cancelVectorizationPrefetch(): void {
+  if (queued?.prefetch) {queued.resolve(null);queued=null;}
+  if (!current?.prefetch) return;
+  worker?.terminate();worker=null;current.resolve(null);current=null;busy=false;
+  activeId=0;sentRevision=-1;sentSource=null;sentAiKey=null;fallbackVersion++;
 }

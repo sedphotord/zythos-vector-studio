@@ -10,7 +10,9 @@ import {
   buildSvgDocument,
   type VectorizationResult,
 } from './engine/vectorizer';
-import { vectorizeInBackground } from './engine/vectorizeClient';
+import { vectorizeInBackground, cancelVectorizationPrefetch } from './engine/vectorizeClient';
+import {StudioCache, type SavedImage, type SavedSettings} from './studioCache';
+import {antiGapVariant} from './resultVariants';
 import { downloadPosition } from './downloadPosition';
 import type { ProcessingProgress } from './engine/cachedVectorizer';
 import { createScanDrawing } from './scanDrawing';
@@ -103,9 +105,11 @@ scanMotionPreference.addEventListener('change', () => {
 });
 const processingSummary = getEl<HTMLParagraphElement>('processing-summary');
 
-const splitControlBar = getEl<HTMLDivElement>('split-control-bar');
-const compareSplitSlider = getEl<HTMLInputElement>('compare-split-slider');
-const compareSplitOutput = getEl<HTMLOutputElement>('compare-split-output');
+const historyTrack = getEl<HTMLDivElement>('image-history');
+const historyNote = getEl<HTMLSpanElement>('history-note');
+const historyStatus = getEl<HTMLParagraphElement>('history-status');
+const historyPrevious = getEl<HTMLButtonElement>('history-previous');
+const historyNext = getEl<HTMLButtonElement>('history-next');
 
 const zoomOutBtn = getEl<HTMLButtonElement>('zoom-out-btn');
 const zoomResetBtn = getEl<HTMLButtonElement>('zoom-reset-btn');
@@ -176,7 +180,7 @@ const defaultSample = SAMPLE_ARTWORKS.find((sample) => sample.id === 'hummingbir
 const defaultPreset = STUDIO_PRESETS.find((preset) => preset.id === defaultSample.recommendedPreset)!;
 
 const state: AppState = {
-  sourceName: 'colibri-prisma',
+  sourceName: defaultSample.name,
   sourceCanvas: generateSampleRaster('hummingbird'),
   sourceRevision: 1,
   isSampleArtwork: true,
@@ -197,6 +201,126 @@ const state: AppState = {
   paletteCustomized: false,
   result: null,
 };
+
+const studioCache = new StudioCache();
+let activeHistoryId: string | null = null;
+let historyImages: SavedImage[] = [];
+let historyRenderToken = 0;
+let warmTimer: ReturnType<typeof setTimeout> | undefined;
+const thumbnailUrls = new Map<string,string>();
+const savedSettings = (): SavedSettings => ({params:{...state.params},aiEnabled:state.aiEnabled,aiMode:state.aiMode});
+const effectiveCacheSettings = (): SavedSettings => {
+  const settings=savedSettings();
+  return resolveTargetAiVariant() || (state.aiEnabled && state.aiMode==='coverage')
+    ? settings : {...settings,aiEnabled:false,aiMode:'off'};
+};
+const sourceCacheId = () => activeHistoryId ?? `session:${state.sourceRevision}`;
+
+function cancelWarmVariants(): void {
+  clearTimeout(warmTimer);warmTimer=undefined;cancelVectorizationPrefetch();
+  historyNote.textContent=studioCache.isPersistent?'Guardado en este navegador':'Temporal en esta pestaña';
+}
+
+function focusHistoryImage(button: HTMLButtonElement | undefined | null): void {
+  if(!button)return;
+  button.focus({preventScroll:true});
+  const item=button.parentElement!;
+  const left=item.offsetLeft,right=left+item.offsetWidth;
+  if(left<historyTrack.scrollLeft)historyTrack.scrollTo({left,behavior:'instant'});
+  else if(right>historyTrack.scrollLeft+historyTrack.clientWidth)historyTrack.scrollTo({left:right-historyTrack.clientWidth,behavior:'instant'});
+}
+
+async function refreshHistory(): Promise<void> {
+  const token=++historyRenderToken,images=await studioCache.list();if(token!==historyRenderToken)return;
+  historyImages=images;
+  const focused=(document.activeElement as HTMLElement|null)?.closest<HTMLElement>('[data-history-id]')?.dataset.historyId;
+  for(const[id,url]of thumbnailUrls)if(!images.some(i=>i.id===id)){URL.revokeObjectURL(url);thumbnailUrls.delete(id);}
+  const fragment=document.createDocumentFragment();
+  for(const[at,image]of images.entries()){
+    const item=document.createElement('div');item.className='history-item';item.setAttribute('role','group');item.setAttribute('aria-roledescription','diapositiva');item.setAttribute('aria-label',`${at+1} de ${images.length}`);
+    const open=document.createElement('button');open.type='button';open.className='history-open';open.dataset.historyId=image.id;
+    open.setAttribute('aria-label',`Abrir ${image.name}`);open.setAttribute('aria-pressed',String(image.id===activeHistoryId));
+    let url=thumbnailUrls.get(image.id);if(!url){url=URL.createObjectURL(image.thumbnail);thumbnailUrls.set(image.id,url);}
+    const thumb=document.createElement('img');thumb.src=url;thumb.alt='';thumb.width=72;thumb.height=56;thumb.loading='lazy';
+    const name=document.createElement('span');name.textContent=image.name;name.title=image.name;open.append(thumb,name);
+    open.addEventListener('click',()=>{
+      const url=new URL(window.location.href);for(const key of ['test','sample','preset'])url.searchParams.delete(key);
+      window.history.replaceState(null,'',url);
+      void loadImageFile(new File([image.source],`${image.name}.png`,{type:'image/png'}),image);
+    });
+    const remove=document.createElement('button');remove.type='button';remove.className='history-remove icon-btn';remove.setAttribute('aria-label',`Eliminar del historial: ${image.name}`);
+    remove.innerHTML='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M4 6h12M8 3.5h4M6 6l.7 10h6.6L14 6M8.5 8.5v5M11.5 8.5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    remove.addEventListener('click',async()=>{
+      const wasActive=activeHistoryId===image.id,revision=state.sourceRevision;
+      cancelWarmVariants();if(wasActive)activeHistoryId=null;
+      try {
+        await studioCache.remove(image.id);await refreshHistory();
+        historyStatus.textContent=`${image.name} eliminada del historial.`;
+        focusHistoryImage(historyTrack.querySelectorAll<HTMLButtonElement>('.history-open')[Math.min(at,historyImages.length-1)]);
+      }catch{
+        if(wasActive && revision===state.sourceRevision && activeHistoryId===null)activeHistoryId=image.id;
+        await refreshHistory();historyStatus.textContent='No se pudo eliminar la imagen. Inténtalo de nuevo.';
+      }
+    });
+    item.append(open,remove);fragment.append(item);
+  }
+  if(!images.length){const empty=document.createElement('p');empty.className='history-empty';empty.textContent='Las imágenes que abras aparecerán aquí.';fragment.append(empty);}
+  const scroll=historyTrack.scrollLeft;historyTrack.replaceChildren(fragment);historyTrack.scrollLeft=scroll;
+  if(focused)focusHistoryImage(Array.from(historyTrack.querySelectorAll<HTMLButtonElement>('[data-history-id]')).find(b=>b.dataset.historyId===focused));
+  historyNote.textContent=studioCache.isPersistent?'Guardado en este navegador':'Temporal en esta pestaña';
+  updateHistoryNavigation();
+}
+
+function updateHistoryNavigation(): void {
+  historyPrevious.disabled=historyTrack.scrollLeft<=1;
+  historyNext.disabled=historyTrack.scrollLeft+historyTrack.clientWidth>=historyTrack.scrollWidth-1;
+  if(document.activeElement===historyPrevious && historyPrevious.disabled && !historyNext.disabled)historyNext.focus({preventScroll:true});
+  else if(document.activeElement===historyNext && historyNext.disabled && !historyPrevious.disabled)historyPrevious.focus({preventScroll:true});
+  else if(historyPrevious.disabled && historyNext.disabled && (document.activeElement===historyPrevious || document.activeElement===historyNext))historyTrack.querySelector<HTMLButtonElement>('.history-open')?.focus({preventScroll:true});
+}
+
+async function rememberActiveSource(token: number): Promise<void> {
+  try {
+    const image=await studioCache.capture(state.sourceCanvas,state.sourceName,state.isSampleArtwork,savedSettings());
+    if(token!==imageLoadToken)return;activeHistoryId=image?.id??null;await refreshHistory();
+  }catch{if(token===imageLoadToken){activeHistoryId=null;historyNote.textContent='No se pudo guardar esta imagen';}}
+}
+
+function saveResultPair(id:string,settings:SavedSettings,result:VectorizationResult): Promise<void> {
+  if(!studioCache.enabled)return Promise.resolve();
+  const alternate={...settings,params:{...settings.params,antiGap:!settings.params.antiGap}};
+  return Promise.all([studioCache.put(id,settings,result),studioCache.put(id,alternate,antiGapVariant(result,alternate.params.antiGap))]).then(()=>{
+    if(!studioCache.isPersistent && id===sourceCacheId())historyNote.textContent='Temporal en esta pestaña';
+  });
+}
+
+function warmBackgroundVariant(id:string,settings:SavedSettings,source:HTMLCanvasElement,revision:number,ai:HTMLCanvasElement|null,aiKey:string|null): void {
+  if(!studioCache.enabled || !activeHistoryId)return;
+  clearTimeout(warmTimer);
+  const token=vectorizeToken;
+  warmTimer=setTimeout(async()=>{
+    const variantList=[{...settings,params:{...settings.params,removeBg:!settings.params.removeBg}}];
+    if(settings.aiEnabled)for(const removeBg of [settings.params.removeBg,!settings.params.removeBg])variantList.push({...settings,aiEnabled:false,aiMode:'off',params:{...settings.params,removeBg}});
+    let ready=false;
+    try {
+      for(const variant of variantList){
+        if(token!==vectorizeToken || id!==sourceCacheId() || revision!==state.sourceRevision || sourceDecodePending)return;
+        if(await studioCache.get(id,variant))continue;
+        if(token!==vectorizeToken || id!==sourceCacheId() || revision!==state.sourceRevision || sourceDecodePending)return;
+        historyNote.textContent='Preparando variantes…';
+        const result=await vectorizeInBackground(source,{...variant.params,coverageRefinement:variant.aiEnabled && variant.aiMode==='coverage'},revision,variant.aiEnabled?ai:null,variant.aiEnabled?aiKey:null,undefined,true);
+        if(!result)return;
+        if(id===sourceCacheId() && revision===state.sourceRevision)await saveResultPair(id,variant,result);
+      }
+      ready=true;
+    }catch{/* Speculative work never replaces a visible result. */}
+    finally {
+      if(token===vectorizeToken && id===sourceCacheId())historyNote.textContent=ready
+        ?`Variantes listas · ${studioCache.isPersistent?'guardadas aquí':'esta pestaña'}`
+        :studioCache.isPersistent?'Guardado en este navegador':'Temporal en esta pestaña';
+    }
+  },500);
+}
 
 // ---------- Slider Sync Helper (modern-web-guidance: slider) ----------
 
@@ -342,10 +466,8 @@ function updateSplitVisuals(percent: number): void {
   const clamped = Math.max(0, Math.min(100, percent));
   state.splitPercent = clamped;
   comparisonStage.style.setProperty('--split-percent', `${clamped}%`);
-  compareSplitSlider.value = String(clamped);
-  const roundedLabel = `${Math.round(clamped)}%`;
-  compareSplitOutput.textContent = roundedLabel;
-  syncSliderValue(compareSplitSlider, `${roundedLabel} de imagen original visible`);
+  const handle=splitDividerLine.querySelector<HTMLElement>('[role="slider"]');
+  handle?.setAttribute('aria-valuenow',String(Math.round(clamped)));
   syncSplitOverlayPosition();
 }
 
@@ -367,7 +489,6 @@ function setViewMode(mode: ViewMode): void {
   const isSideBySide = mode === 'side-by-side';
   singleViewport.hidden = isSideBySide;
   sideBySideViewport.hidden = !isSideBySide;
-  splitControlBar.hidden = mode !== 'compare';
   splitDividerLine.hidden = mode !== 'compare';
   syncScanViewport();
   requestAnimationFrame(syncScanViewport);
@@ -723,6 +844,8 @@ function resetScanPreview(): void {
 }
 
 function beginSourceLoad(message: string): number {
+  cancelWarmVariants();
+  activeHistoryId=null;
   resetScanPreview();
   backgroundOperation = null;
   scanSurface.hidden=true;
@@ -765,28 +888,34 @@ function showSourceError(message: string, decodeFailed = false): void {
  * Vectorizes in a Web Worker so the UI never freezes; the processing badge stays visible
  * until the latest request finishes. Stale or superseded results are ignored.
  */
-function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
+function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null, cached?: VectorizationResult): void {
   const token = ++vectorizeToken;
+  const cacheId=sourceCacheId(),configuration=effectiveCacheSettings(),source=state.sourceCanvas,revision=state.sourceRevision;
+  // An unavailable upscaler produced a deterministic fallback, not a result from that model.
+  if(!cached && !aiCanvas && resolveTargetAiVariant()){configuration.aiEnabled=false;configuration.aiMode='off';}
   resetScanPreview();
   processingSummary.textContent = '';
-  processingBadge.hidden = false;
-  comparisonStage.dataset.sourceState='loading';
-  comparisonStage.setAttribute('aria-busy','true');
-  scanSurface.hidden=false;
+  processingBadge.hidden = !!cached;
+  if(!cached){comparisonStage.dataset.sourceState='loading';comparisonStage.setAttribute('aria-busy','true');}
+  scanSurface.hidden=!!cached;
   syncScanViewport();
   processingText.textContent = backgroundOperation==='remove' ? 'Eliminando fondo…'
     : backgroundOperation==='restore' ? 'Restaurando fondo…' : 'Analizando imagen…';
   const aiKey =
     aiCanvas && state.aiCache ? `${state.aiCache.sourceRevision}:${state.aiCache.variant}` : null;
   const coverageRefinement = state.aiEnabled && state.aiMode === 'coverage';
-  vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey,
-    progress => { if(token===vectorizeToken)showProcessingProgress(progress); })
+  const work=cached?Promise.resolve(cached):vectorizeInBackground(state.sourceCanvas, { ...state.params, coverageRefinement }, state.sourceRevision, aiCanvas, aiKey,
+    progress => { if(token===vectorizeToken)showProcessingProgress(progress); });
+  work
     .then(async (result) => {
       if (!result || token !== vectorizeToken) return;
       state.result = result;
       state.paletteCustomized = false;
       renderSvgAndTelemetry(result);
       renderPaletteList(result);
+      if(!cached)void saveResultPair(cacheId,configuration,result);
+      const record=historyImages.find(i=>i.id===activeHistoryId);
+      if(record){record.settings=savedSettings();record.updatedAt=Date.now();void studioCache.remember(record);}
       if (coverageRefinement) {
         aiSrStatus.classList.toggle('is-active', result.stats.coverageRefined);
         aiSrStatus.textContent = result.stats.coverageRefined
@@ -804,6 +933,7 @@ function finalizeVectorizationPass(aiCanvas: HTMLCanvasElement | null): void {
       comparisonStage.setAttribute('aria-busy', 'false');
       backgroundOperation=null;
       processingSummary.textContent = result.stats.cacheHit ? 'Resultado guardado recuperado.' : 'Imagen procesada.';
+      if(!configuration.aiEnabled || !resolveTargetAiVariant() || aiCanvas)warmBackgroundVariant(cacheId,configuration,source,revision,aiCanvas,aiKey);
     })
     .catch((err) => {
       if (token !== vectorizeToken) return;
@@ -879,15 +1009,27 @@ async function runAiThenVectorize(targetVariant: AiModelVariant): Promise<void> 
 function scheduleVectorization(): void {
   if (sourceDecodePending) return;
   if (rafId !== null) return;
-  processingBadge.hidden = false;
   rafId = window.requestAnimationFrame(() => {
     rafId = null;
     runVectorizationNow();
   });
 }
 
-function runVectorizationNow(): void {
+async function runVectorizationNow(): Promise<void> {
   if (sourceDecodePending) return;
+  cancelWarmVariants();
+  cancelActiveAiRun();
+  if(studioCache.enabled){
+    const token=++vectorizeToken,id=sourceCacheId(),configuration=effectiveCacheSettings();
+    const cached=studioCache.peek(id,configuration)??await studioCache.get(id,configuration);
+    if(token!==vectorizeToken || sourceDecodePending)return;
+    if(cached){
+      cancelActiveAiRun();updateAiIdleStatus();
+      const variant=resolveTargetAiVariant();
+      const ai=variant && state.aiCache?.variant===variant && state.aiCache.sourceRevision===state.sourceRevision?state.aiCache.canvas:null;
+      finalizeVectorizationPass(ai,cached);return;
+    }
+  }
   const targetVariant = resolveTargetAiVariant();
   if (!targetVariant) {
     cancelActiveAiRun();
@@ -912,10 +1054,10 @@ function runVectorizationNow(): void {
 
 // ---------- Image Loading (Samples, File Upload, Drag & Drop, Paste) ----------
 
-function loadSample(sampleId: string): void {
-  beginSourceLoad('Preparando muestra…');
+async function loadSample(sampleId: string): Promise<void> {
+  const loadToken=beginSourceLoad('Preparando muestra…');
   const sampleMeta = SAMPLE_ARTWORKS.find((s) => s.id === sampleId);
-  state.sourceName = sampleId;
+  state.sourceName = sampleMeta?.name ?? sampleId;
   state.sourceCanvas = generateSampleRaster(sampleId);
   state.params.localProcessing = false;
   state.sourceRevision++;
@@ -935,11 +1077,12 @@ function loadSample(sampleId: string): void {
 
   updateZoomVisuals();
   drawSourceCanvases();
+  if(studioCache.enabled){await rememberActiveSource(loadToken);if(loadToken!==imageLoadToken)return;}
   sourceDecodePending = false;
   runVectorizationNow();
 }
 
-async function loadImageFile(file: File): Promise<void> {
+async function loadImageFile(file: File, restored?: SavedImage): Promise<void> {
   if (!file.type.startsWith('image/')) return;
   const loadToken = beginSourceLoad('Cargando imagen…');
   const url = URL.createObjectURL(file);
@@ -968,8 +1111,14 @@ async function loadImageFile(file: File): Promise<void> {
     state.sourceCanvas = canvas;
     state.sourceRevision++;
     state.aiCache = null;
-    state.isSampleArtwork = false;
+    state.isSampleArtwork = restored?.sample??false;
     state.sourceName = file.name.replace(/\.[^.]+$/, '') || 'imagen-vectorizada';
+    if(restored){
+      state.sourceName=restored.name;state.params={...restored.settings.params,localProcessing:false};
+      state.aiEnabled=restored.settings.aiEnabled;
+      state.aiMode=Array.from(paramAiModel.options).some(o=>o.value===restored.settings.aiMode)?restored.settings.aiMode as AiUpscaleMode:'auto';
+      syncAllParameterInputsToDOM();
+    }
     state.zoomScale = 1;
     state.panX = 0;
     state.panY = 0;
@@ -980,6 +1129,11 @@ async function loadImageFile(file: File): Promise<void> {
 
     updateZoomVisuals();
     drawSourceCanvases();
+    if(studioCache.enabled){
+      if(restored){activeHistoryId=restored.id;await studioCache.remember({...restored,updatedAt:Date.now()});await refreshHistory();}
+      else await rememberActiveSource(loadToken);
+      if(loadToken!==imageLoadToken)return;
+    }
     sourceDecodePending = false;
     runVectorizationNow();
   } catch (error) {
@@ -1208,10 +1362,12 @@ function setupStageInteractions(): void {
       updateWireframeScale();
       syncSplitOverlayPosition();
       syncScanViewport();
+      updateHistoryNavigation();
     });
     stageResizeObserver.observe(singleViewport);
     stageResizeObserver.observe(artboardFrame);
     stageResizeObserver.observe(sbsSvgContainer);
+    stageResizeObserver.observe(historyTrack);
   }
 
   // Drag & Drop File Upload
@@ -1316,6 +1472,23 @@ function setupDialogBehavior(): void {
 // ---------- Event Listeners Wiring ----------
 
 function wireEvents(): void {
+  const scrollHistory=(direction:number)=>{
+    const items=Array.from(historyTrack.querySelectorAll<HTMLElement>('.history-item'));
+    const current=items.findIndex(item=>item.offsetLeft>=historyTrack.scrollLeft-1);
+    const next=items[Math.max(0,Math.min(items.length-1,(current<0?items.length-1:current)+direction))];
+    if(next)historyTrack.scrollTo({left:next.offsetLeft,behavior:scanMotionPreference.matches?'instant':'smooth'});
+  };
+  historyPrevious.addEventListener('click',()=>scrollHistory(-1));
+  historyNext.addEventListener('click',()=>scrollHistory(1));
+  let historyScrollTimer:ReturnType<typeof setTimeout>;
+  const settledHistory=()=>{
+    updateHistoryNavigation();
+    const items=Array.from(historyTrack.querySelectorAll<HTMLElement>('.history-item'));
+    const at=items.findIndex(item=>item.offsetLeft>=historyTrack.scrollLeft-1);
+    if(at>=0)historyStatus.textContent=`Imagen ${at+1} de ${items.length}`;
+  };
+  historyTrack.addEventListener('scroll',()=>{updateHistoryNavigation();if(!('onscrollend' in historyTrack)){clearTimeout(historyScrollTimer);historyScrollTimer=setTimeout(settledHistory,120);}});
+  if('onscrollend' in historyTrack)historyTrack.addEventListener('scrollend',settledHistory);
   // Sample selector
   sampleButtonsContainer.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sample]');
@@ -1341,9 +1514,11 @@ function wireEvents(): void {
     });
   }
 
-  // Native accessible Before/After range slider
-  compareSplitSlider.addEventListener('input', () => {
-    updateSplitVisuals(Number(compareSplitSlider.value));
+  splitDividerLine.querySelector('[role="slider"]')?.addEventListener('keydown', (event) => {
+    const e=event as KeyboardEvent;
+    if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      e.preventDefault();updateSplitVisuals(e.key==='Home'?0:e.key==='End'?100:state.splitPercent+(e.key==='ArrowLeft'?-5:5));
+    }
   });
 
   // Zoom controls
@@ -1548,6 +1723,7 @@ function init(): void {
   setupStageInteractions();
   setupDialogBehavior();
   wireEvents();
+  void refreshHistory();
   const query = new URLSearchParams(window.location.search);
   const presetParam = query.get('preset') as PresetId | null;
   if (presetParam && STUDIO_PRESETS.some((p) => p.id === presetParam)) {
@@ -1569,7 +1745,20 @@ function init(): void {
       .catch(() => runVectorizationNow());
     return;
   }
-  runVectorizationNow();
+  if(studioCache.enabled){
+    sourceDecodePending=true;
+    const loadToken=imageLoadToken;
+    void studioCache.list().then(async images=>{
+      if(loadToken!==imageLoadToken)return;
+      if(images[0]){
+        const image=presetParam?{...images[0],settings:{...images[0].settings,params:{...state.params}}}:images[0];
+        await loadImageFile(new File([image.source],`${image.name}.png`,{type:'image/png'}),image);return;
+      }
+      const used=await studioCache.hasHistory();if(loadToken!==imageLoadToken)return;
+      if(!used)await rememberActiveSource(loadToken);
+      if(loadToken===imageLoadToken){sourceDecodePending=false;void runVectorizationNow();}
+    });
+  }else void runVectorizationNow();
 }
 
 init();

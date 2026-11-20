@@ -29,7 +29,7 @@ const built = buildSync({
 });
 const moduleClient = new Module("vector-client");
 moduleClient._compile(built.outputFiles[0].text, "vector-client.cjs");
-const { vectorizeInBackground } = moduleClient.exports;
+const { vectorizeInBackground, cancelVectorizationPrefetch } = moduleClient.exports;
 async function main() {
   const source = createCanvas(64, 64),
     events = [];
@@ -91,6 +91,20 @@ async function main() {
     result: { svgString: "latest" },
   });
   assert.equal((await latest).svgString, "latest");
+  const warming=vectorizeInBackground(source,{},10,null,null,undefined,true);
+  const warmingWorker=workers.at(-1);
+  const urgent=vectorizeInBackground(source,{},10,null,null);
+  assert.equal(await warming,null);
+  assert.equal(warmingWorker.terminated,true,'speculative work delayed an interactive request');
+  const urgentWorker=workers.at(-1),urgentMessage=urgentWorker.messages[0];
+  const before=urgentWorker.messages.length;
+  assert.equal(await vectorizeInBackground(source,{},10,null,null,undefined,true),null);
+  assert.equal(urgentWorker.messages.length,before,'warm-up interrupted foreground work');
+  urgentWorker.receive({id:urgentMessage.id,ok:true,result:{svgString:'urgent'}});assert.equal((await urgent).svgString,'urgent');
+  const dropped=vectorizeInBackground(source,{},10,null,null,undefined,true);cancelVectorizationPrefetch();assert.equal(await dropped,null);
+  const failedWarm=vectorizeInBackground(source,{},10,null,null,undefined,true);
+  const warn=console.warn;console.warn=()=>{};workers.at(-1).onerror({message:'speculative worker failed'});console.warn=warn;
+  assert.equal(await failedWarm,null,'a failed background worker fell back to tracing on the UI thread');
   global.Worker = class {
     constructor() {
       throw new Error("Worker unavailable");
@@ -102,6 +116,7 @@ async function main() {
   const fallbackModule = new Module("fallback-client");
   fallbackModule._compile(built.outputFiles[0].text, "fallback-client.cjs");
   const fallback = fallbackModule.exports.vectorizeInBackground;
+  assert.equal(await fallback(source,{},1,null,null,undefined,true),null,'speculation ran on the UI thread');
   const superseded = fallback(
     source,
     {

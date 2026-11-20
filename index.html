@@ -210,7 +210,7 @@
 
               <!-- Línea Divisoria Interactiva Antes / Después (Tamaño fijo y altura completa sin cortes) -->
               <div id="split-divider-line" class="split-divider-line">
-                <div class="split-handle-pill" title="Arrastra para comparar Antes y Después">
+                <button type="button" class="split-handle-pill" role="slider" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="Arrastra para comparar Antes y Después">
                   <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
                     <path
                       d="M7 6L3 10L7 14M13 6L17 10L13 14"
@@ -220,7 +220,7 @@
                       stroke-linejoin="round"
                     />
                   </svg>
-                </div>
+                </button>
               </div>
 
               <!-- Etiquetas Flotantes de Estado -->
@@ -285,25 +285,23 @@
             </div>
           </div>
 
-          <p id="processing-summary" class="processing-summary" role="status" aria-live="polite"></p>
-          <!-- Control Nativo de Cortina Antes / Después (Accessible Range Slider) -->
-          <div id="split-control-bar" class="split-control-bar">
-            <label for="compare-split-slider" class="split-slider-label">
-              <span>Cortina Antes / Después</span>
-              <output id="compare-split-output" for="compare-split-slider" class="mono-value">
-                50%
-              </output>
-            </label>
-            <input
-              type="range"
-              id="compare-split-slider"
-              class="apple-slider"
-              min="0"
-              max="100"
-              step="0.5"
-              value="50"
-            />
-          </div>
+          <p id="processing-summary" class="processing-summary sr-only" role="status" aria-live="polite"></p>
+          <section class="history-strip" aria-label="Imágenes recientes" aria-roledescription="carrusel">
+            <div class="history-heading">
+              <h2 class="section-title">Imágenes recientes</h2>
+              <span id="history-note">Guardado en este navegador</span>
+              <div class="history-navigation">
+                <button type="button" id="history-previous" class="icon-btn" aria-label="Ver imágenes anteriores" disabled>
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="m12 5-5 5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" id="history-next" class="icon-btn" aria-label="Ver imágenes siguientes" disabled>
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="image-history" class="history-carousel" tabindex="0" role="group" aria-label="Miniaturas de imágenes"></div>
+            <p id="history-status" class="sr-only" role="status" aria-live="polite"></p>
+          </section>
 
 
         </section>

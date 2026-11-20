@@ -52,7 +52,7 @@ async function main() {
   const built = await build({ entryPoints: ['src/main.ts'], bundle: true, write: false,
     platform: 'node', format: 'iife', logLevel: 'silent', plugins: [{ name: 'controlled-worker', setup(builder) {
       builder.onLoad({ filter: /vectorizeClient\.ts$/ }, () => ({ contents:
-        'export function vectorizeInBackground(...args) { return new Promise((resolve, reject) => globalThis.__imageLoadingRequests.push({args,resolve,reject})); }', loader: 'js' }));
+        'export function cancelVectorizationPrefetch() {} export function vectorizeInBackground(...args) { return new Promise((resolve, reject) => globalThis.__imageLoadingRequests.push({args,resolve,reject})); }', loader: 'js' }));
     } }] });
   vm.runInThisContext(built.outputFiles[0].text, { filename: 'image-loading-test.js' });
   const byId = id => window.document.getElementById(id);
@@ -226,6 +226,13 @@ async function main() {
   assert.equal(byId('scan-surface').style.left,'400px');
   assert.equal(byId('scan-surface').style.top,'30px');
   assert.equal(byId('scan-clip').style.clipPath,'inset(30px 0px 70px 400px)');
+  assert.equal(byId('split-control-bar'),null,'the old comparison bar remains');
+  const compareMode=window.document.querySelector('input[name="view-mode"][value="compare"]');
+  compareMode.checked=true;compareMode.dispatchEvent(new window.Event('change'));
+  const handle=byId('split-divider-line').querySelector('[role="slider"]');
+  handle.dispatchEvent(new window.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert.equal(handle.getAttribute('aria-valuenow'),'100');
+  handle.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert.equal(handle.getAttribute('aria-valuenow'),'0');
+  handle.dispatchEvent(new window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert.equal(handle.getAttribute('aria-valuenow'),'5');
   await window.happyDOM.close();
   console.log('Verified loading races, scanner progress, original resolution, removed manual controls and background/cache messages.');
 }

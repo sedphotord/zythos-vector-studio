@@ -1,4 +1,4 @@
-# Zythos: continuidad de perfiles y motores
+# Zythos: continuidad de motores, interfaz e historial
 
 ## Estado vigente — 19 de noviembre de 2026
 
@@ -24,7 +24,7 @@ El nuevo perfil no está seleccionado por defecto. Los controles habituales perm
 - `src/engine/vectorizer.ts` y sus módulos habituales siguen siendo el motor reciente recuperado anteriormente de `5e7be9910e72211a9c490f7179ea5b91c672f42f` (18/11 00:41). No se aplicaron controles de precisión/tolerancia de la auditoría al producto.
 - Canvas, primitivas y pesos sin cambios son compartidos. No se duplicaron pesos ni se entrenaron otros.
 - `cachedVectorizer.ts` usa el selector de perfiles. Worker y respaldo sin worker recorren la misma ruta.
-- La caché conserva hasta cuatro variantes por fuente/IA e incluye el identificador del perfil; dos perfiles con los mismos números no comparten indebidamente resultados. Cambiar fuente/IA invalida; muchas combinaciones pueden expulsar entradas. No persiste al recargar la página.
+- La caché interna del worker conserva hasta cuatro variantes por fuente/IA e incluye el identificador del perfil; la caché local de aplicación descrita arriba añade la persistencia y límites mayores; dos perfiles con los mismos números no comparten indebidamente resultados. Cambiar fuente/IA invalida; muchas combinaciones pueden expulsar entradas. El worker no persiste al recargar; `StudioCache` recupera los resultados ya guardados antes de usarlo.
 - Al calcular con otro motor se liberan los buffers de cuantización del inactivo; sus SVG terminados pueden seguir en la caché común sin conservar dos juegos grandes de memoria de trabajo.
 
 **No hay análisis por logos separados**, selección manual ni recomposición regional. Ambos motores procesan la imagen completa. El modo interno `localProcessing` heredado no constituye una selección por logo en la interfaz.
@@ -57,6 +57,22 @@ npm run build
 - `check-restored-release.cjs`, `check-restored-samples.cjs` y `dev-tests/restored-release/` corresponden a la restauración temporal de toda la aplicación a `5b8ec9f`; no son el contrato actual. No modificar ese manifiesto histórico para que finja coincidir.
 
 Detalles: `dev-tests/profiles/README.md`. El aviso de tamaño de ESRGAN en Vite es conocido y no equivale a fallo de compilación.
+
+## Historial y caché local — última petición
+
+- Se sustituyó la barra inferior de cortina por un carrusel de miniaturas con selección y eliminación. La cortina del visor sigue funcionando y su tirador es un slider accesible por teclado (Inicio/Fin y flechas izquierda/derecha). El mensaje de procesamiento terminado permanece como anuncio accesible, sin ocupar otra barra visible.
+- `src/studioCache.ts`: IndexedDB local, esquema 2 (`images`, `results`, `meta`), sin subir archivos a un servicio. Original normalizado en PNG (mismos límites de entrada), miniatura WebP de hasta 160 px y últimos parámetros/IA por imagen. La identidad se obtiene con SHA-256 del PNG normalizado para deduplicar imágenes iguales.
+- Se recuperan la última imagen y sus ajustes al recargar; seleccionar una miniatura recupera el resultado completo (capas, paleta, nodos y exportación). Los parámetros de prueba de la URL se retiran al elegir otra imagen del historial, para que un reload no vuelva a abrir un fixture eliminado.
+- Límites actuales: 20 imágenes, 128 resultados y 96 MiB en disco. Memoria de resultados: 24 entradas/24 MiB. Se retiran primero datos antiguos y se protege la imagen actual; los resultados consultados actualizan su antigüedad. El navegador también puede borrar almacenamiento local. No presentarlo como un archivo ilimitado ni como una copia de seguridad.
+- Clave de resultados: versión de motor + hash de imagen + configuración geométrica completa + modo de IA efectivo. `localProcessing` se omite porque no existe análisis separado. Cambiar modelo/pesos o algoritmos exige actualizar `RESULT_CACHE_VERSION`; cambiar el esquema exige subir la versión de IndexedDB y mantener la migración. No se tocaron los motores ni sus pesos.
+- `resultVariants.ts` reconstruye Anti-gap desde las mismas capas mediante el exportador correspondiente a cada motor; no vuelve a trazar. Las dos variantes se guardan juntas, sin permitir que la edición de paleta contamine la caché (copias independientes).
+- Después de mostrar un resultado se prepara en segundo plano el fondo alternativo y, si corresponde, las variantes con IA desactivada; cada una incluye los dos estados Anti-gap. Se consulta la caché antes de cargar IA o iniciar un worker. Una configuración nueva necesita su primer cálculo: no se precalculan todas las posiciones posibles de los sliders ni se descargan todos los modelos.
+- `vectorizeClient.ts`: la precarga solo usa el worker cuando está libre. Una acción del usuario la cancela inmediatamente, incluso terminando ese worker. Nunca se manda una precarga al hilo principal, tampoco si el worker falla. Los aciertos de caché no muestran escáner ni repiten su animación.
+- Si falla un modelo de superresolución, el fallback determinista se guarda como IA desactivada; no se hace pasar por un resultado del modelo que falló. Una búsqueda asíncrona de caché cancela primero la IA anterior para que no pueda imponerse a una petición nueva.
+- Eliminar una miniatura borra su original, miniatura y todos sus resultados de disco y memoria. El preview que ya está abierto puede seguir visible; no se vuelve a añadir automáticamente esa entrada. Una marca de inicialización permite distinguir un historial vacío por eliminación de un primer arranque. Las escrituras tardías no resucitan una entrada borrada y un error de eliminación se anuncia como error, no como éxito.
+- Si el navegador rechaza almacenamiento, se conserva la sesión en memoria y la etiqueta indica que es temporal. No se pide permiso persistente extra. No hay sincronización entre dispositivos.
+- Pruebas nuevas: `check-studio-cache.cjs` usa `fake-indexeddb` (solo dependencia de desarrollo) para recarga, blobs intactos, claves, clones, límites, eliminación tardía/fallida, historial vacío y cuota. Compara Anti-gap con un retrazado completo de ambos motores. `check-vectorize-client.cjs` cubre prioridad/cancelación y fallos de precarga. `check-image-loading.cjs` cubre la ausencia de la barra y el tirador por teclado, además de todas las carreras anteriores.
+- Comprobado en Chrome local con archivos reales del repositorio cargados por los enlaces de prueba de la propia app: dos fondos preparados se recuperan como «guardado», el reload recupera imagen y parámetros, y seleccionar/eliminar miniaturas persiste. Esto no equivale a haber habilitado el permiso de archivos de la extensión: el selector automatizado sigue bloqueado, sin cambiar permisos del navegador.
 
 ## Interfaz y escáner — 19 de noviembre
 

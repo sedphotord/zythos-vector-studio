@@ -901,6 +901,24 @@
   .processing-summary { margin: 0; color: var(--ink-secondary); font-size: 0.8rem; }
   .processing-summary:empty { display: none; }
 
+  .history-strip { display: grid; gap: 0.5rem; min-inline-size: 0; padding-block: 0.5rem; }
+  .history-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+  #history-note { color: var(--ink-secondary); font-size: 0.72rem; }
+  .history-navigation { display: flex; gap: 0.25rem; margin-inline-start: auto; }
+  .history-navigation button { display: grid; place-items: center; min-block-size: 32px; }
+  .history-navigation button:disabled { opacity: 0.35; cursor: default; }
+  .history-carousel { position: relative; display: flex; gap: 0.65rem; overflow-x: auto; min-inline-size: 0; padding: 3px 2px 6px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: manipulation; }
+  .history-item { position: relative; flex: 0 0 112px; scroll-snap-align: start; }
+  .history-open { display: grid; justify-items: center; gap: 0.3rem; inline-size: 100%; padding: 6px; border: 1px solid transparent; border-radius: 10px; background: var(--surface-elevated); color: var(--ink-primary); font: inherit; font-size: 0.72rem; cursor: pointer; }
+  .history-open:hover { background: var(--surface-subtle); }
+  .history-open[aria-pressed="true"] { border-color: var(--brand-color); outline: 1px solid var(--brand-color); outline-offset: -2px; font-weight: 600; }
+  .history-open img { display: block; inline-size: 88px; block-size: 56px; object-fit: contain; }
+  .history-open span { max-inline-size: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .history-remove { position: absolute; inset-block-start: 1px; inset-inline-end: 1px; display: grid; place-items: center; inline-size: 30px; block-size: 30px; padding: 0; background: var(--surface-elevated); }
+  .history-empty { color: var(--ink-secondary); font-size: 0.8rem; padding: 1rem 0; }
+  @media (prefers-reduced-motion: no-preference) { .history-carousel { scroll-behavior: smooth; } }
+  @media (pointer: coarse) { .history-remove, .history-navigation button { min-inline-size: 44px; min-block-size: 44px; } }
+
   .processing-spinner {
     appearance: none;
     flex: 0 0 auto;
@@ -1684,7 +1702,7 @@
     .app-shell { grid-template-columns: 192px minmax(0, 1fr); }
     .studio-workspace { grid-template-columns: minmax(0, 1fr) 300px; }
     .stage-column { position: sticky; top: 0.875rem; }
-    .comparison-stage { block-size: max(300px, calc(100dvh - 120px)); }
+    .comparison-stage { block-size: max(300px, calc(100dvh - 200px)); }
     .studio-header { max-block-size: calc(100dvh - 1.75rem); overflow-y: auto; }
     .telemetry-bar { padding: 0; }
     .drop-hint { display: none; }

@@ -1,0 +1,56 @@
+const assert=require('node:assert/strict'),{Module}=require('node:module'),{buildSync}=require('esbuild');
+const {indexedDB,IDBKeyRange,IDBObjectStore}=require('fake-indexeddb');
+const {createCanvas}=require('@napi-rs/canvas');
+global.IDBKeyRange=IDBKeyRange;global.OffscreenCanvas=function(w,h){return createCanvas(w,h)};
+const code=buildSync({stdin:{contents:`export * from './src/studioCache';export * from './src/resultVariants';export {vectorizeProfileSourceCanvas as route} from './src/engine/profileEngine';export {STUDIO_PRESETS} from './src/engine/presets';`,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles[0].text;
+const m=new Module(__filename);m._compile(code,__filename+'.bundle.cjs');
+const {StudioCache,resultCacheKey,antiGapVariant,route,STUDIO_PRESETS}=m.exports;
+const settings={params:{presetId:'logo',...STUDIO_PRESETS[0].params},aiEnabled:false,aiMode:'off'};
+const result={svgString:'<svg/>',layers:[],nodes:[{x:1,y:2,isCorner:true}],wireframePaths:[],stats:{width:32,height:32}};
+let clock=100;
+const image=id=>({id,name:id,source:new Blob(['source:'+id],{type:'image/png'}),thumbnail:new Blob(['thumbnail']),width:32,height:32,sample:false,settings,updatedAt:clock++,bytes:30});
+async function main(){
+ const name='cache-'+Date.now(),cache=new StudioCache({factory:indexedDB,name,maxImages:2,maxResults:3});
+ await cache.remember(image('a'));await cache.put('a',settings,result);
+ const reordered={...settings,params:Object.fromEntries(Object.entries(settings.params).reverse())};
+ assert.equal(resultCacheKey('a',settings),resultCacheKey('a',reordered));
+ assert.equal(resultCacheKey('a',settings),resultCacheKey('a',{...settings,params:{...settings.params,localProcessing:false}}));
+ assert.notEqual(resultCacheKey('a',settings),resultCacheKey('a',{...settings,aiMode:'coverage',aiEnabled:true}));
+ const first=await cache.get('a',settings);assert.equal(first.stats.cacheHit,true);first.nodes[0].x=900;
+ assert.equal((await cache.get('a',settings)).nodes[0].x,1,'palette/node edits poisoned the saved result');
+ await cache.close();
+ const reopened=new StudioCache({factory:indexedDB,name,maxImages:2,maxResults:3});
+ assert.equal((await reopened.get('a',settings)).svgString,'<svg/>');
+ assert.equal(await (await reopened.list())[0].source.text(),'source:a');
+ await reopened.remember(image('b'));await reopened.put('b',settings,result);
+ await reopened.remember(image('c'));assert.deepEqual((await reopened.list()).map(i=>i.id),['c','b']);
+ assert.equal(await reopened.get('a',settings),null,'eviction retained an orphan result');
+ await reopened.remove('b');await reopened.put('b',settings,result);
+ assert.equal(await reopened.get('b',settings),null,'late background work resurrected deleted data');
+ assert.deepEqual((await reopened.list()).map(i=>i.id),['c']);
+ for(let i=0;i<7;i++)await reopened.put('c',{...settings,params:{...settings.params,pathPrecision:i}},result);
+ await reopened.close();
+ const inspect=await new Promise((resolve,reject)=>{const r=indexedDB.open(name);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+ assert.equal(await new Promise(resolve=>{const r=inspect.transaction('results').objectStore('results').count();r.onsuccess=()=>resolve(r.result)}),3);inspect.close();
+ const empty=new StudioCache({factory:indexedDB,name});await empty.remove('c');await empty.close();
+ const emptyAgain=new StudioCache({factory:indexedDB,name});assert.deepEqual(await emptyAgain.list(),[]);assert.equal(await emptyAgain.hasHistory(),true,'deleted history was treated as first launch');await emptyAgain.close();
+ const bounded=new StudioCache({factory:indexedDB,name:name+'-bytes',maxBytes:60});
+ await bounded.remember(image('small-a'));await bounded.remember(image('small-b'));await bounded.remember(image('small-c'));
+ assert.deepEqual((await bounded.list()).map(i=>i.id),['small-c','small-b'],'byte budget was not enforced');await bounded.close();
+ const failure=new StudioCache({factory:indexedDB,name:name+'-quota'});await failure.remember(image('q'));
+ const put=IDBObjectStore.prototype.put;
+ IDBObjectStore.prototype.put=function(...args){if(this.name==='results')throw new DOMException('full','QuotaExceededError');return put.apply(this,args)};
+ await failure.put('q',settings,result);IDBObjectStore.prototype.put=put;
+ assert.equal(failure.isPersistent,false);assert.equal((await failure.get('q',settings)).svgString,'<svg/>');
+ const drop=IDBObjectStore.prototype.delete;IDBObjectStore.prototype.delete=function(){throw new Error('disk write failed')};
+ await assert.rejects(failure.remove('q'),/disk write failed/);IDBObjectStore.prototype.delete=drop;
+ assert.ok((await failure.list()).some(i=>i.id==='q'),'a failed deletion was reported as permanent');await failure.close();
+ const source=createCanvas(64,64),ctx=source.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,64,64);ctx.fillStyle='blue';ctx.fillRect(8,8,48,48);ctx.fillStyle='red';ctx.fillRect(20,20,20,20);
+ for(const preset of ['logo','recent']){
+  const p={...settings.params,presetId:preset,antiGap:true};const original=route(source,p);
+  const variant=antiGapVariant(original,false),expected=route(source,{...p,antiGap:false});
+  assert.equal(variant.svgString,expected.svgString);assert.deepEqual(variant.wireframePaths,original.wireframePaths);assert.deepEqual(variant.nodes,original.nodes);
+ }
+ console.log('Verified persistent images/results across reload, key isolation, cloned results, deletion races, bounded eviction, quota fallback and exact anti-gap geometry reuse in both engines.');
+}
+main().catch(e=>{console.error(e);process.exitCode=1});
