@@ -9,7 +9,7 @@ Petición del usuario: conservar la versión actual en un perfil aparte y devolv
 - Ambos procesan la imagen completa. No hay selección manual, detección por logos ni recomposición regional.
 - El escáner, las cargas y la caché son compartidos. La clave incluye el perfil original, por lo que «Ilustración Pro» y «Versión reciente» no reutilizan indebidamente el SVG del otro aunque sus valores iniciales coincidan.
 
-La selección no promete mejora universal. Cada motor conserva sus diferencias, incluidas las del tratamiento de blancos interiores y detalles al quitar fondo. No se mezclan silenciosamente sus algoritmos para igualar resultados.
+La selección no promete mejora universal. El 20/11 el usuario autorizó una calibración acotada del clásico: blancos interiores y detalles en ilustraciones cromáticas sin fondo, y limpieza de JPEG neutros pequeños en Logo Nítido. Se documenta en `CONTINUIDAD_IA.md`; no se sustituyó el clásico por el reciente. Los tonos del símbolo de Cursor todavía quedan más simplificados que en Vectorizer.AI.
 
 Los hashes de los helpers y pesos compartidos también se comprueban. Si una mejora futura necesita cambiarlos solo para el motor reciente, primero separar la dependencia clásica; no actualizar ese hash para ocultar que cambió el motor preservado.
 
@@ -17,7 +17,7 @@ Los hashes de los helpers y pesos compartidos también se comprueban. Si una mej
 
 `src/engine/profileEngine.ts` es el punto de selección del motor que usa `cachedVectorizer.ts`, tanto en el worker como en el respaldo sin worker. El perfil `recent` se traduce internamente a `illustration` al llamar al motor reciente, conservando sus condiciones específicas. Los cinco identificadores anteriores van al motor clásico.
 
-`src/engine/classic/` conserva cinco módulos de `5b8ec9f`. Se adaptaron imports a los módulos comunes, notificaciones en las etapas reales y liberación de buffers inactivos. `provenance.json` registra los hashes de origen; la prueba los reproduce retirando únicamente esas adaptaciones. No se duplicaron pesos ni se entrenaron otros. Las utilidades de canvas, primitivas y pesos son compartidas y no cambiaron en esta tarea.
+`src/engine/classic/` conserva la base de cinco módulos de `5b8ec9f`. Se adaptaron imports, progreso y liberación de buffers. `provenance.json` mantiene los hashes de origen y fija por separado la calibración autorizada de `vectorizer.ts`; los cuatro módulos restantes conservan la comprobación histórica. `compactMark.ts` solo se usa por el clásico bajo condiciones explícitas de imagen y parámetros. Canvas, primitivas y pesos compartidos no cambiaron; no hubo entrenamiento.
 
 El módulo `src/engine/vectorizer.ts` sigue siendo el motor reciente. Sus consumidores de desarrollo directos no pasan automáticamente al clásico; la aplicación entra por `profileEngine.ts`. Mantener esta distinción al evaluar versiones.
 
@@ -34,7 +34,7 @@ node dev-tests/check-benchmark.cjs dev-tests/profiles/classic-structure.json
 npm run build
 ```
 
-- Identidad del clásico con la revisión histórica, salvo imports/eventos.
+- Identidad de los módulos históricos y hash explícito de la calibración autorizada; siete SVG completos no afectados idénticos a `d12742c`.
 - Los cinco perfiles producen el mismo SVG que una llamada directa al motor clásico con esos parámetros.
 - Versión reciente produce el mismo SVG que el motor reciente con Ilustración Pro; se comprueba una entrada que diferencia los motores para evitar una prueba vacía.
 - Cambiar entre motores y estados de fondo mantiene cachés independientes.

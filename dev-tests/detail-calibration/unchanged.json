@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "d12742c30b33ce5372d64771741af66d42bf574c",
+  "cases": [
+    {
+      "sample": "hummingbird",
+      "preset": "illustration",
+      "removeBg": false,
+      "sha256": "c12c072546cf8ce04213c9f2a43c14393cdbf5051340efe8f80b7b12e0efb3dd"
+    },
+    {
+      "sample": "cupertino",
+      "preset": "logo",
+      "removeBg": false,
+      "sha256": "c85f34ca48c92eb66580d6bfe01866115f24b06e968a1b2dd670c9a0c41e3026"
+    },
+    {
+      "sample": "cupertino",
+      "preset": "logo",
+      "removeBg": true,
+      "sha256": "87688c1667662ed1e2177290a11f887e35a436d595d01e20b53d32dbf795a475"
+    },
+    {
+      "sample": "botanical",
+      "preset": "logo",
+      "removeBg": false,
+      "sha256": "5ff2b14944eee02213277c28992f7386b4478fc02bbbad1143e291fbbe42e216"
+    },
+    {
+      "sample": "botanical",
+      "preset": "logo",
+      "removeBg": true,
+      "sha256": "a3b66bbc5f8acd3faac738d697d76fa5d059e0641019c2f7f13918c035cb0bca"
+    },
+    {
+      "sample": "badge",
+      "preset": "logo",
+      "removeBg": false,
+      "sha256": "b6e4e3b93fb9a8e46510c75cf58aad0c19ec6856ecc4fc8ef27f83b921c9ceed"
+    },
+    {
+      "sample": "badge",
+      "preset": "logo",
+      "removeBg": true,
+      "sha256": "796a0e84dd043c502244c0e604d8426ef5d2b8fead53ca31e38108e5a8384ef6"
+    }
+  ]
+}

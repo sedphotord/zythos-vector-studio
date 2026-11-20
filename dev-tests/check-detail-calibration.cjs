@@ -1,0 +1,85 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const {Module}=require('node:module'),{buildSync}=require('esbuild');
+const {createCanvas,loadImage}=require('@napi-rs/canvas');
+const {Resvg}=require('@resvg/resvg-js');
+global.OffscreenCanvas=function(w,h){return createCanvas(w,h)};
+global.document={createElement:()=>createCanvas(1,1)};
+const m=new Module(__filename);
+m._compile(buildSync({stdin:{contents:`
+ export {vectorizeProfileSourceCanvas as run} from './src/engine/profileEngine';
+ export {STUDIO_PRESETS,generateSampleRaster} from './src/engine/presets';
+ export {isCompactNeutralMark,cleanCompactMarkLabels,fitCompactPolygon} from './src/engine/compactMark';
+`,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles[0].text,__filename+'.bundle.cjs');
+const {run,STUDIO_PRESETS,generateSampleRaster,isCompactNeutralMark,cleanCompactMarkLabels,fitCompactPolygon}=m.exports;
+const settings=id=>({presetId:id,...STUDIO_PRESETS.find(p=>p.id===id).params});
+const render=(r,width)=>new Resvg(r.svgString,{fitTo:{mode:'width',value:width}}).render().pixels;
+async function main(){
+ const baseline=JSON.parse(fs.readFileSync('dev-tests/detail-calibration/unchanged.json'));
+ for(const c of baseline.cases){
+  const r=run(generateSampleRaster(c.sample),{...settings(c.preset),removeBg:c.removeBg});
+  assert.equal(crypto.createHash('sha256').update(r.svgString).digest('hex'),c.sha256,
+   c.sample+' / background '+c.removeBg+' changed outside the intended correction');
+ }
+ console.log('Seven unaffected full-image sample/background results remain byte-identical to '+baseline.sourceCommit.slice(0,7)+'.');
+ const bird=generateSampleRaster('hummingbird');
+ for(const size of [256,512,768,960]){
+  const source=createCanvas(size,size);source.getContext('2d').drawImage(bird,0,0,size,size);
+  const r=run(source,{...settings('illustration'),removeBg:true}),pixels=render(r,512);
+  const rgba=(x,y)=>[...pixels.slice((y*512+x)*4,(y*512+x)*4+4)];
+  assert.equal(rgba(0,0)[3],0,'exterior was retained');
+  for(const [x,y]of [[375,144],[322,155]]){
+   const p=rgba(x,y);assert.ok(Math.max(...p.slice(0,3))<70 && p[3]===255,'lost beak/pupil at '+size);
+  }
+  const eye=rgba(312,155);assert.ok(Math.min(...eye.slice(0,3))>240 && eye[3]===255,'lost enclosed white at '+size);
+ }
+ console.log('Classic illustration keeps beak, pupil and opaque white eye ring at 256, 512, 768 and 960 px.');
+ const image=await loadImage('dev-tests/detail-calibration/cursor-source.jpg');
+ const source=createCanvas(image.width,image.height);source.getContext('2d').drawImage(image,0,0);
+ assert.equal(isCompactNeutralMark(source),true);
+ const snapshot=new Uint8ClampedArray(source.getContext('2d').getImageData(0,0,image.width,image.height).data);
+ const params=settings('logo'),r=run(source,params,101),pixels=render(r,image.width);
+ assert.ok(r.stats.totalNodes<=230,'compact lettering regained noisy nodes');
+ assert.ok(r.stats.totalPaths<=14,'compression chips regained separate paths');
+ for(const[x,y]of [[102,84],[139,87],[157,84]])assert.equal(pixels[(y*image.width+x)*4+3],0,'closed a letter counter');
+ const detail=run(source,{...params,pathPrecision:10},101);
+ const roundtrip=run(source,params,101);
+ assert.equal(roundtrip.svgString,r.svgString,'precision switch reused the wrong quantized calibration');
+ assert.notEqual(detail.svgString,r.svgString,'detail precision was ignored');
+ assert.deepEqual(source.getContext('2d').getImageData(0,0,image.width,image.height).data,snapshot,'changed source pixels');
+ assert.equal(isCompactNeutralMark(bird),false,'illustrations entered neutral cleanup');
+ const colored=createCanvas(image.width,image.height);colored.getContext('2d').drawImage(source,0,0);
+ colored.getContext('2d').fillStyle='#f00';colored.getContext('2d').fillRect(80,80,4,4);
+ assert.equal(isCompactNeutralMark(colored),false,'colored detail entered neutral cleanup');
+ const transparent=createCanvas(image.width,image.height);transparent.getContext('2d').drawImage(source,0,0);
+ transparent.getContext('2d').clearRect(0,0,1,1);assert.equal(isCompactNeutralMark(transparent),false);
+ // Minority JPEG chips are removed; separate dots, meaningful counters and genuinely mixed fills survive.
+ const w=40,h=20,labels=new Int32Array(w*h).fill(-1);
+ const rect=(x,y,width,height,ink)=>{for(let yy=y;yy<y+height;yy++)for(let xx=x;xx<x+width;xx++)labels[yy*w+xx]=ink;};
+ rect(2,2,12,14,0);labels[4*w+4]=1;labels[8*w+8]=-1;rect(7,10,3,3,-1);
+ rect(17,3,2,2,1);rect(23,2,6,14,0);rect(29,2,6,14,1);
+ cleanCompactMarkLabels(labels,w,h,2,1);
+ assert.equal(labels[4*w+4],0);assert.equal(labels[8*w+8],0);assert.equal(labels[11*w+8],-1);
+ assert.equal(labels[3*w+17],1);assert.equal(labels[5*w+25],0);assert.equal(labels[5*w+31],1);
+ const hex=Array.from({length:6},(_,i)=>({x:20+18*Math.cos(i*Math.PI/3),y:22+18*Math.sin(i*Math.PI/3)}));
+ const polygon=hex.flatMap((a,i)=>Array.from({length:48},(_,j)=>{const b=hex[(i+1)%6],t=j/48;
+  return {x:(a.x+(b.x-a.x)*t+Math.sin(j)*0.08)*6,y:(a.y+(b.y-a.y)*t+Math.cos(j)*0.08)*6};}));
+ assert.equal(fitCompactPolygon(polygon,6)?.segments.length,6,'missed supported straight sides');
+ const circle=Array.from({length:240},(_,i)=>({x:(20+10*Math.cos(i*Math.PI/120))*6,y:(20+10*Math.sin(i*Math.PI/120))*6}));
+ assert.equal(fitCompactPolygon(circle,6),null,'polygon fitting flattened a genuine curve');
+ // An independent JPEG composition exercises the gate without a brand-specific template.
+ const mark=createCanvas(240,180),ctx=mark.getContext('2d');ctx.fillStyle='#efeeea';ctx.fillRect(0,0,240,180);
+ ctx.fillStyle='#545454';ctx.beginPath();hex.forEach((p,i)=>{const x=p.x+15,y=p.y+68;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();
+ ctx.fillStyle='#111111';ctx.beginPath();ctx.arc(90,90,16,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#efeeea';ctx.beginPath();ctx.arc(90,90,9,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#111111';ctx.fillRect(130,74,9,32);ctx.beginPath();ctx.moveTo(156,74);ctx.lineTo(184,90);ctx.lineTo(156,106);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.arc(210,90,1.8,0,Math.PI*2);ctx.fill();
+ for(const quality of [70,90]){
+  const im=await loadImage(mark.toBuffer('image/jpeg',quality)),jpeg=createCanvas(240,180);jpeg.getContext('2d').drawImage(im,0,0);
+  assert.equal(isCompactNeutralMark(jpeg),true,'missed independent neutral JPEG');
+  const rgba=render(run(jpeg,params),240);
+  assert.equal(rgba[(90*240+90)*4+3],0,'neutral JPEG closed its real counter');
+  for(const[x,y]of [[90,76],[134,90],[165,90],[210,90]])assert.ok(rgba[(y*240+x)*4+3]>220,'neutral JPEG erased its ring, stroke or dot');
+ }
+ console.log(`Cursor: ${r.stats.totalNodes} nodes / ${r.stats.totalPaths} paths (previous: 383 / 25); counters, settings invalidation, dots and mixed fills preserved.`);
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

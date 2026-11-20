@@ -1,5 +1,6 @@
 import type { VectorizerParams } from '../presets';
 import type { ProcessingProgress } from '../cachedVectorizer';
+import { isCompactNeutralMark, cleanCompactMarkLabels, fitCompactPolygon } from '../compactMark';
 import { traceSharedNeutralRegions } from './sharedRegions';
 import {
   fitCappedArch,
@@ -362,7 +363,8 @@ function detectAndRemoveBackground(
   rgba: Uint8ClampedArray,
   w: number,
   h: number,
-  transparentMask: Uint8Array
+  transparentMask: Uint8Array,
+  preserveInteriorFills = false
 ): BackgroundInfo | null {
   // Restored / flat artwork repeats few RGB values: memoize the OKLab conversion
   const labCache = new Map<number, OklabColor>();
@@ -490,6 +492,10 @@ function detectAndRemoveBackground(
     }
   }
 
+  if (preserveInteriorFills && hasChromaticLayers) {
+    // In illustrations, enclosed whites are paint; only the exterior flood is background.
+    return { lab: bgLab, rgb: [bgR, bgG, bgB], hasChromaticLayers };
+  }
   if (!hasChromaticLayers) {
     // In achromatic/monochrome artwork on a solid background, any enclosed counter (O, R, A, e, B)
     // matching the background color is background space.
@@ -1584,12 +1590,15 @@ function quantizeColors(
     if (isAchromaticWithBg && bgLab && oklabDistSq(lab, bgLab) <= 0.32 * 0.32) {
       continue;
     }
-    if (bgLab && oklabDistSq(lab, bgLab) <= 0.055 * 0.055) {
-      continue;
-    }
-
     const x = p % w;
     const y = (p - x) / w;
+    if (bgLab && oklabDistSq(lab, bgLab) <= 0.055 * 0.055) {
+      const hasFlatInterior = params.presetId === 'illustration' && bgInfo?.hasChromaticLayers && a >= 230 &&
+        x > 0 && x + 1 < w && y > 0 && y + 1 < h &&
+        [p - 1, p + 1, p - w, p + w].every(n => !transparentMask[n] &&
+          Math.abs(rgba[n * 4] - r) + Math.abs(rgba[n * 4 + 1] - g) + Math.abs(rgba[n * 4 + 2] - b) <= 6);
+      if (!hasFlatInterior) continue;
+    }
     if (a >= 230 && x > 1 && x < w - 2 && y > 1 && y < h - 2) {
       const iL = (p - 1) * 4;
       const iR = (p + 1) * 4;
@@ -3484,6 +3493,8 @@ interface PreparedCircleCandidate {
 }
 
 interface QuantizedStageCache {
+  compactNeutralMark: boolean;
+  compactMarkEnabled: boolean;
   presetId: VectorizerParams['presetId'];
   sourceCanvas: AnyCanvas;
   sourceRevision: number;
@@ -3530,14 +3541,15 @@ function labelsFromRestoration(
   restoredLabels: Int32Array,
   restoredPalette: [number, number, number][],
   transparentMask: Uint8Array,
-  bgInfo: BackgroundInfo | null
+  bgInfo: BackgroundInfo | null,
+  preserveInteriorFills = false
 ): QuantizedResult {
   const total = restoredLabels.length;
   const labels = new Int32Array(total);
   const used = new Int32Array(restoredPalette.length);
   // Palette entries matching the removed background become transparent (enclosed counters too)
   const isBg = restoredPalette.map(
-    ([r, g, b]) => bgInfo !== null && oklabDistSq(rgbToOklab(r, g, b), bgInfo.lab) <= 0.03 * 0.03
+    ([r, g, b]) => !preserveInteriorFills && bgInfo !== null && oklabDistSq(rgbToOklab(r, g, b), bgInfo.lab) <= 0.03 * 0.03
   );
   for (let i = 0; i < total; i++) {
     const raw = restoredLabels[i];
@@ -3575,6 +3587,7 @@ function canReuseQuantizedStage(
     cache.origH === origH &&
     cache.aiUpscaledCanvas === aiUpscaledCanvas &&
     cache.colorCount === params.colorCount &&
+    cache.compactMarkEnabled === (params.curveSmoothing >= 60 && params.pathPrecision <= 8 && params.simplifyContours !== false) &&
     cache.minArea === params.minArea &&
     cache.preBlur === params.preBlur &&
     cache.removeBg === params.removeBg &&
@@ -3621,6 +3634,9 @@ export function vectorizeSourceCanvas(
     onProgress?.({phase:'palette'});
     const refined = !aiUpscaledCanvas && params.coverageRefinement === true && params.preBlur === 0
       ? refineSmallNeutralMark(sourceCanvas) : null;
+    const compactMarkEnabled = params.curveSmoothing >= 60 && params.pathPrecision <= 8 && params.simplifyContours !== false;
+    const compactNeutralMark = params.presetId === 'logo' && params.colorCount === 0 &&
+      params.preBlur === 0 && compactMarkEnabled && !aiUpscaledCanvas && isCompactNeutralMark(sourceCanvas);
     const restored =
       !aiUpscaledCanvas && canRestoreArtwork(origW, origH) && !(origW === 512 && origH === 512)
         ? restoreLowResArtwork(refined ?? sourceCanvas, {
@@ -3674,7 +3690,8 @@ export function vectorizeSourceCanvas(
     const effectiveMinArea = aiUpscaledCanvas
       ? Math.max(params.minArea, Math.round(params.minArea * 1.25))
       : restored
-        ? Math.max(params.minArea, Math.round(params.minArea * restored.scale * 0.75))
+        ? Math.max(params.minArea, Math.round(params.minArea * restored.scale *
+            (compactNeutralMark ? restored.scale * 0.35 : 0.75)))
         : params.minArea;
 
     const totalPixels = procW * procH;
@@ -3686,7 +3703,7 @@ export function vectorizeSourceCanvas(
     let bgInfo: BackgroundInfo | null = null;
     if (params.removeBg) {
       onProgress?.({phase:'background'});
-      bgInfo = detectAndRemoveBackground(smoothed, procW, procH, transparentMask);
+      bgInfo = detectAndRemoveBackground(smoothed, procW, procH, transparentMask, params.presetId === 'illustration');
     }
 
     // Stage 2: OKLab Quantization + Edge De-Aliasing + Sandwiched Ribbon Pruning + Despeckle
@@ -3695,7 +3712,8 @@ export function vectorizeSourceCanvas(
       restored !== null && restored.canvas.width === procW && restored.canvas.height === procH;
     onProgress?.({phase:'palette'});
     const { labels, palette } = usesRestoredLabels
-      ? labelsFromRestoration(restored.labels, restored.palette, transparentMask, bgInfo)
+      ? labelsFromRestoration(restored.labels, restored.palette, transparentMask, bgInfo,
+          params.presetId === 'illustration' && bgInfo?.hasChromaticLayers === true)
       : quantizeColors(smoothed, procW, procH, transparentMask, params, bgInfo);
     // A palette swatch can be a real color in one logo and an edge blend in another.
     // Resolve those cases locally and recover coverage from the original working samples.
@@ -3705,6 +3723,7 @@ export function vectorizeSourceCanvas(
       pruneThinSandwichedComponents(labels, edgePixels, procW, procH, effectiveMinArea, palette, bgInfo);
     }
     despeckleLabels(labels, procW, procH, effectiveMinArea, palette);
+    if (compactNeutralMark && bgInfo) cleanCompactMarkLabels(labels,procW,procH,palette.length,procW/origW);
     // Automatic monochrome logo palettes can contain two nearby blacks from
     // compression ringing. Treat them as one ink on a detected white background.
     if (params.presetId === 'logo' && params.colorCount === 0 && bgInfo &&
@@ -3822,6 +3841,8 @@ export function vectorizeSourceCanvas(
       monochromeMode: params.monochromeMode,
       coverageRefinement: params.coverageRefinement === true,
       coverageRefined: refined !== null && restored !== null,
+      compactNeutralMark,
+      compactMarkEnabled,
       procW,
       procH,
       scaleX,
@@ -4125,21 +4146,25 @@ export function vectorizeSourceCanvas(
         const loopPasses =
           item.points.length < 180 ? Math.min(1, baseSmoothPasses) : baseSmoothPasses;
         const polygon = params.curveSmoothing <= 0 ? null
-          : item.isSolidPanel ? fitStraightPanel(item.points)
+          : (stage.compactNeutralMark ? fitCompactPolygon(item.points,procW/origW) : null) ?? (
+          item.isSolidPanel ? fitStraightPanel(item.points)
           : item.isFlatInkCutout && params.pathPrecision <= 8 ? fitStraightCutout(item.points)
           : !item.isHole && params.simplifyContours !== false && params.pathPrecision <= 8
             ? fitStraightCutout(item.points, true)
-          : null;
+          : null);
         const simplify = params.simplifyContours !== false && params.curveSmoothing >= 60 &&
           procW * procH >= 1_000_000 && params.pathPrecision <= 8;
         const cleanLetterEdges = params.simplifyContours !== false && params.presetId === 'logo' &&
           params.curveSmoothing >= 60 && params.pathPrecision <= 8 &&
-          (stage.coverageRefined || Math.min(origW, origH) >= 200);
-        const letterFitScale = cleanLetterEdges && !stage.coverageRefined
-          ? Math.max(1, Math.min(1.8, procW / origW * 0.9)) : 1;
+          (stage.coverageRefined || stage.compactNeutralMark || Math.min(origW, origH) >= 200);
+        const letterFitScale = stage.compactNeutralMark
+          ? Math.max(1, procW / origW * 0.28)
+          : cleanLetterEdges && !stage.coverageRefined
+            ? Math.max(1, Math.min(1.8, procW / origW * 0.9)) : 1;
         const traced = polygon ?? fitTracedLoop(item.points, {
           tolerance: bezierTolerance * letterFitScale,
-          lineTolerance: lineTolerance * letterFitScale,
+          lineTolerance: stage.compactNeutralMark ? Math.min(lineTolerance * letterFitScale,procW/origW*0.18)
+            : lineTolerance * letterFitScale,
           cornerAngleDeg: params.cornerAngle,
           smoothPasses: loopPasses,
           polygonMode: params.curveSmoothing <= 0,
@@ -4154,7 +4179,8 @@ export function vectorizeSourceCanvas(
         // Partial elliptic arcs: stretches following the contour's dominant ellipse (an
         // oval whose edge a letter touches) become exact arcs; the rest stays as traced.
         const compact = cleanLetterEdges && !polygon
-          ? simplifyFittedSegments(traced, item.points, stage.coverageRefined ? 0.42 : 0.32, true)
+          ? simplifyFittedSegments(traced, item.points,
+              stage.compactNeutralMark ? procW / origW * 0.18 : stage.coverageRefined ? 0.42 : 0.32, true)
           : traced;
         const arced =
           params.curveSmoothing > 0 && !arch && !polygon ? applyEllipticArcs(compact, item.points, traceNoiseScale) : null;

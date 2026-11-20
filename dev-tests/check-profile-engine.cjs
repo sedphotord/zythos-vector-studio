@@ -5,8 +5,8 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
 global.OffscreenCanvas=function(w,h){return createCanvas(w,h)};
 global.document={createElement:()=>createCanvas(1,1)};
 
-// The previous engine may only differ from its source snapshot in import paths
-// and progress notifications. Protect this boundary against accidental mixing.
+// Preserve the source hashes and explicitly pin the user-authorized calibration
+// separately. Other historical modules and shared weights must stay identical.
 const provenance=require('../src/engine/classic/provenance.json');
 for(const[name,expected]of Object.entries(provenance.sharedFiles)){
  const source=fs.readFileSync(path.join('src/engine',name),'utf8').replace(/\r\n/g,'\n');
@@ -20,7 +20,8 @@ for(const[name,expected]of Object.entries(provenance.files)){
   .replace('\n/** Release large working buffers when another engine is selected. */\nexport function releaseQuantizedStage(): void {\n  cachedQuantizedStage = null;\n}\n','')
   .replace("    onProgress?.({phase:'fitting',vectorPreview:{width:origW,height:origH,path:pathData}});\n",'')
   .replace(/^[ \t]*onProgress\?\.\(\{phase:'(?:palette|background|contours|fitting)'\}\);\n/gm,'');
- assert.equal(crypto.createHash('sha256').update(source).digest('hex'),expected,'Classic engine changed outside its documented adapters: '+name);
+ assert.equal(crypto.createHash('sha256').update(source).digest('hex'),provenance.calibrations?.[name]?.sha256 ?? expected,
+  'Classic engine changed outside its documented calibration/adapters: '+name);
 }
 const code=buildSync({stdin:{contents:`
  export {vectorizeProfileSourceCanvas as route} from './src/engine/profileEngine';
@@ -51,7 +52,13 @@ async function main(){
  assert.deepEqual(previews,actual.wireframePaths,'live trace preview did not match the actual fitted result');
  assert.equal(actual.stats.engineVersion,'recent');
  assert.equal(actual.svgString,expected.svgString,'recent profile did not preserve the current illustration engine');
- assert.notEqual(actual.svgString,classic(bird,{...settings,presetId:'illustration'}).svgString,'recent test did not distinguish the two engines');
+ // The bird's targeted background correction now legitimately agrees. Neutral
+ // counters retain their historical difference and still prove engine isolation.
+ const ring=createCanvas(64,64),ctx=ring.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,64,64);
+ ctx.fillStyle='#151515';ctx.beginPath();ctx.arc(32,32,24,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='white';ctx.beginPath();ctx.arc(32,32,12,0,Math.PI*2);ctx.fill();
+ assert.notEqual(route(ring,settings).svgString,classic(ring,{...settings,presetId:'illustration'}).svgString,
+  'neutral counter fixture did not distinguish the two engines');
  const pipeline=createCachedVectorizer(),oldParams={presetId:'logo',...standard[0].params},newParams={presetId:'recent',...recentPreset.params};
  const old=await pipeline(source,oldParams,1),next=await pipeline(source,newParams,1);
  assert.equal(old.stats.engineVersion,'classic');assert.equal(next.stats.engineVersion,'recent');
@@ -61,6 +68,6 @@ async function main(){
  assert.notEqual(cachedNew.stats.engineVersion,cachedOld.stats.engineVersion,'profile switch reused the other engine result');
  const without=await pipeline(source,{...newParams,removeBg:true},1),withAgain=await pipeline(source,newParams,1);
  assert.equal(without.stats.engineVersion,'recent');assert.equal(withAgain.stats.cacheHit,true);
- console.log('Verified classic snapshot identity, all five previous profiles, recent profile parity and isolated profile/background caches.');
+ console.log('Verified classic provenance and pinned calibration, all five profiles, recent profile parity and isolated profile/background caches.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

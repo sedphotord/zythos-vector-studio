@@ -1,6 +1,17 @@
 # Zythos: continuidad de motores, interfaz e historial
 
-## Estado vigente — 19 de noviembre de 2026
+## Calibración autorizada — 20 de noviembre de 2026
+
+El usuario reportó pérdida de pico y ojos en Colibrí Prisma al quitar fondo, y ruido/nodos excesivos en `descarga.jpg` (Cursor, 188 × 177). Se autorizó corregir estos tipos de casos conservando los otros resultados. **El clásico ya no es una copia exacta sin correcciones:** conserva su base `5b8ec9f` y una calibración explícita en `vectorizer.ts`; `provenance.json` mantiene los hashes históricos y registra el hash normalizado de la calibración por separado. Tracer, restauración, primitivas compartidas y pesos siguen intactos. No se trasladó todo el motor reciente ni se entrenó un modelo.
+
+- Ilustración Pro con fondo eliminado y capas cromáticas: solo se elimina el exterior conectado. Se conservan blancos interiores y colores claros con interior sólido en la paleta, evitando que desaparezcan la pupila y el pico. Los logos neutros conservan el tratamiento de sus contraformas. Sin eliminar fondo, el colibrí da exactamente el SVG previo.
+- Logo Nítido: `compactMark.ts` detecta marcas neutras pequeñas (160–400 px), opacas, dispersas y con borde uniforme a partir de sus píxeles, sin nombres de archivo ni plantillas de marcas. Solo actúa con colores automáticos, preblur 0, suavizado ≥60, precisión ≤8, simplificación habilitada y sin canvas de IA externo. Quita chips minoritarios de componentes con ≥90% de una tinta; preserva puntos separados y componentes realmente mixtos. Los pinholes eliminados deben ser interiores, menores de 4 píxeles de fuente y del 1% del componente que los rodea. El ajuste de rectas/polígonos usa coordenadas de fuente, con el detector existente que rechaza curvatura coherente. Las curvas siguen siendo Bézier.
+- Cursor en Logo Nítido: 383 → 133 nodos; 25 → 11 trazos. Símbolo exterior y recorte más rectos; huecos de R/O retenidos. **No afirmar paridad con Vectorizer:** sus caras grises están mejor diferenciadas que la paleta plana actual. Se probaron y descartaron cambios de recuperación de grises que introducían manchas. La restauración histórica permanece intacta.
+- `RESULT_CACHE_VERSION` cambia a `engines-classic-detail-calibration-2026-11-20`; se recalculan SVG antiguos, sin borrar originales ni historial. La caché del worker invalida también al cruzar los límites de precisión/suavizado/simplificación que activan la calibración.
+- `check-detail-calibration.cjs` entra por el selector real de perfiles: pico/pupila/anillo blanco a 256/512/768/960 px, Cursor real, contraformas, fuente intacta, ida/vuelta de precisión y rechazo de imágenes cromáticas/transparentes. Pruebas de puntos, rellenos mixtos, pinholes, hexágono ruidoso y círculo auténtico. `detail-calibration/unchanged.json` conserva siete hashes de SVG tomados de `d12742c`: los otros casos de muestras/fondo deben seguir idénticos byte a byte. El banco de 60 por motor sigue con sus presupuestos originales.
+- Comparación visual: el usuario abrió Cursor en Vectorizer.AI; se inspeccionó «Outlines» y el resultado ampliado. No se descargó ni se usó su SVG como plantilla o dato de entrenamiento.
+
+## Selección de perfiles conservada
 
 El usuario pidió guardar la versión actual en un perfil aparte y confirmó: **«Actual aparte; demás como antes»**.
 
@@ -20,7 +31,7 @@ El nuevo perfil no está seleccionado por defecto. Los controles habituales perm
 ## Arquitectura
 
 - `src/engine/profileEngine.ts` decide el motor. Solo `presetId: 'recent'` usa el reciente, traducido a la semántica interna de `illustration`. Los otros cinco identificadores usan el clásico.
-- `src/engine/classic/` conserva cinco módulos de la revisión `5b8ec9fb1b7869cb55ebc010048176e4b72aca20` (17/11 19:51). Solo se adaptaron imports, notificaciones de progreso y liberación de buffers inactivos. `provenance.json` y `check-profile-engine.cjs` verifican la identidad del código original retirando únicamente esas adaptaciones.
+- `src/engine/classic/` parte de cinco módulos de la revisión `5b8ec9fb1b7869cb55ebc010048176e4b72aca20` (17/11 19:51). Las adaptaciones originales son imports, progreso y liberación de buffers. La calibración autorizada del 20 de noviembre se documenta arriba y se fija con un hash separado; los otros cuatro módulos siguen idénticos al origen.
 - `src/engine/vectorizer.ts` y sus módulos habituales siguen siendo el motor reciente recuperado anteriormente de `5e7be9910e72211a9c490f7179ea5b91c672f42f` (18/11 00:41). No se aplicaron controles de precisión/tolerancia de la auditoría al producto.
 - Canvas, primitivas y pesos sin cambios son compartidos. No se duplicaron pesos ni se entrenaron otros.
 - `cachedVectorizer.ts` usa el selector de perfiles. Worker y respaldo sin worker recorren la misma ruta.
@@ -35,7 +46,7 @@ Zythos, favicon transparente, sidebar, descargas SVG/PDF/EPS/DXF/PNG, Illustrato
 
 El panel usa radios nativos bajo el mismo fieldset y legend. Seis tarjetas quedan en tres filas de dos. Solo una queda seleccionada; no se recarga la página al cambiar perfil.
 
-Cada motor conserva su comportamiento histórico, incluido el tratamiento de blancos interiores o detalles al quitar fondo. Las correcciones recientes del pico/pupila/anillo del colibrí pertenecen al motor reciente. No afirmar que todas las correcciones algorítmicas recientes se aplican también al clásico ni mezclar los dos motores silenciosamente.
+Cada motor conserva su base. La corrección acotada del pico/pupila/anillo ya se aplica también a ilustraciones cromáticas del clásico, según la calibración documentada arriba. No afirmar que todas las correcciones del reciente se trasladaron al clásico.
 
 ## Pruebas vigentes
 

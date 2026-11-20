@@ -12,5 +12,12 @@
     "canvas.ts": "0e22eb73c9206b68892262eab4d1e51abd97922183467aea43e4447ddd42d609",
     "shapeFit.ts": "c57803d9721f527bb4dc20a7cb4420456386141834c5baa873c121d5d14b7d14",
     "coverageWeights.json": "66236b71968daddf6f036d4178d36c7928d07e4830b288589b2c716c264ecfca"
+  },
+  "calibrations": {
+    "vectorizer.ts": {
+      "sha256": "90254320257adfe7a677ee91f7cc6a8d911afc925aaab7314984b68d2bea90e5",
+      "date": "2026-11-20",
+      "reason": "User-requested chromatic illustration background/detail protection and guarded compact neutral JPEG cleanup. Original source hashes retained in files; tracer, restoration, shape helpers and weights unchanged."
+    }
   }
 }
