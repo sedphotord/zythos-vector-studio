@@ -1,6 +1,8 @@
 import type { VectorizerParams } from '../presets';
 import type { ProcessingProgress } from '../cachedVectorizer';
 import { isCompactNeutralMark, cleanCompactMarkLabels, fitCompactPolygon } from '../compactMark';
+import { refineCompactPalette } from '../compactPalette';
+import { harmonizeCompactRepeats } from '../compactRepeats';
 import { traceSharedNeutralRegions } from './sharedRegions';
 import {
   fitCappedArch,
@@ -3723,7 +3725,10 @@ export function vectorizeSourceCanvas(
       pruneThinSandwichedComponents(labels, edgePixels, procW, procH, effectiveMinArea, palette, bgInfo);
     }
     despeckleLabels(labels, procW, procH, effectiveMinArea, palette);
-    if (compactNeutralMark && bgInfo) cleanCompactMarkLabels(labels,procW,procH,palette.length,procW/origW);
+    if (compactNeutralMark) {
+      const panel = bgInfo ? -1 : palette.findIndex(rgb => rgb.every((channel,i) => Math.abs(channel-smoothed[i])<=8));
+      if(bgInfo || panel>=0)cleanCompactMarkLabels(labels,procW,procH,palette.length,procW/origW,panel);
+    }
     // Automatic monochrome logo palettes can contain two nearby blacks from
     // compression ringing. Treat them as one ink on a detected white background.
     if (params.presetId === 'logo' && params.colorCount === 0 && bgInfo &&
@@ -3766,6 +3771,14 @@ export function vectorizeSourceCanvas(
       stackRank,
       preservedHairlines
     );
+    if(compactNeutralMark){
+      const patches=refineCompactPalette(labels,procW,procH,palette,sourceCanvas,procW/origW,rawLoopsByColor);
+      for(const patch of patches){
+        while(rawLoopsByColor.length<palette.length)rawLoopsByColor.push([]);
+        rawLoopsByColor[patch.color].push({points:patch.points,isHole:false});
+      }
+      harmonizeCompactRepeats(rawLoopsByColor,palette,procW/origW);
+    }
     for (const { ink, left, top, right, bottom, isSolidPanel } of flatInkAreas) {
       for (const loop of rawLoopsByColor[ink]) {
         if (isSolidPanel) {

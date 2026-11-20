@@ -5,3 +5,5 @@
 - `check-detail-calibration.cjs` también genera composiciones independientes y sus JPEG a calidad 70/90 para verificar contraformas, trazos y puntos; comprueba explícitamente que un círculo no se convierta en polígono.
 
 Los PNG/SVG de comparación y los informes locales de este directorio son artefactos diagnósticos. Las pruebas de CI solo necesitan el JPEG y los hashes de referencia. El resultado de Vectorizer.AI se inspeccionó visualmente en su modo Outlines; su SVG no se descargó ni se utilizó como dato de entrenamiento.
+
+Segunda calibración: el mismo JPEG se comprueba con y sin fondo, con sus grises y contraformas; un caso sintético independiente cubre el consenso de letras repetidas sin sustituir figuras diferentes. En desarrollo se puede abrir `/?test=cursor&preset=logo` para recorrer la carga/worker/caché reales. Esa entrada se elimina del bundle de producción.

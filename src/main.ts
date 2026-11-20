@@ -1716,6 +1716,9 @@ const TEST_LOGO_ASSETS: Record<string, { file: string; mime: string }> = {
   av: { file: 'av_28077.webp', mime: 'image/webp' },
   brand_grid: { file: 'brand_grid.webp', mime: 'image/webp' },
 };
+// Exercise the real decode/worker/cache path locally with the regression input.
+// This fixture and route are removed from production builds.
+if(import.meta.env.DEV)TEST_LOGO_ASSETS.cursor={file:'dev-tests/detail-calibration/cursor-source.jpg',mime:'image/jpeg'};
 
 function init(): void {
   beginSourceLoad('Preparando muestra…');

@@ -1,4 +1,4 @@
-import { get2d, type AnyCanvas } from './canvas';
+import { createCanvas, get2d, type AnyCanvas } from './canvas';
 import { fitStraightCutout } from './classic/tracer';
 
 /** Restrict compression cleanup to small, sparse neutral marks on a uniform opaque panel. */
@@ -23,7 +23,10 @@ export function isCompactNeutralMark(source: AnyCanvas): boolean {
 }
 
 /** Remove neutral compression chips only inside a component with one overwhelming ink. */
-export function cleanCompactMarkLabels(labels: Int32Array,w:number,h:number,colors:number,scale:number): void {
+export function cleanCompactMarkLabels(labels: Int32Array,w:number,h:number,colors:number,scale:number,background=-1): void {
+  // Analyse the foreground identically with an opaque or removed panel. Restore
+  // the panel only after cleanup, so keeping it cannot connect all the letters.
+  if(background>=0)for(let p=0;p<labels.length;p++)if(labels[p]===background)labels[p]=-1;
   const seen=new Uint8Array(labels.length),queue=new Int32Array(labels.length),counts=new Int32Array(colors);
   const componentArea=new Int32Array(labels.length);
   for(let start=0;start<labels.length;start++){
@@ -57,6 +60,33 @@ export function cleanCompactMarkLabels(labels: Int32Array,w:number,h:number,colo
     if(!border && size<4*scale*scale && size<parentArea*0.01 && counts[ink]>=total*0.95)
       for(let i=0;i<size;i++)labels[queue[i]]=ink;
   }
+  if(background>=0)for(let p=0;p<labels.length;p++)if(labels[p]<0)labels[p]=background;
+}
+
+/** Remove within-ink JPEG variation before palette discovery; do not blur across ink edges. */
+export function denoiseCompactMark(source: AnyCanvas): AnyCanvas {
+  const w=source.width,h=source.height,ctx=get2d(source,true);if(!ctx)return source;
+  const original=ctx.getImageData(0,0,w,h),pixels=original.data;
+  const histogram=new Map<number,number>();let ink=0,largest=0;
+  for(let p=0;p<pixels.length;p+=4){
+    if(Math.max(...[0,1,2].map(k=>Math.abs(pixels[p+k]-pixels[k])))<35)continue;
+    const key=(pixels[p]<<16)|(pixels[p+1]<<8)|pixels[p+2];
+    const count=(histogram.get(key)??0)+1;histogram.set(key,count);largest=Math.max(largest,count);ink++;
+  }
+  if(largest>=ink*0.2)return source; // Already-flat artwork needs no statistical denoising.
+  const out=new Uint8ClampedArray(pixels);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const p=(y*w+x)*4;let weightSum=0;const sum=[0,0,0];
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const q=p+(dy*w+dx)*4;
+      const delta=(pixels[q]+pixels[q+1]+pixels[q+2]-pixels[p]-pixels[p+1]-pixels[p+2])/3;
+      const weight=Math.exp(-delta*delta/(2*18**2))*(dx===0 && dy===0?2:dx===0 || dy===0?1:0.7);
+      weightSum+=weight;for(let k=0;k<3;k++)sum[k]+=pixels[q+k]*weight;
+    }
+    for(let k=0;k<3;k++)out[p+k]=Math.round(sum[k]/weightSum);
+  }
+  const canvas=createCanvas(w,h),dest=get2d(canvas);if(!dest)return source;
+  original.data.set(out);dest.putImageData(original,0,0);return canvas;
 }
 
 /** Fit in source pixels so restoration magnification cannot turn JPEG steps into corners. */

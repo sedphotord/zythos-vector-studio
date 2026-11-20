@@ -1,6 +1,6 @@
 {
   "sourceCommit": "5b8ec9fb1b7869cb55ebc010048176e4b72aca20",
-  "changes": "Shared imports, progress callbacks and a working-buffer release adapter; geometry, restoration and weights unchanged.",
+  "changes": "Original snapshot adapters: shared imports, progress callbacks and working-buffer release. User-authorized algorithm changes are pinned separately under calibrations.",
   "files": {
     "vectorizer.ts": "df85330d35be872607c950b82a54bb3cc1d8d01f0d6e55793fd17755ba748062",
     "tracer.ts": "12d6fd4fd9ac8f39522c90a8f9eff911600f0c558f8d841960d384aaa01e02cf",
@@ -15,9 +15,9 @@
   },
   "calibrations": {
     "vectorizer.ts": {
-      "sha256": "90254320257adfe7a677ee91f7cc6a8d911afc925aaab7314984b68d2bea90e5",
+      "sha256": "f7d3fa2f42d38de284ef01b866c7699e39c6dae719b3c322436d0c1052dfc941",
       "date": "2026-11-20",
-      "reason": "User-requested chromatic illustration background/detail protection and guarded compact neutral JPEG cleanup. Original source hashes retained in files; tracer, restoration, shape helpers and weights unchanged."
+      "reason": "Chromatic illustration detail protection; guarded compact JPEG cleanup with either background state, source-supported neutral polygon fills and joint repeated-glyph contours. Historical source hashes, tracer, restoration and shared weights retained."
     }
   }
 }

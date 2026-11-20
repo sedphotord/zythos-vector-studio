@@ -50,6 +50,7 @@ async function main() {
     decode() { return new Promise((resolve, reject) => decodes.push({ resolve, reject, url: this.src })); }
   };
   const built = await build({ entryPoints: ['src/main.ts'], bundle: true, write: false,
+    define: { 'import.meta.env.DEV': 'false' },
     platform: 'node', format: 'iife', logLevel: 'silent', plugins: [{ name: 'controlled-worker', setup(builder) {
       builder.onLoad({ filter: /vectorizeClient\.ts$/ }, () => ({ contents:
         'export function cancelVectorizationPrefetch() {} export function vectorizeInBackground(...args) { return new Promise((resolve, reject) => globalThis.__imageLoadingRequests.push({args,resolve,reject})); }', loader: 'js' }));

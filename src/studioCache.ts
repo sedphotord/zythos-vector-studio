@@ -1,7 +1,7 @@
 import type { VectorizerParams } from './engine/presets';
 import type { VectorizationResult } from './engine/vectorizer';
 
-export const RESULT_CACHE_VERSION = 'engines-classic-detail-calibration-2026-11-20';
+export const RESULT_CACHE_VERSION = 'engines-classic-compact-consensus-2026-11-20-v2';
 export interface SavedSettings { params: VectorizerParams; aiEnabled: boolean; aiMode: string }
 export interface SavedImage {
   id: string; name: string; source: Blob; thumbnail: Blob; width: number; height: number;

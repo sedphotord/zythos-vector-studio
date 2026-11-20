@@ -8,9 +8,10 @@ const m=new Module(__filename);
 m._compile(buildSync({stdin:{contents:`
  export {vectorizeProfileSourceCanvas as run} from './src/engine/profileEngine';
  export {STUDIO_PRESETS,generateSampleRaster} from './src/engine/presets';
- export {isCompactNeutralMark,cleanCompactMarkLabels,fitCompactPolygon} from './src/engine/compactMark';
+ export {isCompactNeutralMark,cleanCompactMarkLabels,fitCompactPolygon,denoiseCompactMark} from './src/engine/compactMark';
+ export {harmonizeCompactRepeats} from './src/engine/compactRepeats';
 `,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles[0].text,__filename+'.bundle.cjs');
-const {run,STUDIO_PRESETS,generateSampleRaster,isCompactNeutralMark,cleanCompactMarkLabels,fitCompactPolygon}=m.exports;
+const {run,STUDIO_PRESETS,generateSampleRaster,isCompactNeutralMark,cleanCompactMarkLabels,fitCompactPolygon,denoiseCompactMark,harmonizeCompactRepeats}=m.exports;
 const settings=id=>({presetId:id,...STUDIO_PRESETS.find(p=>p.id===id).params});
 const render=(r,width)=>new Resvg(r.svgString,{fitTo:{mode:'width',value:width}}).render().pixels;
 async function main(){
@@ -40,6 +41,17 @@ async function main(){
  const params=settings('logo'),r=run(source,params,101),pixels=render(r,image.width);
  assert.ok(r.stats.totalNodes<=230,'compact lettering regained noisy nodes');
  assert.ok(r.stats.totalPaths<=14,'compression chips regained separate paths');
+ assert.equal(r.layers.length,3,'lost the supported light-gray face');
+ for(const[x,y]of [[30,96],[48,95]]){
+  const p=(y*image.width+x)*4;assert.ok(pixels[p]>100 && pixels[p]<130 && pixels[p+3]===255,'lost a gray face');
+ }
+ assert.equal(pixels[(94*image.width+40)*4+3],0,'a gray overlay invaded the central cutout');
+ const opaque=run(source,{...params,removeBg:false},101),opaquePixels=render(opaque,image.width);
+ assert.equal(opaque.layers.length,4,'opaque artwork lost its recovered palette');
+ assert.ok(opaque.stats.totalNodes<200,'keeping the background disabled detail cleanup');
+ for(const[x,y]of [[102,84],[139,87],[157,84]]){
+  const p=(y*image.width+x)*4;assert.ok(opaquePixels[p]>=230 && opaquePixels[p+3]===255,'opaque counter changed');
+ }
  for(const[x,y]of [[102,84],[139,87],[157,84]])assert.equal(pixels[(y*image.width+x)*4+3],0,'closed a letter counter');
  const detail=run(source,{...params,pathPrecision:10},101);
  const roundtrip=run(source,params,101);
@@ -73,6 +85,7 @@ async function main(){
  ctx.fillStyle='#efeeea';ctx.beginPath();ctx.arc(90,90,9,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#111111';ctx.fillRect(130,74,9,32);ctx.beginPath();ctx.moveTo(156,74);ctx.lineTo(184,90);ctx.lineTo(156,106);ctx.closePath();ctx.fill();
  ctx.beginPath();ctx.arc(210,90,1.8,0,Math.PI*2);ctx.fill();
+ assert.equal(denoiseCompactMark(mark),mark,'already-flat input was unnecessarily filtered');
  for(const quality of [70,90]){
   const im=await loadImage(mark.toBuffer('image/jpeg',quality)),jpeg=createCanvas(240,180);jpeg.getContext('2d').drawImage(im,0,0);
   assert.equal(isCompactNeutralMark(jpeg),true,'missed independent neutral JPEG');
@@ -80,6 +93,20 @@ async function main(){
   assert.equal(rgba[(90*240+90)*4+3],0,'neutral JPEG closed its real counter');
   for(const[x,y]of [[90,76],[134,90],[165,90],[210,90]])assert.ok(rgba[(y*240+x)*4+3]>220,'neutral JPEG erased its ring, stroke or dot');
  }
+ const dense=vertices=>vertices.flatMap((a,i)=>{const b=vertices[(i+1)%vertices.length];return Array.from({length:24},(_,j)=>({x:(a[0]+(b[0]-a[0])*j/24)*6,y:(a[1]+(b[1]-a[1])*j/24)*6}));});
+ const letter=dense([[0,0],[9,0],[12,3],[12,7],[9,10],[13,20],[9,20],[5,11],[3,11],[3,20],[0,20]]);
+ const counter=dense([[3,3],[3,7],[8,7],[9,6],[9,4],[8,3]]);
+ const a={points:letter,isHole:false},ah={points:counter,isHole:true};
+ const b={points:letter.map((p,i)=>({x:p.x+180+Math.sin(i)*0.5,y:p.y+Math.cos(i)*0.5})),isHole:false};
+ const bh={points:counter.map((p,i)=>({x:p.x+180+Math.sin(i)*0.4,y:p.y+Math.cos(i)*0.4})),isHole:false};
+ const unrelated={points:circle.map(p=>({x:p.x+300,y:p.y})),isHole:false};
+ const untouched=JSON.stringify(unrelated);
+ assert.equal(harmonizeCompactRepeats([[a,ah,b,bh,unrelated]],[[25,25,25]],6),1,'repeated glyph consensus was not applied');
+ assert.equal(a.points.length,b.points.length);assert.equal(ah.points.length,bh.points.length);
+ assert.equal(bh.isHole,true,'ambiguous marching winding misclassified a counter');
+ const dx=b.points[0].x-a.points[0].x,dy=b.points[0].y-a.points[0].y;
+ a.points.forEach((p,i)=>{assert.ok(Math.abs(b.points[i].x-p.x-dx)<1e-6);assert.ok(Math.abs(b.points[i].y-p.y-dy)<1e-6);});
+ assert.equal(JSON.stringify(unrelated),untouched,'different contours were incorrectly made identical');
  console.log(`Cursor: ${r.stats.totalNodes} nodes / ${r.stats.totalPaths} paths (previous: 383 / 25); counters, settings invalidation, dots and mixed fills preserved.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
