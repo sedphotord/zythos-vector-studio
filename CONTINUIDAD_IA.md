@@ -1,5 +1,19 @@
 # Zythos: continuidad de motores, interfaz e historial
 
+## Curvas y terminales de marcas compactas — 22 de noviembre de 2026
+
+El usuario pidió mejorar Cursor tras comparar visualmente Vectorizer.AI en Vector y Esquemas. El ajuste se aplica por geometría, dentro de la calibración compacta existente de Logo Nítido, sin reconocer marcas ni sustituir fuentes.
+
+- `compactCurves.ts` remuestrea en píxeles de fuente y busca tramos rectos con apoyo en varias escalas. Reconstruye extremos planos entre paredes opuestas y une las curvas con tangentes compatibles. La parte central del extremo debe tener apoyo plano; los extremos semicirculares se rechazan. Solo se usa si identifica al menos un extremo válido y conserva área (desviación máxima del 4%), contorno (0,65 px en ambas direcciones) y ausencia de cruces. Se mantiene el trazado previo cuando falla una comprobación. Los indicadores de esquinas distinguen uniones suaves y esquinas reales.
+- Para el mismo caso compacto, el ajuste de elipses puede validar el contorno con tolerancias en píxeles de fuente. No se cambió `shapeFit.ts`, el trazador histórico ni sus umbrales para los demás casos.
+- Cursor con fondo conservado: 133 → 123 nodos; 13 trazos y cuatro colores conservados. Se enderezan los terminales de U, se limpian remates de S y de las patas de R, y O pasa a dos elipses. **La mejora sigue siendo parcial:** quedan curvas y uniones del símbolo por afinar; no declarar paridad con Vectorizer ni perfección general.
+- Se descartaron variantes que normalizaban todo el trazador a escala nativa, suavizados más agresivos y una reconstrucción directa desde cobertura JPEG: reducían nodos o recuperaban ruido pero empeoraban curvas. Solo se integra el ajuste con rechazos geométricos.
+- `check-compact-curves.cjs` rasteriza vectores independientes con extremos planos y redondos, rotados y a 4/8/12×. Verifica recuperación de planos, rechazo de semicirculares e inmutabilidad de entrada. La regresión real comprueba los dos remates horizontales de U y las dos elipses de O, además de los controles anteriores de detalles, contraformas, colores y caché.
+- Caché: `engines-classic-compact-curves-2026-11-22-v3`. Originales e historial se conservan; los SVG anteriores se recalculan. Hash de calibración fijado por separado en `provenance.json`.
+- Comparación reproducible: `node dev-tests/render-compact-refinement.cjs`, frente a `97dc31f`, guarda SVG, medidas y `cursor-v3-comparison.png` con rellenos, contornos y nodos reales. Los recursos públicos de la investigación de Vectorizer permanecen separados del código del producto y no se usan para entrenamiento.
+- QA real del navegador: el fixture recorre carga → worker → caché → visor; se comprobaron Solo Vector y Nodos (Rayos X). Con fondo muestra 13/123, cuatro colores y dos elipses; sin fondo 13/130 y tres tintas. La ida/vuelta de fondo anuncia «Resultado guardado recuperado». Capturas locales `cursor-v3-browser-vector.png` y `cursor-v3-browser-nodes.png`.
+- Este cambio es geométrico; no modifica pesos ni entrena una red. Se conserva el procesamiento de imagen completa, sin análisis separado por logos.
+
 ## Segunda calibración de Cursor — 20 de noviembre de 2026
 
 El usuario indicó que Cursor seguía insuficiente. Se inspeccionó su pestaña real: Logo Nítido, fondo conservado y paleta de tres colores. La primera limpieza se aplicaba solo con `bgInfo`; se extendió a ambos estados separando temporalmente la etiqueta del panel y restaurándola después. No se recargó ni se alteró su imagen/edición abierta.

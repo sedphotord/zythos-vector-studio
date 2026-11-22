@@ -3,6 +3,7 @@ import type { ProcessingProgress } from '../cachedVectorizer';
 import { isCompactNeutralMark, cleanCompactMarkLabels, fitCompactPolygon } from '../compactMark';
 import { refineCompactPalette } from '../compactPalette';
 import { harmonizeCompactRepeats } from '../compactRepeats';
+import { fitCompactCurves } from '../compactCurves';
 import { traceSharedNeutralRegions } from './sharedRegions';
 import {
   fitCappedArch,
@@ -3985,6 +3986,7 @@ export function vectorizeSourceCanvas(
       const shapeFit =
         !circleFit && params.curveSmoothing > 0
           ? (tryFitEllipse(rawLoop.points, traceNoiseScale) ??
+            (stage.compactNeutralMark ? tryFitEllipse(rawLoop.points, procW / origW * 1.2) : null) ??
             tryFitRoundedRect(rawLoop.points, traceNoiseScale))
           : null;
       if (shapeFit) {
@@ -4174,7 +4176,8 @@ export function vectorizeSourceCanvas(
           ? Math.max(1, procW / origW * 0.28)
           : cleanLetterEdges && !stage.coverageRefined
             ? Math.max(1, Math.min(1.8, procW / origW * 0.9)) : 1;
-        const traced = polygon ?? fitTracedLoop(item.points, {
+        const traced = polygon ??
+          (stage.compactNeutralMark ? fitCompactCurves(item.points, procW / origW) : null) ?? fitTracedLoop(item.points, {
           tolerance: bezierTolerance * letterFitScale,
           lineTolerance: stage.compactNeutralMark ? Math.min(lineTolerance * letterFitScale,procW/origW*0.18)
             : lineTolerance * letterFitScale,

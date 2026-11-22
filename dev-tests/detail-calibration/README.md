@@ -7,3 +7,9 @@
 Los PNG/SVG de comparación y los informes locales de este directorio son artefactos diagnósticos. Las pruebas de CI solo necesitan el JPEG y los hashes de referencia. El resultado de Vectorizer.AI se inspeccionó visualmente en su modo Outlines; su SVG no se descargó ni se utilizó como dato de entrenamiento.
 
 Segunda calibración: el mismo JPEG se comprueba con y sin fondo, con sus grises y contraformas; un caso sintético independiente cubre el consenso de letras repetidas sin sustituir figuras diferentes. En desarrollo se puede abrir `/?test=cursor&preset=logo` para recorrer la carga/worker/caché reales. Esa entrada se elimina del bundle de producción.
+
+## Revisión de terminales y curvas — 22/11/2026
+
+`node dev-tests/render-compact-refinement.cjs` compara el mismo JPEG con la revisión `97dc31f` y el árbol actual. Genera `cursor-v3-comparison.png`, los dos SVG y medidas; incluye nodos reales en los esquemas. Con fondo: 133 → 123 nodos, 13 trazos y cuatro colores. Las elipses de O y los terminales de U tienen regresiones explícitas. Esto no equivale a paridad con Vectorizer.
+
+`node dev-tests/check-compact-curves.cjs` usa trazos vectoriales propios con extremos planos y semicirculares, a tres escalas y dos orientaciones. Ninguna salida de Vectorizer se utiliza como objetivo de entrenamiento o plantilla.

@@ -15,9 +15,9 @@
   },
   "calibrations": {
     "vectorizer.ts": {
-      "sha256": "f7d3fa2f42d38de284ef01b866c7699e39c6dae719b3c322436d0c1052dfc941",
-      "date": "2026-11-20",
-      "reason": "Chromatic illustration detail protection; guarded compact JPEG cleanup with either background state, source-supported neutral polygon fills and joint repeated-glyph contours. Historical source hashes, tracer, restoration and shared weights retained."
+      "sha256": "0562b5d5786f8c5726566d900d1d2f6c76a25c2633a07ef26f3cd36fbb34bfc3",
+      "date": "2026-11-22",
+      "reason": "Prior illustration and compact palette/repeat calibration retained. Source-scale compact flat-terminal fitting with coherent round-cap rejection and bounded geometric change; source-scale ellipse validation. Historical tracer, restoration and shared weights unchanged."
     }
   }
 }

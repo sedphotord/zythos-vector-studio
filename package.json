@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Vectorizador de imágenes de alta calidad con comparador Antes/Después y estética Apple Minimalist Light.",
   "scripts": {
-    "test": "node dev-tests/check-profile-engine.cjs && node dev-tests/check-edge-metrics.cjs && node dev-tests/check-shared-boundaries.cjs && node dev-tests/check-joint-repeats.cjs && node dev-tests/check-topology.cjs && node dev-tests/check-samples.cjs && node dev-tests/check-detail-calibration.cjs && node dev-tests/check-image-loading.cjs && node dev-tests/check-scan-preview.cjs && node dev-tests/check-scan-drawing.cjs && node dev-tests/check-studio-cache.cjs && node dev-tests/check-vectorize-client.cjs && node dev-tests/check-automatic.cjs",
+    "test": "node dev-tests/check-profile-engine.cjs && node dev-tests/check-edge-metrics.cjs && node dev-tests/check-shared-boundaries.cjs && node dev-tests/check-joint-repeats.cjs && node dev-tests/check-topology.cjs && node dev-tests/check-samples.cjs && node dev-tests/check-detail-calibration.cjs && node dev-tests/check-compact-curves.cjs && node dev-tests/check-image-loading.cjs && node dev-tests/check-scan-preview.cjs && node dev-tests/check-scan-drawing.cjs && node dev-tests/check-studio-cache.cjs && node dev-tests/check-vectorize-client.cjs && node dev-tests/check-automatic.cjs",
     "benchmark": "node dev-tests/benchmark-structure.cjs . dev-tests/edge-training/structure-current.json",
     "benchmark:classic": "node dev-tests/benchmark-structure.cjs . dev-tests/profiles/classic-structure.json --classic",
     "dev": "vite",

@@ -49,6 +49,16 @@ async function main(){
  const opaque=run(source,{...params,removeBg:false},101),opaquePixels=render(opaque,image.width);
  assert.equal(opaque.layers.length,4,'opaque artwork lost its recovered palette');
  assert.ok(opaque.stats.totalNodes<200,'keeping the background disabled detail cleanup');
+ assert.equal(opaque.stats.ellipsesCount,2,'the supported inner and outer oval of O lost their primitive fit');
+ const ink=opaque.layers.find(layer=>Math.max(...layer.rgb)<60);
+ let previous=null,flatTopCaps=0;
+ for(const command of ink.commands){
+  if(command.type==='L' && previous && Math.abs(command.y-previous.y)<1e-5 &&
+   command.y>78 && command.y<81 && Math.min(command.x,previous.x)>76 && Math.max(command.x,previous.x)<94 &&
+   Math.abs(command.x-previous.x)>2 && Math.abs(command.x-previous.x)<4)flatTopCaps++;
+  previous=command.type==='Z'?null:command;
+ }
+ assert.equal(flatTopCaps,2,'U regained tilted or rounded flat terminals');
  for(const[x,y]of [[102,84],[139,87],[157,84]]){
   const p=(y*image.width+x)*4;assert.ok(opaquePixels[p]>=230 && opaquePixels[p+3]===255,'opaque counter changed');
  }
