@@ -13,3 +13,7 @@ Segunda calibración: el mismo JPEG se comprueba con y sin fondo, con sus grises
 `node dev-tests/render-compact-refinement.cjs` compara el mismo JPEG con la revisión `97dc31f` y el árbol actual. Genera `cursor-v3-comparison.png`, los dos SVG y medidas; incluye nodos reales en los esquemas. Con fondo: 133 → 123 nodos, 13 trazos y cuatro colores. Las elipses de O y los terminales de U tienen regresiones explícitas. Esto no equivale a paridad con Vectorizer.
 
 `node dev-tests/check-compact-curves.cjs` usa trazos vectoriales propios con extremos planos y semicirculares, a tres escalas y dos orientaciones. Ninguna salida de Vectorizer se utiliza como objetivo de entrenamiento o plantilla.
+
+## Referencia de contornos y cubo — 22/11/2026
+
+`node dev-tests/render-compact-refinement.cjs 58018c3 v4` congela vectorizador y helpers de la versión anterior y genera `cursor-v4-comparison.png` y sus SVG/medidas. El ajuste estructural conserva los cuatro colores y 13 trazos, con 105 nodos. Se verifican seis lados exteriores, cuatro en el recorte, tres en la cara clara y una punta compartida exacta. `check-compact-primitives.cjs` añade vectores independientes rotados/invertidos, extremos redondos, óvalos y separadores estrechos para cubrir rechazos.

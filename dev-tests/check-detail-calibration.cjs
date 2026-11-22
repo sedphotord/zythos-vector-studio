@@ -59,6 +59,22 @@ async function main(){
   previous=command.type==='Z'?null:command;
  }
  assert.equal(flatTopCaps,2,'U regained tilted or rounded flat terminals');
+ const paths=commands=>{const out=[];let path=[];for(const c of commands){if(c.type==='M'){path=[c];out.push(path)}else if(c.type!=='Z')path.push(c);}return out;};
+ const lettering=paths(ink.commands);
+ assert.equal(lettering[0].filter(c=>c.type==='C').length,4,'C lost its paired smooth bowl');
+ assert.equal(lettering[0].filter(c=>c.type==='L').length,6,'C regained irregular terminals');
+ const transparentInk=r.layers.find(layer=>Math.max(...layer.rgb)<60);
+ assert.equal(paths(transparentInk.commands)[0].filter(c=>c.type==='C').length,4,'removing the panel disabled the supported C bowl');
+ const frame=opaque.layers.find(layer=>layer.rgb.every(v=>v>60 && v<100)),face=opaque.layers.find(layer=>layer.rgb.every(v=>v>100 && v<140));
+ const polygons=paths(frame.commands);
+ assert.equal(polygons[0].filter(c=>c.type==='L').length,6,'the emblem exterior regained redundant corners');
+ assert.equal(polygons[1].filter(c=>c.type==='L').length,4,'the arrow cutout regained bent sides');
+ assert.equal(face.commands.filter(c=>c.type==='L').length,3,'the triangular face regained extra nodes');
+ const tip=polygon=>polygon.reduce((best,p)=>p.y>best.y?p:best,polygon[0]);
+ const tip0=tip(polygons[0]),tip1=tip(polygons[1]),tip2=tip(paths(face.commands)[0]);
+ assert.ok(Math.hypot(tip0.x-tip1.x,tip0.y-tip1.y)<1e-6 && Math.hypot(tip0.x-tip2.x,tip0.y-tip2.y)<1e-6,'neighboring faces no longer share the same tip');
+ const junction=polygons[1].find(p=>p.y>85 && p.y<90);
+ assert.ok(junction && Math.abs(junction.x-tip0.x)<1e-6,'the central shared edge is no longer vertical');
  for(const[x,y]of [[102,84],[139,87],[157,84]]){
   const p=(y*image.width+x)*4;assert.ok(opaquePixels[p]>=230 && opaquePixels[p+3]===255,'opaque counter changed');
  }

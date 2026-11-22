@@ -1,5 +1,18 @@
 # Zythos: continuidad de motores, interfaz e historial
 
+## Ajuste estructural a partir de la referencia de contornos — 22 de noviembre de 2026
+
+El usuario mostró el trazado esperado de Cursor y señaló específicamente el cubo. Se continúa desde `58018c3`, manteniendo el detector compacto y el procesamiento de imagen completa.
+
+- `compactPrimitives.ts` propone arcos elípticos emparejados y terminales planos para contornos abiertos, y formas con pared recta y medio óvalo para contraformas pequeñas. Los parámetros salen del contorno raster; no se almacenan letras ni marcas. Se prueban cuatro orientaciones. Se rechazan extremos semicirculares, discrepancias de área >4% y contornos que se apartan >0,75 px (arcos abiertos) o >0,45 px (contraformas). El ajuste previo sigue como respaldo.
+- `compactPolygons.ts` corrige emblemas grises pequeños con un recorte poligonal. Ajusta contra los píxeles originales con hipótesis de color recuperadas, y exige al menos 20% de mejora del error rasterizado. Conserva orientación, polígonos simples, contención y área dentro del 10%. Consolida quiebres de menos de 10° dentro de 0,8 px, propone encuentros compartidos dentro de 1,25 px y alinea tramos próximos a horizontal/vertical dentro de 0,75 px. Estas propuestas están sometidas al presupuesto de error de fuente, no se aplican por nombre del archivo.
+- Los vértices validados viajan hasta el exportador como polígonos exactos. No vuelven a ajustarse al trazar otra capa. Las caras recuperadas se mueven con los mismos vértices/lados; no se pierde el gris claro ni se abre una separación entre caras.
+- Cursor con fondo: 123 → 105 nodos respecto a `58018c3`, manteniendo 13 trazos y cuatro colores. El cubo tiene seis lados exteriores, cuatro lados en el recorte y tres en la cara clara. La punta de las tres regiones coincide y el borde interior es vertical. C/U y las contraformas de R reciben ajuste geométrico; S y otras curvas conservan sus trazados cuando no hay un modelo respaldado.
+- `check-compact-primitives.cjs` usa vectores independientes: arcos abiertos rotados y con sentido invertido, extremos planos/redondos, contraformas frente a óvalos, triángulos y polígonos con separaciones estrechas. La regresión real verifica los vértices compartidos, los lados del cubo, curvas/terminales de C, paleta, contraformas y controles anteriores.
+- Caché: `engines-classic-compact-geometry-2026-11-22-v4.1`. Se conservan imágenes e historial, recalculando resultados antiguos. Comparación: `node dev-tests/render-compact-refinement.cjs 58018c3 v4`. El render congela también los helpers del commit anterior para que la columna de referencia no incorpore cambios nuevos.
+- La prueba real del navegador detectó que una irregularidad del JPEG hacía rechazar el extremo superior de C. La validación distingue un dato aislado de la curvatura coherente: límite de residuo de 0,15 px, RMS de 0,10 px y rechazo de arqueo central. Se añadió un caso independiente con un dato perturbado y una regresión de C con/sin fondo. En el navegador se confirmó C con cuatro curvas/seis rectas, el cubo con punta compartida y el resultado de 13 trazos/105 nodos. Se retiró toda instrumentación temporal del worker y cliente.
+- No se entrenaron pesos ni se usó la salida de Vectorizer como objetivo de entrenamiento. Sus capturas sirven de referencia visual. Queda pendiente demostrar la misma calidad en una variedad más amplia de logos; no afirmar perfección ni paridad universal.
+
 ## Curvas y terminales de marcas compactas — 22 de noviembre de 2026
 
 El usuario pidió mejorar Cursor tras comparar visualmente Vectorizer.AI en Vector y Esquemas. El ajuste se aplica por geometría, dentro de la calibración compacta existente de Logo Nítido, sin reconocer marcas ni sustituir fuentes.

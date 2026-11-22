@@ -4,6 +4,7 @@ import { isCompactNeutralMark, cleanCompactMarkLabels, fitCompactPolygon } from 
 import { refineCompactPalette } from '../compactPalette';
 import { harmonizeCompactRepeats } from '../compactRepeats';
 import { fitCompactCurves } from '../compactCurves';
+import { fitCompactOpenBowl, fitCompactDShape, exactCompactPolygon } from '../compactPrimitives';
 import { traceSharedNeutralRegions } from './sharedRegions';
 import {
   fitCappedArch,
@@ -2400,6 +2401,7 @@ function despeckleLabels(
 // ---------- Stage 3: Continuous Sub-Pixel Coverage Field + Marching Squares ----------
 
 interface SubpixelLoop {
+  sourcePolygon?: TracePoint[];
   points: TracePoint[];
   isHole: boolean;
   isFlatInkCutout?: boolean;
@@ -3776,7 +3778,7 @@ export function vectorizeSourceCanvas(
       const patches=refineCompactPalette(labels,procW,procH,palette,sourceCanvas,procW/origW,rawLoopsByColor);
       for(const patch of patches){
         while(rawLoopsByColor.length<palette.length)rawLoopsByColor.push([]);
-        rawLoopsByColor[patch.color].push({points:patch.points,isHole:false});
+        rawLoopsByColor[patch.color].push({points:patch.points,isHole:false,sourcePolygon:patch.sourcePolygon});
       }
       harmonizeCompactRepeats(rawLoopsByColor,palette,procW/origW);
     }
@@ -3902,6 +3904,7 @@ export function vectorizeSourceCanvas(
 
   // Stage 4: Detect algebraic real circles & prepare sub-pixel loops
   interface LoopEntry {
+    sourcePolygon?: TracePoint[];
     points: TracePoint[];
     isHole: boolean;
     circleFit: CircleFit | null;
@@ -3996,6 +3999,7 @@ export function vectorizeSourceCanvas(
 
       items.push({
         points: rawLoop.points,
+        sourcePolygon: rawLoop.sourcePolygon,
         isHole: rawLoop.isHole,
         circleFit,
         shapeFit,
@@ -4161,7 +4165,8 @@ export function vectorizeSourceCanvas(
         const loopPasses =
           item.points.length < 180 ? Math.min(1, baseSmoothPasses) : baseSmoothPasses;
         const polygon = params.curveSmoothing <= 0 ? null
-          : (stage.compactNeutralMark ? fitCompactPolygon(item.points,procW/origW) : null) ?? (
+          : (item.sourcePolygon ? exactCompactPolygon(item.sourcePolygon) : null) ??
+          (stage.compactNeutralMark ? fitCompactPolygon(item.points,procW/origW) : null) ?? (
           item.isSolidPanel ? fitStraightPanel(item.points)
           : item.isFlatInkCutout && params.pathPrecision <= 8 ? fitStraightCutout(item.points)
           : !item.isHole && params.simplifyContours !== false && params.pathPrecision <= 8
@@ -4177,6 +4182,9 @@ export function vectorizeSourceCanvas(
           : cleanLetterEdges && !stage.coverageRefined
             ? Math.max(1, Math.min(1.8, procW / origW * 0.9)) : 1;
         const traced = polygon ??
+          (stage.compactNeutralMark && item.isHole ? fitCompactDShape(item.points, procW / origW) : null) ??
+          (stage.compactNeutralMark && !item.isHole && Math.max(...palette[entry.colorIdx]) < 60
+            ? fitCompactOpenBowl(item.points, procW / origW) : null) ??
           (stage.compactNeutralMark ? fitCompactCurves(item.points, procW / origW) : null) ?? fitTracedLoop(item.points, {
           tolerance: bezierTolerance * letterFitScale,
           lineTolerance: stage.compactNeutralMark ? Math.min(lineTolerance * letterFitScale,procW/origW*0.18)

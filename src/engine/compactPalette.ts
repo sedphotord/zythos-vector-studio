@@ -2,6 +2,7 @@ import {get2d,type AnyCanvas} from './canvas';
 import {denoiseCompactMark,fitCompactPolygon} from './compactMark';
 import {restoreLowResArtwork} from './classic/lowResRestore';
 import {MarchingWorkspace,traceIsoContours} from './classic/tracer';
+import {refineCompactPolygons} from './compactPolygons';
 
 type Point={x:number;y:number};
 type RGB=[number,number,number];
@@ -41,7 +42,7 @@ function simplify(points:Point[]):Point[]{
  * Geometry comes from the unfiltered restoration, not from its noisier extra palette.
  */
 export function refineCompactPalette(labels:Int32Array,w:number,h:number,
-  palette:RGB[],source:AnyCanvas,scale:number,geometry?:Array<Array<{points:Point[]}>>):Array<{color:number;points:Point[]}>{
+  palette:RGB[],source:AnyCanvas,scale:number,geometry?:Array<Array<{points:Point[];sourcePolygon?:Point[]}>>):Array<{color:number;points:Point[];sourcePolygon?:Point[]}>{
   const filtered=denoiseCompactMark(source);if(filtered===source)return [];
   const recovered=restoreLowResArtwork(filtered,{maxColors:0,monochrome:false});if(!recovered)return [];
   const sw=source.width,sh=source.height,pixels=get2d(filtered,true)?.getImageData(0,0,sw,sh).data;
@@ -58,7 +59,7 @@ export function refineCompactPalette(labels:Int32Array,w:number,h:number,
       palette[c]=[...recovered.palette[best]];used.add(best);
     }
   }
-  const patches:Array<{color:number;points:Point[]}>=[];
+  const patches:Array<{color:number;points:Point[];vertices:Point[];sourcePolygon?:Point[]}>=[];
   const additions=recovered.palette.filter((rgb,i)=>!used.has(i) && Math.min(...rgb)>45 && Math.max(...rgb)<200 &&
     Math.max(...rgb)-Math.min(...rgb)<12 && palette.every(c=>Math.max(...rgb.map((v,k)=>Math.abs(v-c[k])))>=20));
   const native=new Int32Array(sw*sh),seen=new Uint8Array(sw*sh),queue=new Int32Array(sw*sh);
@@ -156,10 +157,36 @@ export function refineCompactPalette(labels:Int32Array,w:number,h:number,
       let index=palette.findIndex(c=>c.every((v,k)=>v===ink[k]));if(index<0){index=palette.length;palette.push([...ink]);}
       const contour=polygon.flatMap((a,i)=>{const b=polygon[(i+1)%polygon.length],steps=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*scale);
         return Array.from({length:steps},(_,j)=>({x:(a.x+(b.x-a.x)*j/steps)*scale,y:(a.y+(b.y-a.y)*j/steps)*scale}));});
-      patches.push({color:index,points:contour});
+      patches.push({color:index,points:contour,vertices:polygon});
       for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(labels[y*w+x]===color &&
         memberMask[Math.min(sh-1,Math.floor(y/scale))*sw+Math.min(sw-1,Math.floor(x/scale))] && inside({x:(x+0.5)/scale,y:(y+0.5)/scale},polygon))labels[y*w+x]=index;
       }
+    }
+  }
+  if(geometry){const original=get2d(source,true)?.getImageData(0,0,sw,sh).data;
+    const updates=original?refineCompactPolygons(geometry,palette,original,sw,sh,scale,recovered.palette):[];
+    for(const update of updates)for(const patch of patches){
+      const vertices=update.before.flat();
+      if(!patch.vertices.every(p=>p.x>=Math.min(...vertices.map(v=>v.x))-2.5 && p.x<=Math.max(...vertices.map(v=>v.x))+2.5 &&
+        p.y>=Math.min(...vertices.map(v=>v.y))-2.5 && p.y<=Math.max(...vertices.map(v=>v.y))+2.5))continue;
+      const anchor=(p:Point,index:number)=>{
+        let best=2.5,target=p;for(const q of update.after[index]){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<best){best=d;target=q;}}return {...target};
+      };
+      const moved=patch.vertices.map(p=>{
+        let best=0.35,target:Point|null=null;
+        update.before.forEach((frame,index)=>frame.forEach(q=>{const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<best){best=d;target=anchor(q,index);}}));
+        if(target)return target;
+        update.before.forEach((frame,index)=>frame.forEach((a,i)=>{
+          const b=frame[(i+1)%frame.length],dx=b.x-a.x,dy=b.y-a.y,t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy);
+          if(t<0 || t>1)return;const d=Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);if(d>=Math.min(best,0.25))return;
+          const aa=anchor(a,index),bb=anchor(b,index);best=d;target={x:aa.x+(bb.x-aa.x)*t,y:aa.y+(bb.y-aa.y)*t};
+        }));return target??p;
+      });
+      const movedHull=hull(moved);if(movedHull.length<3)continue;
+      patch.vertices=movedHull;
+      patch.sourcePolygon=patch.vertices.map(p=>({x:p.x*scale,y:p.y*scale}));
+      patch.points=patch.vertices.flatMap((a,i)=>{const b=patch.vertices[(i+1)%patch.vertices.length],steps=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*scale);
+        return Array.from({length:steps},(_,j)=>({x:(a.x+(b.x-a.x)*j/steps)*scale,y:(a.y+(b.y-a.y)*j/steps)*scale}));});
     }
   }
   return patches;

@@ -1,5 +1,5 @@
 import { createCanvas, get2d, type AnyCanvas } from './canvas';
-import { fitStraightCutout } from './classic/tracer';
+import { fitStraightCutout, type FittedLoop } from './classic/tracer';
 
 /** Restrict compression cleanup to small, sparse neutral marks on a uniform opaque panel. */
 export function isCompactNeutralMark(source: AnyCanvas): boolean {
@@ -91,12 +91,36 @@ export function denoiseCompactMark(source: AnyCanvas): AnyCanvas {
 
 /** Fit in source pixels so restoration magnification cannot turn JPEG steps into corners. */
 export function fitCompactPolygon(raw: Array<{x:number;y:number}>,scale:number) {
+  const nativeScale=scale;
   const stride=Math.max(1,Math.floor(scale/2));
   scale*=1.25;
   const points=raw.filter((_,i)=>i%stride===0).map(p=>({x:p.x/scale,y:p.y/scale}));
   const fitted=fitStraightCutout(points);
-  if(!fitted)return null;
+  if(!fitted)return fitCompactTriangle(raw,nativeScale);
   return {...fitted,startX:fitted.startX*scale,startY:fitted.startY*scale,
     segments:fitted.segments.map(s=>({...s,x:s.x*scale,y:s.y*scale,
       x1:s.x1*scale,y1:s.y1*scale,x2:s.x2*scale,y2:s.y2*scale}))};
+}
+
+function fitCompactTriangle(raw:Array<{x:number;y:number}>,scale:number):FittedLoop|null{
+  if(raw.length<12)return null;
+  const points=raw.map(p=>({x:p.x/scale,y:p.y/scale}));
+  const cross=(a:{x:number;y:number},b:{x:number;y:number},c:{x:number;y:number})=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+  const sorted=[...points].sort((a,b)=>a.x-b.x || a.y-b.y),lower:typeof points=[],upper:typeof points=[];
+  for(const p of sorted){while(lower.length>1 && cross(lower[lower.length-2],lower[lower.length-1],p)<=0)lower.pop();lower.push(p);}
+  for(const p of [...sorted].reverse()){while(upper.length>1 && cross(upper[upper.length-2],upper[upper.length-1],p)<=0)upper.pop();upper.push(p);}
+  const hull=lower.slice(0,-1).concat(upper.slice(0,-1));
+  while(hull.length>3){let index=-1,best=Infinity;
+    for(let i=0;i<hull.length;i++){const a=hull[(i+hull.length-1)%hull.length],b=hull[(i+1)%hull.length];
+      const d=Math.abs(cross(a,b,hull[i]))/Math.hypot(b.x-a.x,b.y-a.y);if(d<best){best=d;index=i;}}
+    if(best>0.25)return null;hull.splice(index,1);
+  }
+  if(hull.length!==3 || hull.some((p,i)=>Math.hypot(p.x-hull[(i+1)%3].x,p.y-hull[(i+1)%3].y)<2.3))return null;
+  const area=(p:typeof points)=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a.x*b.y-a.y*b.x},0)/2;
+  if(Math.abs(Math.abs(area(hull))/Math.abs(area(points))-1)>0.03)return null;
+  if(points.some(p=>!hull.some((a,i)=>{const b=hull[(i+1)%3],dx=b.x-a.x,dy=b.y-a.y,t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy);
+    return t>=-0.02 && t<=1.02 && Math.abs(cross(a,b,p))/Math.hypot(dx,dy)<=0.3;})))return null;
+  if(area(hull)*area(points)<0)hull.reverse();
+  return {startX:hull[0].x*scale,startY:hull[0].y*scale,segments:hull.map((_,i)=>({type:'L',x:hull[(i+1)%3].x*scale,y:hull[(i+1)%3].y*scale,
+    x1:0,y1:0,x2:0,y2:0,startsAtCorner:true})),linesCount:3,curvesCount:0,cornersCount:3};
 }
