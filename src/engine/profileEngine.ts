@@ -2,7 +2,7 @@ import { vectorizeSourceCanvas as recentVectorize, releaseQuantizedStage as rele
 import { vectorizeSourceCanvas as classicVectorize, releaseQuantizedStage as releaseClassic } from './classic/vectorizer';
 import type { VectorizerParams } from './presets';
 import type { AnyCanvas } from './canvas';
-import {singleHue,preferReducedInk} from './autoInk';
+import {preferReducedInk, reducedPaletteCandidates} from './autoInk';
 import type { ProcessingProgress } from './cachedVectorizer';
 
 /** Each studio choice selects a complete, isolated whole-image engine. */
@@ -19,8 +19,10 @@ export function vectorizeProfileSourceCanvas(
     return { ...result, stats: { ...result.stats, engineVersion: 'recent' } };
   }
   releaseRecent();
-  const compareInks = params.presetId === 'logo' && params.colorCount === 0 &&
-    !ai && !params.monochromeMode && typeof Path2D !== 'undefined' && singleHue(source);
+  const paletteCandidates = params.presetId === 'logo' && params.colorCount === 0 &&
+    !ai && !params.monochromeMode && typeof Path2D !== 'undefined'
+    ? reducedPaletteCandidates(source) : [];
+  const compareInks = paletteCandidates.length > 0;
   // Show only the winning contours. Forward phase progress during comparison.
   const report = compareInks && progress ? (event: ProcessingProgress) => {
     if (!event.vectorPreview) progress(event);
@@ -30,8 +32,10 @@ export function vectorizeProfileSourceCanvas(
   // (for example an enclosed eye) would survive as white on a different page.
   const hasWhiteForeground = params.removeBg && result.layers.some(layer => Math.min(...layer.rgb) >= 230);
   if (compareInks && !hasWhiteForeground && result.layers.length > (params.removeBg ? 1 : 2)) {
-    const candidate = classicVectorize(source, {...params, colorCount: 2}, revision, ai);
-    if (preferReducedInk(source, result, candidate, params.antiGap)) result = candidate;
+    for (const colorCount of paletteCandidates) {
+      const candidate = classicVectorize(source, {...params, colorCount}, revision, ai);
+      if (preferReducedInk(source, result, candidate, params.antiGap)) result = candidate;
+    }
   }
   if (compareInks && progress) {
     for (const path of result.wireframePaths) {

@@ -2,7 +2,7 @@
   "split": "calibration",
   "designs": 200,
   "screened": 200,
-  "eligible": 26,
+  "eligible": 46,
   "changed": [
     {
       "id": "graphql",
@@ -34,5 +34,10 @@
     "160-white.png": 13,
     "80-margin.png": 13,
     "160-transparent.png": 13
+  },
+  "candidateCounts": {
+    "2": 31,
+    "3": 3,
+    "4": 12
   }
 }

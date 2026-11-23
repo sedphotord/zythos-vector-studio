@@ -1,28 +1,48 @@
 import { createCanvas, get2d, type AnyCanvas } from "./canvas";
 import type { VectorizationResult } from "./vectorizer";
-/** Test whether a light panel contains one dominant saturated ink. */
-export function singleHue(source: AnyCanvas): boolean {
+
+type PaletteCluster = { rgb: [number, number, number]; pixels: number };
+
+function isEligibleCanvas(source: AnyCanvas) {
   const { width, height } = source;
   // At 48 px the pixel grid could not distinguish loss of a real letter edge.
-  if (Math.min(width, height) < 64 || Math.max(width, height) > 320)
-    return false;
+  if (Math.min(width, height) < 64 || Math.max(width, height) > 320) return null;
   const pixels = get2d(source, true)?.getImageData(0, 0, width, height).data;
-  if (!pixels) return false;
+  if (!pixels) return null;
+  return pixels;
+}
+
+function lightOpaqueBackground(
+  source: AnyCanvas,
+  pixels: Uint8ClampedArray,
+) {
+  const { width, height } = source;
+  let borderOutliers = 0;
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i + 3] !== 255) return false;
+    const x = (i / 4) % width,
+      y = Math.floor(i / 4 / width);
+    const min = Math.min(pixels[i], pixels[i + 1], pixels[i + 2]);
+    if ((!x || !y || x === width - 1 || y === height - 1) && min < 215)
+      borderOutliers++;
+  }
+  return borderOutliers <= (width + height) * 0.05;
+}
+
+/** Test whether a light panel contains one dominant saturated ink. */
+export function singleHue(source: AnyCanvas): boolean {
+  const pixels = isEligibleCanvas(source);
+  if (!pixels || !lightOpaqueBackground(source, pixels)) return false;
+  const { width, height } = source;
   const hues = new Array(12).fill(0);
   let chromatic = 0,
-    neutral = 0,
-    borderOutliers = 0;
+    neutral = 0;
   for (let i = 0; i < pixels.length; i += 4) {
     const r = pixels[i],
       g = pixels[i + 1],
       b = pixels[i + 2],
       max = Math.max(r, g, b),
       min = Math.min(r, g, b);
-    if (pixels[i + 3] !== 255) return false;
-    const x = (i / 4) % width,
-      y = Math.floor(i / 4 / width);
-    if ((!x || !y || x === width - 1 || y === height - 1) && min < 215)
-      borderOutliers++;
     const chroma = max - min;
     if (chroma < 60) {
       if (max < 150) neutral++;
@@ -37,7 +57,6 @@ export function singleHue(source: AnyCanvas): boolean {
     hues[(Math.round(hue * 2) + 12) % 12]++;
     chromatic++;
   }
-  if (borderOutliers > (width + height) * 0.05) return false;
   if (chromatic < width * height * 0.04 || neutral > chromatic * 0.01)
     return false;
   const peak = hues.indexOf(Math.max(...hues));
@@ -46,6 +65,61 @@ export function singleHue(source: AnyCanvas): boolean {
     hues[peak] + hues[(peak + 1) % 12] + hues[(peak + 11) % 12] >=
       chromatic * 0.995
   );
+}
+
+/**
+ * Estimate the number of semantic inks from pixels that are well inside a
+ * light opaque panel. Antialiased blends are deliberately excluded, so the
+ * candidate count represents the artwork rather than JPEG fringes.
+ */
+export function reducedPaletteCandidates(source: AnyCanvas): number[] {
+  if (singleHue(source)) return [2];
+  const pixels = isEligibleCanvas(source);
+  if (!pixels || !lightOpaqueBackground(source, pixels)) return [];
+  const { width, height } = source;
+  const background: [number, number, number] = [pixels[0], pixels[1], pixels[2]];
+  const samples: { rgb: [number, number, number]; depth: number }[] = [];
+  for (let i = 0; i < pixels.length; i += 4) {
+    const rgb: [number, number, number] = [pixels[i], pixels[i + 1], pixels[i + 2]];
+    const depth = Math.max(
+      Math.abs(rgb[0] - background[0]),
+      Math.abs(rgb[1] - background[1]),
+      Math.abs(rgb[2] - background[2]),
+    );
+    if (depth >= 88) samples.push({ rgb, depth });
+  }
+  if (samples.length < width * height * 0.015) return [];
+  samples.sort((a, b) => b.depth - a.depth);
+  const clusters: PaletteCluster[] = [];
+  for (const sample of samples) {
+    let nearest: PaletteCluster | null = null;
+    let nearestDistance = Infinity;
+    for (const cluster of clusters) {
+      const distance = Math.hypot(
+        sample.rgb[0] - cluster.rgb[0],
+        sample.rgb[1] - cluster.rgb[1],
+        sample.rgb[2] - cluster.rgb[2],
+      );
+      if (distance < nearestDistance) {
+        nearest = cluster;
+        nearestDistance = distance;
+      }
+    }
+    if (!nearest || nearestDistance > 44) {
+      if (clusters.length < 5) clusters.push({ rgb: sample.rgb, pixels: 1 });
+      continue;
+    }
+    const count = nearest.pixels + 1;
+    nearest.rgb = [
+      Math.round((nearest.rgb[0] * nearest.pixels + sample.rgb[0]) / count),
+      Math.round((nearest.rgb[1] * nearest.pixels + sample.rgb[1]) / count),
+      Math.round((nearest.rgb[2] * nearest.pixels + sample.rgb[2]) / count),
+    ];
+    nearest.pixels = count;
+  }
+  const significant = clusters.filter((cluster) => cluster.pixels >= samples.length * 0.025);
+  if (significant.length < 1 || significant.length > 3) return [];
+  return [significant.length + 1];
 }
 
 function render(
@@ -100,14 +174,14 @@ function regions(
         x = p % width,
         y = Math.floor(p / width);
       border ||= x === 0 || y === 0 || x === width - 1 || y === height - 1;
-      if (depth(rendering, p * 4) >= level === ink) hits++;
+      if ((depth(rendering, p * 4) >= level) === ink) hits++;
       for (const q of [
         x ? p - 1 : -1,
         x + 1 < width ? p + 1 : -1,
         y ? p - width : -1,
         y + 1 < height ? p + width : -1,
       ]) {
-        if (q < 0 || seen[q] || depth(input, q * 4) >= level !== ink) continue;
+        if (q < 0 || seen[q] || (depth(input, q * 4) >= level) !== ink) continue;
         seen[q] = 1;
         queue[size++] = q;
       }

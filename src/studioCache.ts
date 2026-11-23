@@ -1,7 +1,7 @@
 import type { VectorizerParams } from './engine/presets';
 import type { VectorizationResult } from './engine/vectorizer';
 
-export const RESULT_CACHE_VERSION = 'engines-classic-compact-geometry-2026-11-22-v4.2-autoink';
+export const RESULT_CACHE_VERSION = 'engines-classic-compact-geometry-2026-11-23-v4.3-palette-candidates';
 export interface SavedSettings { params: VectorizerParams; aiEnabled: boolean; aiMode: string }
 export interface SavedImage {
   id: string; name: string; source: Blob; thumbnail: Blob; width: number; height: number;

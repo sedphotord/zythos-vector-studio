@@ -7,17 +7,17 @@ global.Path2D=Path2D;
 const bundled=buildSync({stdin:{contents:`
  export {vectorizeProfileSourceCanvas as run} from './src/engine/profileEngine';
  export {vectorizeSourceCanvas as classic} from './src/engine/classic/vectorizer';
- export {singleHue} from './src/engine/autoInk';
+ export {reducedPaletteCandidates} from './src/engine/autoInk';
  export {STUDIO_PRESETS} from './src/engine/presets';
 `,resolveDir:path.resolve(__dirname,'../..')},bundle:true,write:false,platform:'node',format:'cjs'});
 const mod=new Module(__filename);
 mod._compile(bundled.outputFiles[0].text,__filename+'.bundle.cjs');
-const {run,classic,singleHue,STUDIO_PRESETS}=mod.exports;
+const {run,classic,reducedPaletteCandidates,STUDIO_PRESETS}=mod.exports;
 const bank=require('./manifest.json');
 async function main(){
  const split=process.argv[2],rows=bank.logos.filter(r=>r.split===split);
  if(!rows.length)throw Error('Unknown partition');
- const summary={split,designs:rows.length,screened:0,eligible:0,changed:[],conditions:{}};
+ const summary={split,designs:rows.length,screened:0,eligible:0,changed:[],conditions:{},candidateCounts:{}};
  for(const [index,row] of rows.entries()){
   const size=[48,80,160][index%3],variant=['jpeg55','white','jpeg55','margin','transparent'][index%5];
   const filename=size+'-'+variant+(variant==='jpeg55'?'.jpg':'.png');
@@ -25,8 +25,10 @@ async function main(){
   const source=createCanvas(size,size);source.getContext('2d').drawImage(image,0,0);
   summary.screened++;
   summary.conditions[filename]=(summary.conditions[filename]||0)+1;
-  if(!singleHue(source))continue;
+  const candidates=reducedPaletteCandidates(source);
+  if(!candidates.length)continue;
   summary.eligible++;
+  for(const count of candidates)summary.candidateCounts[count]=(summary.candidateCounts[count]||0)+1;
   const params={presetId:'logo',...STUDIO_PRESETS[0].params,removeBg:index%2===0};
   const before=classic(source,params),after=run(source,params);
   if(before.svgString===after.svgString)continue;

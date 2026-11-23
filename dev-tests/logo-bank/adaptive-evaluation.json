@@ -2,8 +2,24 @@
   "split": "evaluation",
   "designs": 300,
   "screened": 300,
-  "eligible": 37,
+  "eligible": 60,
   "changed": [
+    {
+      "id": "javascript",
+      "size": 160,
+      "variant": "jpeg55",
+      "removeBg": true,
+      "before": {
+        "mae": 1.8603566487630208,
+        "nodes": 616,
+        "f": 1
+      },
+      "after": {
+        "mae": 1.5688985188802083,
+        "nodes": 156,
+        "f": 1
+      }
+    },
     {
       "id": "speakerdeck",
       "size": 160,
@@ -82,5 +98,10 @@
     "160-white.png": 20,
     "80-margin.png": 20,
     "160-transparent.png": 20
+  },
+  "candidateCounts": {
+    "2": 38,
+    "3": 9,
+    "4": 13
   }
 }
