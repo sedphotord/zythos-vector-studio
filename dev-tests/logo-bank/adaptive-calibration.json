@@ -1,0 +1,38 @@
+{
+  "split": "calibration",
+  "designs": 200,
+  "screened": 200,
+  "eligible": 26,
+  "changed": [
+    {
+      "id": "graphql",
+      "size": 160,
+      "variant": "jpeg55",
+      "removeBg": true,
+      "before": {
+        "mae": 2.583063761393229,
+        "nodes": 2313,
+        "f": 0.9966234361747668
+      },
+      "after": {
+        "mae": 0.7521006266276041,
+        "nodes": 451,
+        "f": 0.9997198094704399
+      }
+    }
+  ],
+  "conditions": {
+    "48-jpeg55.jpg": 27,
+    "80-white.png": 14,
+    "160-jpeg55.jpg": 27,
+    "48-margin.png": 14,
+    "80-transparent.png": 14,
+    "48-white.png": 13,
+    "80-jpeg55.jpg": 26,
+    "160-margin.png": 13,
+    "48-transparent.png": 13,
+    "160-white.png": 13,
+    "80-margin.png": 13,
+    "160-transparent.png": 13
+  }
+}

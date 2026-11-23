@@ -1,0 +1,24 @@
+const assert = require('node:assert/strict');
+const {Module} = require('node:module');
+const {buildSync} = require('esbuild');
+const {createCanvas, Path2D} = require('@napi-rs/canvas');
+global.Path2D=Path2D;
+global.OffscreenCanvas=function(w,h){return createCanvas(w,h)};
+const bundle=buildSync({entryPoints:['src/engine/autoInk.ts'],bundle:true,platform:'node',write:false});
+const mod=new Module(__filename);
+mod._compile(bundle.outputFiles[0].text,__filename+'.bundle.cjs');
+const {singleHue,preferReducedInk}=mod.exports;
+const source=createCanvas(80,80),ctx=source.getContext('2d');
+const outline='M12 16H68V64H12Z', counter='M39 38H42V41H39Z';
+const ink='#1234cc';
+ctx.fillStyle='white';ctx.fillRect(0,0,80,80);
+ctx.fillStyle=ink;ctx.fill(new Path2D(outline+counter),'evenodd');
+assert.ok(singleHue(source));
+function vector(path,nodes){return {stats:{totalNodes:nodes},layers:[{hex:ink,pathData:path}]};}
+const baseline=vector(outline+counter,100);
+assert.ok(preferReducedInk(source,baseline,vector(outline+counter,12),false));
+assert.equal(preferReducedInk(source,baseline,vector(outline,8),false),false,'closed three-pixel counter');
+assert.equal(preferReducedInk(source,baseline,vector(outline+counter,99),false),false);
+ctx.fillStyle='#dd4411';ctx.fillRect(20,22,25,30);
+assert.equal(singleHue(source),false,'separate saturated colour was overlooked');
+console.log('Verified adaptive palette eligibility, node savings and enclosed detail protection.');

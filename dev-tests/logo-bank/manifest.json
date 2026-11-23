@@ -1,0 +1,4535 @@
+{
+  "source": "https://github.com/gilbarbara/logos",
+  "revision": "875d71c5a8e4aa90a33f8b3ea15b8945de9cc183",
+  "sizes": [
+    32,
+    48,
+    80,
+    160,
+    320
+  ],
+  "variants": [
+    {
+      "id": "transparent",
+      "margin": 0.06
+    },
+    {
+      "id": "white",
+      "margin": 0.06,
+      "bg": "#ffffff"
+    },
+    {
+      "id": "margin",
+      "margin": 0.22,
+      "bg": "#ffffff"
+    },
+    {
+      "id": "jpeg55",
+      "margin": 0.06,
+      "bg": "#ffffff",
+      "jpeg": true
+    }
+  ],
+  "logos": [
+    {
+      "name": "Pico CSS",
+      "id": "pico-css",
+      "family": "pico",
+      "split": "calibration",
+      "ref": "calibration/pico-css.svg",
+      "file": "pico-css.svg",
+      "sha256": "9271e7ee2536c34f9aee5bd19990630de33656643ebbc1d47cba0a1ee8f94e3d"
+    },
+    {
+      "name": "Rails",
+      "id": "rails",
+      "family": "rails",
+      "split": "calibration",
+      "ref": "calibration/rails.svg",
+      "file": "rails.svg",
+      "sha256": "f16368bbf9bef30d8db6097ac0c87b9354ea8b4cae6d9797e154604f53d94d59"
+    },
+    {
+      "name": "DigitalOcean",
+      "id": "digitalocean",
+      "family": "digitalocean",
+      "split": "calibration",
+      "ref": "calibration/digitalocean.svg",
+      "file": "digital-ocean-icon.svg",
+      "sha256": "223f8c22cf943f94533635f0b8ac9e8190ef7baed5f0ff146cf65809745dd558"
+    },
+    {
+      "name": "Chef",
+      "id": "chef",
+      "family": "chef",
+      "split": "calibration",
+      "ref": "calibration/chef.svg",
+      "file": "chef.svg",
+      "sha256": "677bf90eed493f4e46d748061fcf4c2111af630a9d6b4bb4a410e3e14b1b22ba"
+    },
+    {
+      "name": "Backbone",
+      "id": "backbone",
+      "family": "backbone",
+      "split": "calibration",
+      "ref": "calibration/backbone.svg",
+      "file": "backbone.svg",
+      "sha256": "a959437b6ff3d6c278917e9bc728fec4b167baae79545b0ec598077ca7439f3c"
+    },
+    {
+      "name": "Appium",
+      "id": "appium",
+      "family": "appium",
+      "split": "calibration",
+      "ref": "calibration/appium.svg",
+      "file": "appium.svg",
+      "sha256": "595b1e08abc0d009cc1e478fa264b27cc8cf109ccf1f60ecab6cf00de8c31f06"
+    },
+    {
+      "name": "IETF",
+      "id": "ietf",
+      "family": "ietf",
+      "split": "calibration",
+      "ref": "calibration/ietf.svg",
+      "file": "ietf.svg",
+      "sha256": "19a244dc4de4b4dfe3ee3c05b98e1226b11f36cd61256cfc0393bb306ef92fee"
+    },
+    {
+      "name": "Okta",
+      "id": "okta",
+      "family": "okta",
+      "split": "calibration",
+      "ref": "calibration/okta.svg",
+      "file": "okta.svg",
+      "sha256": "4bcf231d0bd89fe88702e6635942bd9f81a16fbfa58ab7fb46fb48e83256575a"
+    },
+    {
+      "name": "Runable",
+      "id": "runable",
+      "family": "runable",
+      "split": "calibration",
+      "ref": "calibration/runable.svg",
+      "file": "runable.svg",
+      "sha256": "176d24f6692ddd60fd2e43f62c188bac9327d35c26f56324cc6453adf21d8f4c"
+    },
+    {
+      "name": "Zend Framework",
+      "id": "zend-framework",
+      "family": "zend",
+      "split": "calibration",
+      "ref": "calibration/zend-framework.svg",
+      "file": "zend-framework.svg",
+      "sha256": "50a9dcc3b692efaea07f199db6bd972cebe2bacebd58cf798f03bbe8a95ef12a"
+    },
+    {
+      "name": "Antigravity",
+      "id": "antigravity",
+      "family": "antigravity",
+      "split": "calibration",
+      "ref": "calibration/antigravity.svg",
+      "file": "antigravity.svg",
+      "sha256": "ea0d8489c3951807f7935ccb42f5011a5c80f6da952bf0cfd4d3453d68b41a7f"
+    },
+    {
+      "name": "Sameroom",
+      "id": "sameroom",
+      "family": "sameroom",
+      "split": "calibration",
+      "ref": "calibration/sameroom.svg",
+      "file": "sameroom.svg",
+      "sha256": "f762528deb5f691b31ea252292fa72bf7a40214325d0ec029f6ea789af4924b6"
+    },
+    {
+      "name": "tRPC",
+      "id": "trpc",
+      "family": "trpc",
+      "split": "calibration",
+      "ref": "calibration/trpc.svg",
+      "file": "trpc.svg",
+      "sha256": "90c917171427cec7e9ea094e0be715b8cd99e6f5659717f57fbe0099fa8cade8"
+    },
+    {
+      "name": "Wordpress",
+      "id": "wordpress",
+      "family": "wordpress",
+      "split": "calibration",
+      "ref": "calibration/wordpress.svg",
+      "file": "wordpress.svg",
+      "sha256": "670fb737afdfe68973cfe71e1b0914be13de7f3ea8c8670a975f96356ff47fd0"
+    },
+    {
+      "name": "Haml",
+      "id": "haml",
+      "family": "haml",
+      "split": "calibration",
+      "ref": "calibration/haml.svg",
+      "file": "haml.svg",
+      "sha256": "7c05a928a809d19d637d5fcbcd1862697272f28ee195564dab1b7f1469c5187e"
+    },
+    {
+      "name": "Lumen",
+      "id": "lumen",
+      "family": "lumen",
+      "split": "calibration",
+      "ref": "calibration/lumen.svg",
+      "file": "lumen.svg",
+      "sha256": "f08d18d1fde327124f85d1fe2fd659a1adb68e36f538107d3b347e7db81945d3"
+    },
+    {
+      "name": "WorkOS",
+      "id": "workos",
+      "family": "workos",
+      "split": "calibration",
+      "ref": "calibration/workos.svg",
+      "file": "workos.svg",
+      "sha256": "cc6357658a823897c93b502ba7ca26c8f1d907e72ca24ea0104381466d3972bf"
+    },
+    {
+      "name": "Flux",
+      "id": "flux",
+      "family": "flux",
+      "split": "calibration",
+      "ref": "calibration/flux.svg",
+      "file": "flux.svg",
+      "sha256": "94fc9bb36781058cb84dd938a076b995d5112d7059331ffcdc18e7379f044a02"
+    },
+    {
+      "name": "Riot",
+      "id": "riotjs",
+      "family": "riotjs",
+      "split": "calibration",
+      "ref": "calibration/riotjs.svg",
+      "file": "riot.svg",
+      "sha256": "17f600d67590ed39bc5a7b9e9d6b223d8c41ab246e366d0f4145782deec11d23"
+    },
+    {
+      "name": "Webflow",
+      "id": "webflow",
+      "family": "webflow",
+      "split": "calibration",
+      "ref": "calibration/webflow.svg",
+      "file": "webflow.svg",
+      "sha256": "7fe81df6ed5cd9566e5c3d021fa11fba90986e38fe32ee9e790784beeba1ed1b"
+    },
+    {
+      "name": "Daily",
+      "id": "daily",
+      "family": "daily",
+      "split": "calibration",
+      "ref": "calibration/daily.svg",
+      "file": "daily.svg",
+      "sha256": "895d626e26ea888cfd05108ebe75f25d68825b9df32a153ab7a4a43a4fd90397"
+    },
+    {
+      "name": "Sketch",
+      "id": "sketchapp",
+      "family": "sketchapp",
+      "split": "calibration",
+      "ref": "calibration/sketchapp.svg",
+      "file": "sketch.svg",
+      "sha256": "65f6fcbbd4add5c3d3a9c002778d3eaca56ec4b8dc22c9d24ff2b0f0246e140d"
+    },
+    {
+      "name": "W3C",
+      "id": "w3c",
+      "family": "w3c",
+      "split": "calibration",
+      "ref": "calibration/w3c.svg",
+      "file": "w3c.svg",
+      "sha256": "8e3e6d39c3b2f86626c2d9a0dfb4d24e151ac905278ab4028e81b58848b570ac"
+    },
+    {
+      "name": "etcd",
+      "id": "etcd",
+      "family": "etcd",
+      "split": "calibration",
+      "ref": "calibration/etcd.svg",
+      "file": "etcd.svg",
+      "sha256": "0d02b47fc06b55fbf09abeb66bc2a02746dd08e2961a1f99cf4819f05dc7e54d"
+    },
+    {
+      "name": "openFrameworks",
+      "id": "openframeworks",
+      "family": "openframeworks",
+      "split": "calibration",
+      "ref": "calibration/openframeworks.svg",
+      "file": "openframeworks.svg",
+      "sha256": "60984ffb8b412d1d50fa90eae8d0b7ff30cd4d6674534a32a2b0bad77984f670"
+    },
+    {
+      "name": "Dyn",
+      "id": "dyndns",
+      "family": "dyndns",
+      "split": "calibration",
+      "ref": "calibration/dyndns.svg",
+      "file": "dyndns.svg",
+      "sha256": "970c4b40b47485ac81718341bd3c33efbf61cb34b28ed2a48de5a476263eddc7"
+    },
+    {
+      "name": "American Express",
+      "id": "amex",
+      "family": "amex",
+      "split": "calibration",
+      "ref": "calibration/amex.svg",
+      "file": "amex.svg",
+      "sha256": "7fd80abac8d1a35f065597d82a1f07f73624281de91f74c1fdce7bb244ea013e"
+    },
+    {
+      "name": "Sidekiq",
+      "id": "sidekiq",
+      "family": "sidekiq",
+      "split": "calibration",
+      "ref": "calibration/sidekiq.svg",
+      "file": "sidekiq.svg",
+      "sha256": "834154d16b1bc993af3af5c6f5ec635c6d1d51191a6e604d3a1037e3937f86d7"
+    },
+    {
+      "name": "Naive UI",
+      "id": "naiveui",
+      "family": "naiveui",
+      "split": "calibration",
+      "ref": "calibration/naiveui.svg",
+      "file": "naiveui.svg",
+      "sha256": "16dffc4f850f483461ed23f76d686373ebf80f4edb65088998b93cf03afdc9e3"
+    },
+    {
+      "name": "Jest",
+      "id": "jest",
+      "family": "jest",
+      "split": "calibration",
+      "ref": "calibration/jest.svg",
+      "file": "jest.svg",
+      "sha256": "818536a6773b012fa11d0658b0cc4a26051318207016ddaed85b43bbeed93905"
+    },
+    {
+      "name": "Losant",
+      "id": "losant",
+      "family": "losant",
+      "split": "calibration",
+      "ref": "calibration/losant.svg",
+      "file": "losant.svg",
+      "sha256": "5b1950b530677ee5021d7341c1ffdccf54554766c07eba3744f0bb5ad1ed2899"
+    },
+    {
+      "name": "Buddy",
+      "id": "buddy",
+      "family": "buddy",
+      "split": "calibration",
+      "ref": "calibration/buddy.svg",
+      "file": "buddy.svg",
+      "sha256": "6e5f13e4eed8d45291a1cb8e223b46120645f5148faf891829a83779eec42487"
+    },
+    {
+      "name": "CSS",
+      "id": "css",
+      "family": "css",
+      "split": "calibration",
+      "ref": "calibration/css.svg",
+      "file": "css.svg",
+      "sha256": "ac208a177f5608cc5516476f144e1491e694a58b4166c3de3842436e9928ae9f"
+    },
+    {
+      "name": "Bubble",
+      "id": "bubble",
+      "family": "bubble",
+      "split": "calibration",
+      "ref": "calibration/bubble.svg",
+      "file": "bubble.svg",
+      "sha256": "a0b94ce5c9b4b31258901d6a162fae542c164a8ba65166350aa028a905140fe6"
+    },
+    {
+      "name": "ello",
+      "id": "ello",
+      "family": "ello",
+      "split": "calibration",
+      "ref": "calibration/ello.svg",
+      "file": "ello.svg",
+      "sha256": "4a6656cf5a024f708889cdb7281a2346ee020c975da9854127f7e9268621a667"
+    },
+    {
+      "name": "flickr",
+      "id": "flickr",
+      "family": "flickr",
+      "split": "calibration",
+      "ref": "calibration/flickr.svg",
+      "file": "flickr.svg",
+      "sha256": "6a26d41ebe112b3799ba014b5ac5ed797b38781ba1b96a508bf51e1d5d6b6575"
+    },
+    {
+      "name": "nodemon",
+      "id": "nodemon",
+      "family": "nodemon",
+      "split": "calibration",
+      "ref": "calibration/nodemon.svg",
+      "file": "nodemon.svg",
+      "sha256": "e441a22c94a59d2b3018d3a96e8cf1ec8ca5edc7fd4f1989fbf460ba475db2ee"
+    },
+    {
+      "name": "Udacity",
+      "id": "udacity",
+      "family": "udacity",
+      "split": "calibration",
+      "ref": "calibration/udacity.svg",
+      "file": "udacity.svg",
+      "sha256": "50249274423f61cba2d3a76a27d9388a25dcbe42b0851f5429acf2507ac83a0c"
+    },
+    {
+      "name": "Brotli",
+      "id": "brotli",
+      "family": "brotli",
+      "split": "calibration",
+      "ref": "calibration/brotli.svg",
+      "file": "brotli.svg",
+      "sha256": "3cf575c5eef28f2ec3c99bd15ba3336ded0f0d1ee4f5e69f7e3e9b93fc26812f"
+    },
+    {
+      "name": "Stylus",
+      "id": "stylus",
+      "family": "stylus",
+      "split": "calibration",
+      "ref": "calibration/stylus.svg",
+      "file": "stylus.svg",
+      "sha256": "a2a105d10c597f20fa7aeb3379613936ce5f37e9c8b29a80f1d8d7e59e153b46"
+    },
+    {
+      "name": "Elemental UI",
+      "id": "elemental-ui",
+      "family": "elemental",
+      "split": "calibration",
+      "ref": "calibration/elemental-ui.svg",
+      "file": "elemental-ui.svg",
+      "sha256": "cd04d5129b581cad9c328f610bef4719bd709fda624b194af0e1098242b06d8d"
+    },
+    {
+      "name": "tapcart",
+      "id": "tapcart",
+      "family": "tapcart",
+      "split": "calibration",
+      "ref": "calibration/tapcart.svg",
+      "file": "tapcart.svg",
+      "sha256": "8bf7ba3e7af645ae0d9dd31052db44871ce5336b4e689eb892500b0cdf385e21"
+    },
+    {
+      "name": "Drizzle ORM",
+      "id": "drizzle-orm",
+      "family": "drizzle",
+      "split": "calibration",
+      "ref": "calibration/drizzle-orm.svg",
+      "file": "drizzle-orm.svg",
+      "sha256": "79b36bc16bad1f06921117b3fb18b1621d988ff5d28ea98d94fb22af1ce6ac53"
+    },
+    {
+      "name": "Unbounce",
+      "id": "unbounce",
+      "family": "unbounce",
+      "split": "calibration",
+      "ref": "calibration/unbounce.svg",
+      "file": "unbounce.svg",
+      "sha256": "de82acc698aa11eedc123160046a6dae92968183d9b62a854237261582549f5e"
+    },
+    {
+      "name": "Falcor",
+      "id": "falcor",
+      "family": "falcor",
+      "split": "calibration",
+      "ref": "calibration/falcor.svg",
+      "file": "falcor.svg",
+      "sha256": "afab9ae1988084cbaa0f10cbd9585c770b51445acf6dd3d0861ed42145cb5cd7"
+    },
+    {
+      "name": "Yahoo!",
+      "id": "yahoo",
+      "family": "yahoo",
+      "split": "calibration",
+      "ref": "calibration/yahoo.svg",
+      "file": "yahoo.svg",
+      "sha256": "f8b6aef88634fe29ab6a1305336c5b71bdd922121880eaf451f123bdb0c81324"
+    },
+    {
+      "name": "Zabbix",
+      "id": "zabbix",
+      "family": "zabbix",
+      "split": "calibration",
+      "ref": "calibration/zabbix.svg",
+      "file": "zabbix.svg",
+      "sha256": "5e81ff9f2b6fbd29acd648c478da24c038ac34b5f33e56476ac2a5678dc706b8"
+    },
+    {
+      "name": "Higgsfield",
+      "id": "higgsfield",
+      "family": "higgsfield",
+      "split": "calibration",
+      "ref": "calibration/higgsfield.svg",
+      "file": "higgsfield.svg",
+      "sha256": "f9d9e2272e6a1a04035b1b04e26fb93918070eb9ca94c60632894dcd02cd18ab"
+    },
+    {
+      "name": "GoHorse",
+      "id": "gohorse",
+      "family": "gohorse",
+      "split": "calibration",
+      "ref": "calibration/gohorse.svg",
+      "file": "gohorse.svg",
+      "sha256": "dc1a30a4d4e85c71956b2e14606e807f451782fef4219d3f5e12f56893e0f381"
+    },
+    {
+      "name": "NPM",
+      "id": "npm",
+      "family": "npm",
+      "split": "calibration",
+      "ref": "calibration/npm.svg",
+      "file": "npm.svg",
+      "sha256": "db8620a3febccbb3c8c25e4361c8f3cd40932576e6300c4feafd45d0157ccc0d"
+    },
+    {
+      "name": "Stencil",
+      "id": "stenciljs",
+      "family": "stenciljs",
+      "split": "calibration",
+      "ref": "calibration/stenciljs.svg",
+      "file": "stenciljs.svg",
+      "sha256": "370c6369d72507cbadd25de76d2c758f6dfba27604b3413d53e546fcb87b36ad"
+    },
+    {
+      "name": "Mio",
+      "id": "mio",
+      "family": "mio",
+      "split": "calibration",
+      "ref": "calibration/mio.svg",
+      "file": "mio.svg",
+      "sha256": "01e088a2a5fe3f36806e7182785a48e0ea5cd5dabed521ade03d07ddc6b810cd"
+    },
+    {
+      "name": "Jotai",
+      "id": "jotai",
+      "family": "jotai",
+      "split": "calibration",
+      "ref": "calibration/jotai.svg",
+      "file": "jotai.svg",
+      "sha256": "8a1bc26e7d3bbeda9cc95f455b9477ff6fcb368d1581fc2b7c6ed979a69fbf2a"
+    },
+    {
+      "name": "Flight",
+      "id": "flight",
+      "family": "flight",
+      "split": "calibration",
+      "ref": "calibration/flight.svg",
+      "file": "flight.svg",
+      "sha256": "ef6c4274abf0a0ad96013a14068d4e28f6afeefb2dc0a7fa76028cc415fd15e0"
+    },
+    {
+      "name": "YugabyteDB",
+      "id": "yugabyte",
+      "family": "yugabyte",
+      "split": "calibration",
+      "ref": "calibration/yugabyte.svg",
+      "file": "yugabyte.svg",
+      "sha256": "668555b9599236ec5a18f9b046a5bdbfeed91c7f344914e4cda0134b2e7ea416"
+    },
+    {
+      "name": "Traackr",
+      "id": "traackr",
+      "family": "traackr",
+      "split": "calibration",
+      "ref": "calibration/traackr.svg",
+      "file": "traackr.svg",
+      "sha256": "b4adfbfd48d127ea0d08f260d2e03076eb6d8a00a4b5891cd02d892db1d84d47"
+    },
+    {
+      "name": "Harness",
+      "id": "harness",
+      "family": "harness",
+      "split": "calibration",
+      "ref": "calibration/harness.svg",
+      "file": "harness.svg",
+      "sha256": "1b29c32e82193bc0f9b2faab7cdb6bee54b9d85e126bb62927ed4e9beac67139"
+    },
+    {
+      "name": "Joomla",
+      "id": "joomla",
+      "family": "joomla",
+      "split": "calibration",
+      "ref": "calibration/joomla.svg",
+      "file": "joomla.svg",
+      "sha256": "448e2fdf250b3b732a3fb83cef178759d95caf0a233581fc69b0c28c8183b026"
+    },
+    {
+      "name": "TikTok",
+      "id": "tiktok",
+      "family": "tiktok",
+      "split": "calibration",
+      "ref": "calibration/tiktok.svg",
+      "file": "tiktok.svg",
+      "sha256": "82b4386bf53e359d8fddb14e0c906c16deb5d57902d60545a46283b7d8cc855e"
+    },
+    {
+      "name": "CanJS",
+      "id": "canjs",
+      "family": "canjs",
+      "split": "calibration",
+      "ref": "calibration/canjs.svg",
+      "file": "canjs.svg",
+      "sha256": "ce148d068cd8a600095b8b1b0f7112917537784924c89dfddf94d80ac704ee69"
+    },
+    {
+      "name": "Hashnode",
+      "id": "hashnode",
+      "family": "hashnode",
+      "split": "calibration",
+      "ref": "calibration/hashnode.svg",
+      "file": "hashnode.svg",
+      "sha256": "3a35e018788810e558cecb759188ae0903520e7e00e1ff7b413fe4fdb5bb17d1"
+    },
+    {
+      "name": "Armory",
+      "id": "armory",
+      "family": "armory",
+      "split": "calibration",
+      "ref": "calibration/armory.svg",
+      "file": "armory.svg",
+      "sha256": "4dc639d60a442ccd380fe94fed560e2188f596d85dbe4a8a021c518c040d8b04"
+    },
+    {
+      "name": "Conan",
+      "id": "conan-io",
+      "family": "conan",
+      "split": "calibration",
+      "ref": "calibration/conan-io.svg",
+      "file": "conan-io.svg",
+      "sha256": "425da1dd3d6dff97782d1f1a4ca59fd75f5eb5e3a1b82259e724436486c80daa"
+    },
+    {
+      "name": "BaseKit",
+      "id": "basekit",
+      "family": "basekit",
+      "split": "calibration",
+      "ref": "calibration/basekit.svg",
+      "file": "basekit.svg",
+      "sha256": "da798b06ba8f5a59f38801c50da905db7fde66fa87415e5c31ba28be9e625ef6"
+    },
+    {
+      "name": "Sass",
+      "id": "sass",
+      "family": "sass",
+      "split": "calibration",
+      "ref": "calibration/sass.svg",
+      "file": "sass.svg",
+      "sha256": "4741bb385473d484f3ea344cf4cce2e1ac0f2907f5ad62e6ea457b8f0ca367a7"
+    },
+    {
+      "name": "Upwork",
+      "id": "upwork",
+      "family": "upwork",
+      "split": "calibration",
+      "ref": "calibration/upwork.svg",
+      "file": "upwork.svg",
+      "sha256": "326200d16b677f1697d70b04d57be94fe0ed34168ad1e3bb6e2bf14290a228a9"
+    },
+    {
+      "name": "TNW",
+      "id": "tnw",
+      "family": "tnw",
+      "split": "calibration",
+      "ref": "calibration/tnw.svg",
+      "file": "tnw.svg",
+      "sha256": "13f2c7a58cf2b5d208e732417570d92c91e973430879ccaed27479531d53d0bf"
+    },
+    {
+      "name": "Apache Tomcat",
+      "id": "tomcat",
+      "family": "tomcat",
+      "split": "calibration",
+      "ref": "calibration/tomcat.svg",
+      "file": "tomcat.svg",
+      "sha256": "fa154bc1b2f49388e0d94423036d7715ba2311c7cd2117b4b7a53013781bcc75"
+    },
+    {
+      "name": "XAMPP",
+      "id": "xampp",
+      "family": "xampp",
+      "split": "calibration",
+      "ref": "calibration/xampp.svg",
+      "file": "xampp.svg",
+      "sha256": "31512a0928e62d46703c95e102c085c54f10a8e4fe8ec1aad586fa5a0e52ba12"
+    },
+    {
+      "name": "Modernizr",
+      "id": "modernizr",
+      "family": "modernizr",
+      "split": "calibration",
+      "ref": "calibration/modernizr.svg",
+      "file": "modernizr.svg",
+      "sha256": "a7b7fe2d1902df60a055f7e757c066f14e43112dc18ce815223f9ae83c7abee4"
+    },
+    {
+      "name": "Smartling",
+      "id": "smartling",
+      "family": "smartling",
+      "split": "calibration",
+      "ref": "calibration/smartling.svg",
+      "file": "smartling.svg",
+      "sha256": "7a325a02e7f4bb0eacd6a94ac3ce150d5277c1ad23f4c61610291905e27f014c"
+    },
+    {
+      "name": "Reapp",
+      "id": "reapp",
+      "family": "reapp",
+      "split": "calibration",
+      "ref": "calibration/reapp.svg",
+      "file": "reapp.svg",
+      "sha256": "061de77aa166b8abb94f5d1d8ff2e1ca8832c69bba1a70a816831ed6041ca812"
+    },
+    {
+      "name": "Storyblocks",
+      "id": "storyblocks",
+      "family": "storyblocks",
+      "split": "calibration",
+      "ref": "calibration/storyblocks.svg",
+      "file": "storyblocks.svg",
+      "sha256": "ba0036cb3c6cca2f2d578059888990a1f93ad0e526127987c86d108fca8fde61"
+    },
+    {
+      "name": "batch",
+      "id": "batch",
+      "family": "batch",
+      "split": "calibration",
+      "ref": "calibration/batch.svg",
+      "file": "batch.svg",
+      "sha256": "197567852119ef397d1d58db261e3f9b6fa3d26582a79fe328592f1f539619bf"
+    },
+    {
+      "name": "nvm",
+      "id": "nvm",
+      "family": "nvm",
+      "split": "calibration",
+      "ref": "calibration/nvm.svg",
+      "file": "nvm.svg",
+      "sha256": "a3accdb85de2cd761e59ca80f5027b3541b148483d792ece3b9e1fe003e12536"
+    },
+    {
+      "name": "PlatformIO",
+      "id": "platformio",
+      "family": "platformio",
+      "split": "calibration",
+      "ref": "calibration/platformio.svg",
+      "file": "platformio.svg",
+      "sha256": "cf97f1f175ef2672083e44a4d92ed66479d9710748fe886daebcef71cb232741"
+    },
+    {
+      "name": "Chrome",
+      "id": "chrome",
+      "family": "chrome",
+      "split": "calibration",
+      "ref": "calibration/chrome.svg",
+      "file": "chrome.svg",
+      "sha256": "8796690095bdf6bc3e7ceb19197710b2012ea3dce1032343758d18e6ca03a540"
+    },
+    {
+      "name": "Vite",
+      "id": "vitejs",
+      "family": "vitejs",
+      "split": "calibration",
+      "ref": "calibration/vitejs.svg",
+      "file": "vite-icon.svg",
+      "sha256": "12806683f51bc11315fa669def1b3e4c84583d70d290de19e44c01e0d4863907"
+    },
+    {
+      "name": "quobyte",
+      "id": "quobyte",
+      "family": "quobyte",
+      "split": "calibration",
+      "ref": "calibration/quobyte.svg",
+      "file": "quobyte.svg",
+      "sha256": "d9abf8ee4b88a686aa08b40e5aff55acbb066946a386ac69036a71111f970ff2"
+    },
+    {
+      "name": "CodeIgniter",
+      "id": "codeigniter",
+      "family": "codeigniter",
+      "split": "calibration",
+      "ref": "calibration/codeigniter.svg",
+      "file": "codeigniter.svg",
+      "sha256": "79bd47c06ecc7b39f6e27e506de072238fbd5677c65e5b2fd293ec2f0e1c947a"
+    },
+    {
+      "name": "Blender",
+      "id": "blender",
+      "family": "blender",
+      "split": "calibration",
+      "ref": "calibration/blender.svg",
+      "file": "blender.svg",
+      "sha256": "3109f45c1d90fb2674507b937c1eefe92294f4bd39a1468e35af42b864a27943"
+    },
+    {
+      "name": "Aerospike",
+      "id": "aerospike",
+      "family": "aerospike",
+      "split": "calibration",
+      "ref": "calibration/aerospike.svg",
+      "file": "aerospike.svg",
+      "sha256": "ac90fdcc0acc2d25fc5771470f39e13854489d3c2cbc93d944d8ce886b2618a4"
+    },
+    {
+      "name": "zsh",
+      "id": "zsh",
+      "family": "zsh",
+      "split": "calibration",
+      "ref": "calibration/zsh.svg",
+      "file": "zsh.svg",
+      "sha256": "7c5383b99e0d35689b21dc5b4a2e451f997f87e58675a3e8483e2bcaea07085a"
+    },
+    {
+      "name": "Ethers",
+      "id": "ethers",
+      "family": "ethers",
+      "split": "calibration",
+      "ref": "calibration/ethers.svg",
+      "file": "ethers.svg",
+      "sha256": "5a2741cdf619ced9447d27d15ad2668ac52bf830fcdcdd886d1f68e166027153"
+    },
+    {
+      "name": "Groove",
+      "id": "groovehq",
+      "family": "groovehq",
+      "split": "calibration",
+      "ref": "calibration/groovehq.svg",
+      "file": "groovehq.svg",
+      "sha256": "0fd353ebafd76965afd20a9a7d8091053a480f9d41e0af05df4baa9992daa8b0"
+    },
+    {
+      "name": "Hermes Agent",
+      "id": "hermes-agent",
+      "family": "hermes",
+      "split": "calibration",
+      "ref": "calibration/hermes-agent.svg",
+      "file": "hermes-agent.svg",
+      "sha256": "4f593fdb51a221bbf281b4f1daad249108200bea39a68cd00b90ea936f835afd"
+    },
+    {
+      "name": "AutoIt",
+      "id": "autoit",
+      "family": "autoit",
+      "split": "calibration",
+      "ref": "calibration/autoit.svg",
+      "file": "autoit.svg",
+      "sha256": "cec4db5f79a8a61d28151835a4b6d46540ef266f9bd7db50121ae0d17ffe5d0d"
+    },
+    {
+      "name": "Glint",
+      "id": "glint",
+      "family": "glint",
+      "split": "calibration",
+      "ref": "calibration/glint.svg",
+      "file": "glint.svg",
+      "sha256": "db3d64cb8b3bbc4a00dcd7c0a32d994f8b738d6ac64913c0e26add30cc0195c6"
+    },
+    {
+      "name": "Kibana",
+      "id": "kibana",
+      "family": "kibana",
+      "split": "calibration",
+      "ref": "calibration/kibana.svg",
+      "file": "kibana.svg",
+      "sha256": "8b2bfd536206d669e48cfe732ce07c24a7a23d4769e1c978d6340c90ac0906a1"
+    },
+    {
+      "name": "Nomad",
+      "id": "nomad",
+      "family": "nomad",
+      "split": "calibration",
+      "ref": "calibration/nomad.svg",
+      "file": "nomad.svg",
+      "sha256": "ee994d28d0f9c1f69c75b5b7ae42c00f0f6f332a899ecf4b5c1ccb6c35b3ca2a"
+    },
+    {
+      "name": "Help Scout",
+      "id": "helpscout",
+      "family": "helpscout",
+      "split": "calibration",
+      "ref": "calibration/helpscout.svg",
+      "file": "helpscout.svg",
+      "sha256": "8f6fa9227e3fe165efbc5b5e96725d0a77ed0fe4d4efcbcabcf52aaa6ab9867b"
+    },
+    {
+      "name": "bigpanda",
+      "id": "bigpanda",
+      "family": "bigpanda",
+      "split": "calibration",
+      "ref": "calibration/bigpanda.svg",
+      "file": "bigpanda.svg",
+      "sha256": "84fa616d5eb0bf79bc446dfe919635aa3836442bff2d8db172308270200ff216"
+    },
+    {
+      "name": "Xata",
+      "id": "xata",
+      "family": "xata",
+      "split": "calibration",
+      "ref": "calibration/xata.svg",
+      "file": "xata.svg",
+      "sha256": "1777219327cddf2eff552c59520e48a29544b3a9715d9024c6f838c3d2b79586"
+    },
+    {
+      "name": "Pipedream",
+      "id": "pipedream",
+      "family": "pipedream",
+      "split": "calibration",
+      "ref": "calibration/pipedream.svg",
+      "file": "pipedream.svg",
+      "sha256": "d43e6d3df3583c19183fcdb94c149f4c7c5dd3b376fda75f6dbea74123fcaa1e"
+    },
+    {
+      "name": "Argo",
+      "id": "argo",
+      "family": "argo",
+      "split": "calibration",
+      "ref": "calibration/argo.svg",
+      "file": "argo.svg",
+      "sha256": "ba74311949b0398474887b87d0cfbc2d6e70bf9c4f67775f4d745dfa8d47e5d3"
+    },
+    {
+      "name": "Vaadin",
+      "id": "vaadin",
+      "family": "vaadin",
+      "split": "calibration",
+      "ref": "calibration/vaadin.svg",
+      "file": "vaadin.svg",
+      "sha256": "fb56a02c1404fcdeda4f339608f02af47c52915117419ebf704c7f045cbc68c5"
+    },
+    {
+      "name": "Browserslist",
+      "id": "browserslist",
+      "family": "browserslist",
+      "split": "calibration",
+      "ref": "calibration/browserslist.svg",
+      "file": "browserslist.svg",
+      "sha256": "45e9471e0c0aaa897abb58c6a667505167ea9649eaae672fa878526a677f44cd"
+    },
+    {
+      "name": "Cirrus",
+      "id": "cirrus",
+      "family": "cirrus",
+      "split": "calibration",
+      "ref": "calibration/cirrus.svg",
+      "file": "cirrus.svg",
+      "sha256": "7a580dc13a19041d0bf996dd92d020501dba42506ca709c1d659f8cc4388a77c"
+    },
+    {
+      "name": "Cursor",
+      "id": "cursor",
+      "family": "cursor",
+      "split": "calibration",
+      "ref": "calibration/cursor.svg",
+      "file": "cursor.svg",
+      "sha256": "5d56c7772882a352070b93e1d0811a1942635e9811fde71a318fc4fb51e93379"
+    },
+    {
+      "name": "sigstore",
+      "id": "sigstore",
+      "family": "sigstore",
+      "split": "calibration",
+      "ref": "calibration/sigstore.svg",
+      "file": "sigstore.svg",
+      "sha256": "8a4c70a237c3202f9ce14772442338828652fdc955c888edcad37f3c708ae15c"
+    },
+    {
+      "name": "pnPM",
+      "id": "pnpm",
+      "family": "pnpm",
+      "split": "calibration",
+      "ref": "calibration/pnpm.svg",
+      "file": "pnpm.svg",
+      "sha256": "fb55cc75ecc3b5a72644d3e534c18ec910cb104b33b1ddd40f80dfdb5d89f1e0"
+    },
+    {
+      "name": "Reindex",
+      "id": "reindex",
+      "family": "reindex",
+      "split": "calibration",
+      "ref": "calibration/reindex.svg",
+      "file": "reindex.svg",
+      "sha256": "3b58a04856540e3321c78c6bb4fd9c687f8b0ecce4664d272b9fa794bf993857"
+    },
+    {
+      "name": "OpenTelemetry",
+      "id": "opentelemetry",
+      "family": "opentelemetry",
+      "split": "calibration",
+      "ref": "calibration/opentelemetry.svg",
+      "file": "opentelemetry.svg",
+      "sha256": "488635d87085567f3d93aaaa115067ace85c283ad6e14bbedaac40f0ae949acc"
+    },
+    {
+      "name": "Blueprint",
+      "id": "blueprint",
+      "family": "blueprint",
+      "split": "calibration",
+      "ref": "calibration/blueprint.svg",
+      "file": "blueprint.svg",
+      "sha256": "ce7656cb532bdafd0f5e635dc1be21eab009653c7b56eb07f7fcb83617e3bd37"
+    },
+    {
+      "name": "Adobe Lightroom",
+      "id": "adobe-lightroom",
+      "family": "adobe",
+      "split": "calibration",
+      "ref": "calibration/adobe-lightroom.svg",
+      "file": "adobe-lightroom.svg",
+      "sha256": "7bad12f74434ac490e1bc338a65df94ba8782ca766e36eb83073ae701193f6c3"
+    },
+    {
+      "name": "Eleventy",
+      "id": "eleventy",
+      "family": "eleventy",
+      "split": "calibration",
+      "ref": "calibration/eleventy.svg",
+      "file": "eleventy.svg",
+      "sha256": "e52e44e9cdb34a2c0601dfd79580336ee80a29d61f11c32bf33a86d7ffe327f0"
+    },
+    {
+      "name": "Noysi",
+      "id": "noysi",
+      "family": "noysi",
+      "split": "calibration",
+      "ref": "calibration/noysi.svg",
+      "file": "noysi.svg",
+      "sha256": "3f48b4f2fdc08805b18b89445ac016d8de1fc900ad8c5cbc2b9532030f225b87"
+    },
+    {
+      "name": "Apify",
+      "id": "apify",
+      "family": "apify",
+      "split": "calibration",
+      "ref": "calibration/apify.svg",
+      "file": "apify.svg",
+      "sha256": "f77c088d466a0d570d39392ac105a48c7e84d8de040b14ffe1c5b539d7ccbf47"
+    },
+    {
+      "name": "Apple",
+      "id": "apple",
+      "family": "apple",
+      "split": "calibration",
+      "ref": "calibration/apple.svg",
+      "file": "apple.svg",
+      "sha256": "dfeba12cf996e22f174f2b991b0d8d50c722bdf79db8342c607d55cb8b6c5b1e"
+    },
+    {
+      "name": "Seneca",
+      "id": "seneca",
+      "family": "seneca",
+      "split": "calibration",
+      "ref": "calibration/seneca.svg",
+      "file": "seneca.svg",
+      "sha256": "7ed5f90ce2b1d0c1735899f629efb5d3ab04892faee31e2637ac56ccf9854941"
+    },
+    {
+      "name": "Font Awesome",
+      "id": "font-awesome",
+      "family": "font",
+      "split": "calibration",
+      "ref": "calibration/font-awesome.svg",
+      "file": "font-awesome.svg",
+      "sha256": "cf4dc2e5109dd777869b8c9af26b7c7d6a343195506756438ba735502a04cde8"
+    },
+    {
+      "name": "Strider",
+      "id": "strider",
+      "family": "strider",
+      "split": "calibration",
+      "ref": "calibration/strider.svg",
+      "file": "strider.svg",
+      "sha256": "010d831f76deccafef2e64f9b2e8f6a95b1e0b051fc5db98d9a139599c946f01"
+    },
+    {
+      "name": "WakaTime",
+      "id": "wakatime",
+      "family": "wakatime",
+      "split": "calibration",
+      "ref": "calibration/wakatime.svg",
+      "file": "wakatime.svg",
+      "sha256": "139cfb7ed0a31177d0f062728a9d7ca445461fe8ee7352cb689f7a049014be7b"
+    },
+    {
+      "name": "GNU",
+      "id": "gnu",
+      "family": "gnu",
+      "split": "calibration",
+      "ref": "calibration/gnu.svg",
+      "file": "gnu.svg",
+      "sha256": "822e0837a595931b84bd99144b68c8bbbb0dfb15604e0a0a44d70c4e647b964d"
+    },
+    {
+      "name": "O'Reilly",
+      "id": "oreilly",
+      "family": "oreilly",
+      "split": "calibration",
+      "ref": "calibration/oreilly.svg",
+      "file": "oreilly.svg",
+      "sha256": "285a412f675f8fe0db45e05510fd272f2370975833845e899ba2a4a9637b90b6"
+    },
+    {
+      "name": "Solr",
+      "id": "solr",
+      "family": "solr",
+      "split": "calibration",
+      "ref": "calibration/solr.svg",
+      "file": "solr.svg",
+      "sha256": "f2f091e99b614225de37e5dc26b48095c5cdf96deb8705fff992155e0df5194c"
+    },
+    {
+      "name": "Dovetail",
+      "id": "dovetail",
+      "family": "dovetail",
+      "split": "calibration",
+      "ref": "calibration/dovetail.svg",
+      "file": "dovetail.svg",
+      "sha256": "20b30cb67103f88affcfaff629361730699ff22af76c91198ce74392525307f7"
+    },
+    {
+      "name": "MicroPython",
+      "id": "micropython",
+      "family": "micropython",
+      "split": "calibration",
+      "ref": "calibration/micropython.svg",
+      "file": "micro-python.svg",
+      "sha256": "a799581f743548c27d42b181061b89e59fb56c5c1e4236f9a1adbf5c5ebf5c92"
+    },
+    {
+      "name": "SparkPost",
+      "id": "sparkpost",
+      "family": "sparkpost",
+      "split": "calibration",
+      "ref": "calibration/sparkpost.svg",
+      "file": "sparkpost.svg",
+      "sha256": "a652affd2f5d5e8eedd9a17f2426e70e2cfd681b36259ee8240e39b58ead25b8"
+    },
+    {
+      "name": "Release",
+      "id": "release",
+      "family": "release",
+      "split": "calibration",
+      "ref": "calibration/release.svg",
+      "file": "release.svg",
+      "sha256": "d404c4a50047e5a4fdc4384896fa40e107dac42583aa163335739eba72463ecc"
+    },
+    {
+      "name": "Moment.js",
+      "id": "momentjs",
+      "family": "momentjs",
+      "split": "calibration",
+      "ref": "calibration/momentjs.svg",
+      "file": "momentjs.svg",
+      "sha256": "3fc1151f6d880e6f889aba56f0fc4f74c7273f8b8e993732d187b73057557735"
+    },
+    {
+      "name": "Svelte",
+      "id": "svelte",
+      "family": "svelte",
+      "split": "calibration",
+      "ref": "calibration/svelte.svg",
+      "file": "svelte.svg",
+      "sha256": "24f34ce0f9d9ca6e2c045ab22d4b42c2884a5b5af04abcd29e09a7824e172c86"
+    },
+    {
+      "name": "OpenRouter",
+      "id": "openrouter",
+      "family": "openrouter",
+      "split": "calibration",
+      "ref": "calibration/openrouter.svg",
+      "file": "openrouter.svg",
+      "sha256": "faaa2cb0793b69c373b50bec4d559c865d03b892c79c9c22ff8d154f3a4915e0"
+    },
+    {
+      "name": "ROS",
+      "id": "ros",
+      "family": "ros",
+      "split": "calibration",
+      "ref": "calibration/ros.svg",
+      "file": "ros.svg",
+      "sha256": "f51d1c000954169d18e27c64321b91b24a985ad071ff7e63f3dcdbb1b4006fa9"
+    },
+    {
+      "name": "Git",
+      "id": "git",
+      "family": "git",
+      "split": "calibration",
+      "ref": "calibration/git.svg",
+      "file": "git.svg",
+      "sha256": "89451cb797390233e619fe98b7eaa292a53433e22438ffc1995fa5a86de4aa1a"
+    },
+    {
+      "name": "v0",
+      "id": "v0",
+      "family": "v0",
+      "split": "calibration",
+      "ref": "calibration/v0.svg",
+      "file": "v0.svg",
+      "sha256": "da1f5e46af794f67f17a25f0f55baa82fa764b9f1059b6c94548fb815ed602f5"
+    },
+    {
+      "name": "Krakenjs",
+      "id": "krakenjs",
+      "family": "krakenjs",
+      "split": "calibration",
+      "ref": "calibration/krakenjs.svg",
+      "file": "krakenjs.svg",
+      "sha256": "5e9f4be6023d9a6eae0d8d105f534360cde49ce08b4d8ca37a36930abf890151"
+    },
+    {
+      "name": "Datasette",
+      "id": "datasette",
+      "family": "datasette",
+      "split": "calibration",
+      "ref": "calibration/datasette.svg",
+      "file": "datasette.svg",
+      "sha256": "8a69db8f288c8d19e7a319bec8cfdcac1251e53daf1a8896e2b3a517f922ef91"
+    },
+    {
+      "name": "Kong",
+      "id": "kong",
+      "family": "kong",
+      "split": "calibration",
+      "ref": "calibration/kong.svg",
+      "file": "kong.svg",
+      "sha256": "2152bd0ccced811109aaefd8fae623a67acdad1b055cea6b435943a328f6ab4b"
+    },
+    {
+      "name": "GWT",
+      "id": "gwt",
+      "family": "gwt",
+      "split": "calibration",
+      "ref": "calibration/gwt.svg",
+      "file": "gwt.svg",
+      "sha256": "c2ade878ba81ef731c348d7c5ee76929f8f70d3b88a102ad2d31b2730ae0e654"
+    },
+    {
+      "name": "SpeedCurve",
+      "id": "speedcurve",
+      "family": "speedcurve",
+      "split": "calibration",
+      "ref": "calibration/speedcurve.svg",
+      "file": "speedcurve.svg",
+      "sha256": "728da3b8c2fe446f322a08fbf8a8fa789afde45db79d94f86ff0770011765898"
+    },
+    {
+      "name": "DeepInfra",
+      "id": "deepinfra",
+      "family": "deepinfra",
+      "split": "calibration",
+      "ref": "calibration/deepinfra.svg",
+      "file": "deepinfra.svg",
+      "sha256": "9bbc81491a2515e4b93c8b2a96f598126595cc4ecfecee18aa97c3bfaa055656"
+    },
+    {
+      "name": "Mistral AI",
+      "id": "mistral-ai",
+      "family": "mistral",
+      "split": "calibration",
+      "ref": "calibration/mistral-ai.svg",
+      "file": "mistral-ai.svg",
+      "sha256": "3a7fecffecee1079aeaed8cac57cd66e9543a1f95aa75effc90aa32b6a6da510"
+    },
+    {
+      "name": "IEEE",
+      "id": "ieee",
+      "family": "ieee",
+      "split": "calibration",
+      "ref": "calibration/ieee.svg",
+      "file": "ieee.svg",
+      "sha256": "9d1241ba43650979702ad7bb9785ba3a1b35722778d69c85683381a3fc82f7e1"
+    },
+    {
+      "name": "Progress",
+      "id": "progress",
+      "family": "progress",
+      "split": "calibration",
+      "ref": "calibration/progress.svg",
+      "file": "progress.svg",
+      "sha256": "0f7b7642995f8b2055c239f2221a91354e730b0500e747e81f828e9823933c64"
+    },
+    {
+      "name": "Helm",
+      "id": "helm",
+      "family": "helm",
+      "split": "calibration",
+      "ref": "calibration/helm.svg",
+      "file": "helm.svg",
+      "sha256": "0aa53d4232acb04873af955bec8cac3e49846eea90a8dc0a641dd4e39516790e"
+    },
+    {
+      "name": "CrewAI",
+      "id": "crewai",
+      "family": "crewai",
+      "split": "calibration",
+      "ref": "calibration/crewai.svg",
+      "file": "crewai.svg",
+      "sha256": "e9ea9fcccdbc4a91bab397befb620037c6d4fb64063b5046e19dc76046558de8"
+    },
+    {
+      "name": "Workplace",
+      "id": "workplace",
+      "family": "workplace",
+      "split": "calibration",
+      "ref": "calibration/workplace.svg",
+      "file": "workplace.svg",
+      "sha256": "d4698f08cc9194c73b13efb6593678ed32bc7bafaf005f7a2a81827bbdd4c5fe"
+    },
+    {
+      "name": "Laravel",
+      "id": "laravel",
+      "family": "laravel",
+      "split": "calibration",
+      "ref": "calibration/laravel.svg",
+      "file": "laravel.svg",
+      "sha256": "9a0776a33d1b658fe64d72108dbf3c989ee0d754c483682cc1f8d8b99e113453"
+    },
+    {
+      "name": "Prott",
+      "id": "prott",
+      "family": "prott",
+      "split": "calibration",
+      "ref": "calibration/prott.svg",
+      "file": "prott.svg",
+      "sha256": "009593764e4496e74513847649f307e12df8c16a3f7abebdfc2e5a369611468f"
+    },
+    {
+      "name": "GraphQL",
+      "id": "graphql",
+      "family": "graphql",
+      "split": "calibration",
+      "ref": "calibration/graphql.svg",
+      "file": "graphql.svg",
+      "sha256": "ae7c19c7decf631cec8dde33db7abf8689934cf73ed8db6a8f8f6b3adb6671bd"
+    },
+    {
+      "name": "Airbrake",
+      "id": "airbrake",
+      "family": "airbrake",
+      "split": "calibration",
+      "ref": "calibration/airbrake.svg",
+      "file": "airbrake.svg",
+      "sha256": "e744ee62ed176075ad3eabab038790e731a004e86e6be471b24d0117f1099313"
+    },
+    {
+      "name": "Puppet",
+      "id": "puppet",
+      "family": "puppet",
+      "split": "calibration",
+      "ref": "calibration/puppet.svg",
+      "file": "puppet.svg",
+      "sha256": "8dc9df272c349f1abf40b19408a5cb85d1f0eefd13bddc94fb190a13ecfa8ca4"
+    },
+    {
+      "name": "Vulkan",
+      "id": "vulkan",
+      "family": "vulkan",
+      "split": "calibration",
+      "ref": "calibration/vulkan.svg",
+      "file": "vulkan.svg",
+      "sha256": "88973941f9827d91a528460db1acc91e065243a6e3430dc18ff45b56662bbffd"
+    },
+    {
+      "name": "Bolt",
+      "id": "bolt",
+      "family": "bolt",
+      "split": "calibration",
+      "ref": "calibration/bolt.svg",
+      "file": "bolt.svg",
+      "sha256": "b2883095d94e3f4ff7f8476750925aa94a8307a967a57a3845e6e392c2df4f89"
+    },
+    {
+      "name": ".NET",
+      "id": "dotnet",
+      "family": "dotnet",
+      "split": "calibration",
+      "ref": "calibration/dotnet.svg",
+      "file": "dotnet.svg",
+      "sha256": "71219d0b88840bb5732576db72466b0810ca3508e98fe728d0c7250de90e959e"
+    },
+    {
+      "name": "Micron",
+      "id": "micron",
+      "family": "micron",
+      "split": "calibration",
+      "ref": "calibration/micron.svg",
+      "file": "micron.svg",
+      "sha256": "326d4fc60ac418b5cafd2c0383ea5ece7f80589c3657bd26cf49d356cde16f98"
+    },
+    {
+      "name": "JFrog",
+      "id": "jfrog",
+      "family": "jfrog",
+      "split": "calibration",
+      "ref": "calibration/jfrog.svg",
+      "file": "jfrog.svg",
+      "sha256": "fa35808050b4e82362fccef4b67717334eb948ea6e11dcb8d3f272c6ef24d7f0"
+    },
+    {
+      "name": "Gatsby",
+      "id": "gatsby",
+      "family": "gatsby",
+      "split": "calibration",
+      "ref": "calibration/gatsby.svg",
+      "file": "gatsby.svg",
+      "sha256": "44dcb89122e5b7e78cd88b0ca8c43b814df17251b1d6e220b47ce353c80b2663"
+    },
+    {
+      "name": "Q",
+      "id": "q",
+      "family": "q",
+      "split": "calibration",
+      "ref": "calibration/q.svg",
+      "file": "q.svg",
+      "sha256": "e58a07dec2b2f8926467b469da1ad1c9eddef7a64161e8ca498e4ea8b519bd7b"
+    },
+    {
+      "name": "OpenCV",
+      "id": "opencv",
+      "family": "opencv",
+      "split": "calibration",
+      "ref": "calibration/opencv.svg",
+      "file": "opencv.svg",
+      "sha256": "5e41a9a45b1a321d884ff116738da58460892b7f3f6bdee37b5f9d1b4561169d"
+    },
+    {
+      "name": "Microsoft",
+      "id": "microsoft",
+      "family": "microsoft",
+      "split": "calibration",
+      "ref": "calibration/microsoft.svg",
+      "file": "microsoft.svg",
+      "sha256": "bb4e29fe2cdc2e80e39c3f6c10b54ea59f66ca0fbf23934ef0cc6a47dad93082"
+    },
+    {
+      "name": "Jhipster",
+      "id": "jhipster",
+      "family": "jhipster",
+      "split": "calibration",
+      "ref": "calibration/jhipster.svg",
+      "file": "jhipster.svg",
+      "sha256": "eb6616291a1e405e6ce5dd039371554feb58dbe1f81a7eb4fa747e4d1dd88209"
+    },
+    {
+      "name": "Lightstep",
+      "id": "lightstep",
+      "family": "lightstep",
+      "split": "calibration",
+      "ref": "calibration/lightstep.svg",
+      "file": "lightstep.svg",
+      "sha256": "54c93ad9f43f886484542f8eaa14e858c815a8bb6432f78a84a003f8b5258583"
+    },
+    {
+      "name": "Zig",
+      "id": "zig",
+      "family": "zig",
+      "split": "calibration",
+      "ref": "calibration/zig.svg",
+      "file": "zig.svg",
+      "sha256": "1d0cdf1e74ce5d39c90a0bf8a2b0cff458b5949656a47a48599d98de696825dd"
+    },
+    {
+      "name": "PlanetScale",
+      "id": "planetscale",
+      "family": "planetscale",
+      "split": "calibration",
+      "ref": "calibration/planetscale.svg",
+      "file": "planetscale.svg",
+      "sha256": "2be5961774f33c59a5353c4d4f6f1376516aa4a7a5f56528d0703df9511f33bf"
+    },
+    {
+      "name": "Jenkins",
+      "id": "jenkins",
+      "family": "jenkins",
+      "split": "calibration",
+      "ref": "calibration/jenkins.svg",
+      "file": "jenkins.svg",
+      "sha256": "0299c0bcad65bf2c414e749a53ab388fa65dded20836f5ee97105340bd35329b"
+    },
+    {
+      "name": "Fastify",
+      "id": "fastify",
+      "family": "fastify",
+      "split": "calibration",
+      "ref": "calibration/fastify.svg",
+      "file": "fastify.svg",
+      "sha256": "e67ceb7e3b7f7515b07154bf0249d399e7e46cdd9b4a5000e3654c6e5f6daa49"
+    },
+    {
+      "name": "stylefmt",
+      "id": "stylefmt",
+      "family": "stylefmt",
+      "split": "calibration",
+      "ref": "calibration/stylefmt.svg",
+      "file": "stylefmt.svg",
+      "sha256": "e9f23ef34e20b5eda7f2652682174f9982667fff88aca24e6f9381ee4597f78d"
+    },
+    {
+      "name": "Cerebras",
+      "id": "cerebras",
+      "family": "cerebras",
+      "split": "calibration",
+      "ref": "calibration/cerebras.svg",
+      "file": "cerebras.svg",
+      "sha256": "94040b6892f85294d0df0da5bb6c03a030aa828fe99c8e08f780aa5ccf191a43"
+    },
+    {
+      "name": "Erlang",
+      "id": "erlang",
+      "family": "erlang",
+      "split": "calibration",
+      "ref": "calibration/erlang.svg",
+      "file": "erlang.svg",
+      "sha256": "2ccef160c0279386520be717bf738df35b340220094557e658afde46673b63bf"
+    },
+    {
+      "name": "Otter",
+      "id": "otter-ai",
+      "family": "otter",
+      "split": "calibration",
+      "ref": "calibration/otter-ai.svg",
+      "file": "otter-ai.svg",
+      "sha256": "9dc07a0288673a46a7af1ac4307b8a4f5aebba42ff3add99cb3263742c773bf1"
+    },
+    {
+      "name": "Envoyer",
+      "id": "envoyer",
+      "family": "envoyer",
+      "split": "calibration",
+      "ref": "calibration/envoyer.svg",
+      "file": "envoyer.svg",
+      "sha256": "c759a740da05e015d3898364f4d342d2961800ed1db2d7c8d2e2aabf5331e699"
+    },
+    {
+      "name": "Rackspace",
+      "id": "rackspace",
+      "family": "rackspace",
+      "split": "calibration",
+      "ref": "calibration/rackspace.svg",
+      "file": "rackspace.svg",
+      "sha256": "711fd9a0e979e8281e716364efb56421f5a66b553d94ad30b4246c4f4c0ef4ea"
+    },
+    {
+      "name": "Fuchsia",
+      "id": "fuchsia",
+      "family": "fuchsia",
+      "split": "calibration",
+      "ref": "calibration/fuchsia.svg",
+      "file": "fuchsia.svg",
+      "sha256": "4f90851678f5a6b6febda0e8250b48176234fad246a01abb02a0d16e1d4a0121"
+    },
+    {
+      "name": "Disqus",
+      "id": "disqus",
+      "family": "disqus",
+      "split": "calibration",
+      "ref": "calibration/disqus.svg",
+      "file": "disqus.svg",
+      "sha256": "97ab7a0feb2056ede80ec6f92ce28208e7a740bf0560477249da477bc6bde46b"
+    },
+    {
+      "name": "perplexity",
+      "id": "perplexity",
+      "family": "perplexity",
+      "split": "calibration",
+      "ref": "calibration/perplexity.svg",
+      "file": "perplexity.svg",
+      "sha256": "9aabb93a0afad47d8c6260a57bba8c6b32fbe65850e77de9b21843e41d2b85e9"
+    },
+    {
+      "name": "jsDelivr",
+      "id": "jsdelivr",
+      "family": "jsdelivr",
+      "split": "calibration",
+      "ref": "calibration/jsdelivr.svg",
+      "file": "jsdelivr.svg",
+      "sha256": "e2fcbfe0e4c8eb5df9734f5958b32d00536bdd2b0e563974732a34e1fa0b09e1"
+    },
+    {
+      "name": "TypeSafe AI",
+      "id": "typesafe-ai",
+      "family": "typesafe",
+      "split": "calibration",
+      "ref": "calibration/typesafe-ai.svg",
+      "file": "typesafe-ai.svg",
+      "sha256": "42ed29b5b44046525944b5774b71bf0abd531fb814aab6fbf279fde076be07c5"
+    },
+    {
+      "name": "Observable",
+      "id": "observable",
+      "family": "observable",
+      "split": "calibration",
+      "ref": "calibration/observable.svg",
+      "file": "observablehq.svg",
+      "sha256": "b227b07d484ec7fb5530153365f9ed6b8ee30ae26118a3de4ca8c1147d1500ca"
+    },
+    {
+      "name": "DSPy",
+      "id": "dspy",
+      "family": "dspy",
+      "split": "calibration",
+      "ref": "calibration/dspy.svg",
+      "file": "dspy.svg",
+      "sha256": "6882f084a00494300ea3504d68bf919698bd1fe35270e60210d824b5d7e0e30f"
+    },
+    {
+      "name": "JSON Schema",
+      "id": "json-schema",
+      "family": "json",
+      "split": "calibration",
+      "ref": "calibration/json-schema.svg",
+      "file": "json-schema.svg",
+      "sha256": "2369201e1d8b3ab68eba27d4b5f8fc6b8abeb04ed1638221126313dee47c983f"
+    },
+    {
+      "name": "AdRoll",
+      "id": "adroll",
+      "family": "adroll",
+      "split": "calibration",
+      "ref": "calibration/adroll.svg",
+      "file": "adroll.svg",
+      "sha256": "5def30c74e06c3dde1fbea37f9dc95399373d996bc8ac8f2faba8bf47af622e6"
+    },
+    {
+      "name": "Kiro",
+      "id": "kiro",
+      "family": "kiro",
+      "split": "calibration",
+      "ref": "calibration/kiro.svg",
+      "file": "kiro.svg",
+      "sha256": "89eabfd2f8118c8d02d1e776d113033d3955bf2e3b2eea81a1627eae2eee2f74"
+    },
+    {
+      "name": "Kemal",
+      "id": "kemal",
+      "family": "kemal",
+      "split": "calibration",
+      "ref": "calibration/kemal.svg",
+      "file": "kemal.svg",
+      "sha256": "2ac41c9e53d6a33df428fa7229d5b3622a3d978afd00e892571db522a7c23d4a"
+    },
+    {
+      "name": "Google Developers",
+      "id": "google-developers",
+      "family": "google",
+      "split": "calibration",
+      "ref": "calibration/google-developers.svg",
+      "file": "google-developers.svg",
+      "sha256": "6415c9f27e6d8f9fb0597153b3281019d6f45e8e6629c91a53248a85c7b3eb17"
+    },
+    {
+      "name": "Ramda",
+      "id": "ramda",
+      "family": "ramda",
+      "split": "calibration",
+      "ref": "calibration/ramda.svg",
+      "file": "ramda.svg",
+      "sha256": "3a356801a9ce1d38868db3b67ef85e098781efaeade00989e7acf3c5c0b24f95"
+    },
+    {
+      "name": "Grain",
+      "id": "grain-lang",
+      "family": "grain",
+      "split": "calibration",
+      "ref": "calibration/grain-lang.svg",
+      "file": "grain-lang.svg",
+      "sha256": "b8c0af6ceddc138d0527d8056a9f0ae9fb2e15a0253e9ba71464b589b1e0f324"
+    },
+    {
+      "name": "Lift",
+      "id": "liftweb",
+      "family": "liftweb",
+      "split": "calibration",
+      "ref": "calibration/liftweb.svg",
+      "file": "liftweb.svg",
+      "sha256": "3832fff13d14235dc23591444234aadff54d7e9942ca74b5ca694c8dbe8077ef"
+    },
+    {
+      "name": "Vite+",
+      "id": "viteplus",
+      "family": "viteplus",
+      "split": "calibration",
+      "ref": "calibration/viteplus.svg",
+      "file": "viteplus.svg",
+      "sha256": "c8d8a7c40e83d309a3c766f46867a2fd12f8171cfe50cf07555ea2f4b935c84d"
+    },
+    {
+      "name": "Hotjar",
+      "id": "hotjar",
+      "family": "hotjar",
+      "split": "calibration",
+      "ref": "calibration/hotjar.svg",
+      "file": "hotjar.svg",
+      "sha256": "3a119f6a48bed2143230d500e9d7ff30faed5dd08d789288e25503ed2906b683"
+    },
+    {
+      "name": "Effect",
+      "id": "effect",
+      "family": "effect",
+      "split": "calibration",
+      "ref": "calibration/effect.svg",
+      "file": "effect.svg",
+      "sha256": "20aa49012e3156cd74281ca68d53a2e2acd05b130521eda5308a17714e7d2450"
+    },
+    {
+      "name": "SpiderMonkey",
+      "id": "spidermonkey",
+      "family": "spidermonkey",
+      "split": "calibration",
+      "ref": "calibration/spidermonkey.svg",
+      "file": "spidermonkey.svg",
+      "sha256": "703eb9a07b9cf26e1f2576093c30a31e6883daf622363b1f6b9e26f55fa973b6"
+    },
+    {
+      "name": "TSMC",
+      "id": "tsmc",
+      "family": "tsmc",
+      "split": "calibration",
+      "ref": "calibration/tsmc.svg",
+      "file": "tsmc.svg",
+      "sha256": "d6ffa52912e068af15b7be12d5529adf564dd01abb23941d22c21acb9798ead8"
+    },
+    {
+      "name": "Kallithea",
+      "id": "kallithea",
+      "family": "kallithea",
+      "split": "calibration",
+      "ref": "calibration/kallithea.svg",
+      "file": "kallithea.svg",
+      "sha256": "5b268ef670c13ff9bc00e3db17789022a0e2b0f9056c5f7d6b5701c3af91edcf"
+    },
+    {
+      "name": "mageia",
+      "id": "mageia",
+      "family": "mageia",
+      "split": "calibration",
+      "ref": "calibration/mageia.svg",
+      "file": "mageia.svg",
+      "sha256": "4a129772e9773e7d372adf599ce0fc6386d06765bafaf8689ce5009fc927c74f"
+    },
+    {
+      "name": "Clerk",
+      "id": "clerk",
+      "family": "clerk",
+      "split": "calibration",
+      "ref": "calibration/clerk.svg",
+      "file": "clerk.svg",
+      "sha256": "b0cea930f70ffa499e6b6aabbd07f281643e80eee9f95d9a7610045526575d45"
+    },
+    {
+      "name": "Retell",
+      "id": "retell",
+      "family": "retell",
+      "split": "calibration",
+      "ref": "calibration/retell.svg",
+      "file": "retell.svg",
+      "sha256": "9295bba3a6eff4b4eb78d3720d5b3a0918c0a79ae5faf217c98265b2f4de5ef0"
+    },
+    {
+      "name": "FormKeep",
+      "id": "formkeep",
+      "family": "formkeep",
+      "split": "calibration",
+      "ref": "calibration/formkeep.svg",
+      "file": "formkeep.svg",
+      "sha256": "5609174a617a51f7eb2c4ed136d3995adbab76035e06f709d96744cd1db7ba02"
+    },
+    {
+      "name": "Maestro",
+      "id": "maestro",
+      "family": "maestro",
+      "split": "calibration",
+      "ref": "calibration/maestro.svg",
+      "file": "maestro.svg",
+      "sha256": "605aac984310730e834d3d0ff1321af8248e4e6d7b7e69725d4772eccab6bbbe"
+    },
+    {
+      "name": "NativeScript",
+      "id": "nativescript",
+      "family": "nativescript",
+      "split": "calibration",
+      "ref": "calibration/nativescript.svg",
+      "file": "nativescript.svg",
+      "sha256": "586b1b9ad0258cf4fd22b49823e7546bed2dedf17593e96cbd7787ecc9f3f731"
+    },
+    {
+      "name": "Grails",
+      "id": "grails",
+      "family": "grails",
+      "split": "calibration",
+      "ref": "calibration/grails.svg",
+      "file": "grails.svg",
+      "sha256": "7db4d179228947b3dc997fc6832f6b01b7a6c5c993c0ab4942d8f2fd86133e37"
+    },
+    {
+      "name": "Database Labs",
+      "id": "database-labs",
+      "family": "database",
+      "split": "calibration",
+      "ref": "calibration/database-labs.svg",
+      "file": "database-labs.svg",
+      "sha256": "08c5b9cdfe012fb636ba72574a166fe33d4face0de56c1bab05518a36440a4de"
+    },
+    {
+      "name": "PKG",
+      "id": "pkg",
+      "family": "pkg",
+      "split": "calibration",
+      "ref": "calibration/pkg.svg",
+      "file": "pkg.svg",
+      "sha256": "c07948cff03fcb058a77b9b4674be6e6cff1668ac46af8f0afb6dc27b603bb49"
+    },
+    {
+      "name": "BugHerd",
+      "id": "bugherd",
+      "family": "bugherd",
+      "split": "calibration",
+      "ref": "calibration/bugherd.svg",
+      "file": "bugherd.svg",
+      "sha256": "4b73913ef4ff614e75b763024b1b20ece512c831dbfbef47295ab89c6f42a998"
+    },
+    {
+      "name": "Waffle",
+      "id": "waffle",
+      "family": "waffle",
+      "split": "calibration",
+      "ref": "calibration/waffle.svg",
+      "file": "waffle.svg",
+      "sha256": "52bd5d4d7926f85d1c0e15618d67df825ef18494cc1d279bf310e35b7437517a"
+    },
+    {
+      "name": "Lua",
+      "id": "lua",
+      "family": "lua",
+      "split": "calibration",
+      "ref": "calibration/lua.svg",
+      "file": "lua.svg",
+      "sha256": "a0950f510b89aab59b7374513e85470efd07f1565efab6baf3063199b7b4ec8f"
+    },
+    {
+      "name": "ElevenLabs",
+      "id": "elevenlabs",
+      "family": "elevenlabs",
+      "split": "calibration",
+      "ref": "calibration/elevenlabs.svg",
+      "file": "elevenlabs.svg",
+      "sha256": "925db021f46939e6bbe794bbc47d26b5f07fe6dacaf3dde3175d7daf059b231f"
+    },
+    {
+      "name": "Terraform",
+      "id": "terraform",
+      "family": "terraform",
+      "split": "calibration",
+      "ref": "calibration/terraform.svg",
+      "file": "terraform.svg",
+      "sha256": "14e88fded32e8760d1badb92bd388cab76331d219c62aa20cda3242030c1f9ad"
+    },
+    {
+      "name": "Z.ai",
+      "id": "z-ai",
+      "family": "z",
+      "split": "calibration",
+      "ref": "calibration/z-ai.svg",
+      "file": "z-ai.svg",
+      "sha256": "ca3671ac2a100cfc812dc51354fd7a45ef0a33fce73ee56c927b8463c7a16403"
+    },
+    {
+      "name": "ProcessWire",
+      "id": "processwire",
+      "family": "processwire",
+      "split": "evaluation",
+      "ref": "evaluation/processwire.svg",
+      "file": "processwire.svg",
+      "sha256": "718fd7c9035c6992d43fadecdc4f955d5c47495f65e8fbdc900593b093b2725c"
+    },
+    {
+      "name": "open collective",
+      "id": "opencollective",
+      "family": "opencollective",
+      "split": "evaluation",
+      "ref": "evaluation/opencollective.svg",
+      "file": "opencollective.svg",
+      "sha256": "6b5b2681d449eb612a0a6917ccbdf197f70e1087cce4f1f94e21485da0804502"
+    },
+    {
+      "name": "Surge",
+      "id": "surge",
+      "family": "surge",
+      "split": "evaluation",
+      "ref": "evaluation/surge.svg",
+      "file": "surge.svg",
+      "sha256": "a0444096b55fc3d83b4737d59d68ffad95d1f5cbb498c1faa09bf2fe18ebe804"
+    },
+    {
+      "name": "Stack Overflow",
+      "id": "stackoverflow",
+      "family": "stackoverflow",
+      "split": "evaluation",
+      "ref": "evaluation/stackoverflow.svg",
+      "file": "stackoverflow.svg",
+      "sha256": "38f0a1b83a55d96c64221c823287e3d1dfa2ef85884c8c6c224782ea80f83101"
+    },
+    {
+      "name": "Quora",
+      "id": "quora",
+      "family": "quora",
+      "split": "evaluation",
+      "ref": "evaluation/quora.svg",
+      "file": "quora.svg",
+      "sha256": "a495ab6ef369894ecb4253ced4e46d34a782d559ecad7900fa4a6bbaa8dbe767"
+    },
+    {
+      "name": "Sherlock",
+      "id": "sherlock",
+      "family": "sherlock",
+      "split": "evaluation",
+      "ref": "evaluation/sherlock.svg",
+      "file": "sherlock.svg",
+      "sha256": "a9e994d949269e37ce9781f0b36365f1200cd0c50be37dc1c5ed2aa8043284dd"
+    },
+    {
+      "name": "Auth0",
+      "id": "auth0",
+      "family": "auth0",
+      "split": "evaluation",
+      "ref": "evaluation/auth0.svg",
+      "file": "auth0.svg",
+      "sha256": "523de8bb3e9e307c17bab1325410d8067865481aeb3d35fb3d65dfeee253cefb"
+    },
+    {
+      "name": "PrestaShop",
+      "id": "prestashop",
+      "family": "prestashop",
+      "split": "evaluation",
+      "ref": "evaluation/prestashop.svg",
+      "file": "prestashop.svg",
+      "sha256": "b8a054ef2bd393c84239ebbfb4dd7e0f10555e092c8b9e8687ac0488f1751f9c"
+    },
+    {
+      "name": "Material UI",
+      "id": "material-ui",
+      "family": "material",
+      "split": "evaluation",
+      "ref": "evaluation/material-ui.svg",
+      "file": "material-ui.svg",
+      "sha256": "fcb073829ec04454fff0ce4a651921b5414be889525cc8c6073491e0bda17fb1"
+    },
+    {
+      "name": "RedHat",
+      "id": "redhat",
+      "family": "redhat",
+      "split": "evaluation",
+      "ref": "evaluation/redhat.svg",
+      "file": "redhat.svg",
+      "sha256": "37ca303285637149364ad9208be26d4919326ad0b1695fdbd031d335e7db6873"
+    },
+    {
+      "name": "Purescript",
+      "id": "purescript",
+      "family": "purescript",
+      "split": "evaluation",
+      "ref": "evaluation/purescript.svg",
+      "file": "purescript.svg",
+      "sha256": "bef9868b391d589fa6e4587b60e497b596d29e315f174a4ed10cddb8c170f786"
+    },
+    {
+      "name": "Apache Aurora",
+      "id": "apache-aurora",
+      "family": "apache",
+      "split": "evaluation",
+      "ref": "evaluation/apache-aurora.svg",
+      "file": "apache-aurora.svg",
+      "sha256": "f92382f11cc671808b3ccfbaafab0039fd1c73442cb996545d5088f7f0a54417"
+    },
+    {
+      "name": "fetch",
+      "id": "fetch",
+      "family": "fetch",
+      "split": "evaluation",
+      "ref": "evaluation/fetch.svg",
+      "file": "fetch.svg",
+      "sha256": "191fbaa2547b0fdd53ec8cc25109e15168d545ad48ab78a62878ccd0c994e035"
+    },
+    {
+      "name": "Wing",
+      "id": "winglang",
+      "family": "winglang",
+      "split": "evaluation",
+      "ref": "evaluation/winglang.svg",
+      "file": "winglang.svg",
+      "sha256": "442019fc535079c3d2060bfce3a92d8a94d56f0e45ed41ba11b74e1af6a53459"
+    },
+    {
+      "name": "snowflake",
+      "id": "snowflake",
+      "family": "snowflake",
+      "split": "evaluation",
+      "ref": "evaluation/snowflake.svg",
+      "file": "snowflake.svg",
+      "sha256": "ec9a922fe3abe4862f79acf519bae9a40b37cfe95f300808e483c7d231108700"
+    },
+    {
+      "name": "Drupal",
+      "id": "drupal",
+      "family": "drupal",
+      "split": "evaluation",
+      "ref": "evaluation/drupal.svg",
+      "file": "drupal.svg",
+      "sha256": "69fdd56ed76586ab4d5f57bbbb01e5f02dc0581d46a47befe4e75b7feac8a99e"
+    },
+    {
+      "name": "Altair",
+      "id": "altair",
+      "family": "altair",
+      "split": "evaluation",
+      "ref": "evaluation/altair.svg",
+      "file": "altair.svg",
+      "sha256": "bd76788fadb4cf1d3737b3f0728a86f334a5174554c87bbdccd1b8a5cf83b6cb"
+    },
+    {
+      "name": "Retool",
+      "id": "retool",
+      "family": "retool",
+      "split": "evaluation",
+      "ref": "evaluation/retool.svg",
+      "file": "retool.svg",
+      "sha256": "76ddc960546850e82e046ffe6d9dcedd1bff9d1f476d0ad695ac6c6287ce8fbc"
+    },
+    {
+      "name": "WebPlatform",
+      "id": "webplatform",
+      "family": "webplatform",
+      "split": "evaluation",
+      "ref": "evaluation/webplatform.svg",
+      "file": "webplatform.svg",
+      "sha256": "3343acfc9948a338b607acddbc0d6f3fbb3d9f8e5df6885d1a7bb228372e299b"
+    },
+    {
+      "name": "Nvidia",
+      "id": "nvidia",
+      "family": "nvidia",
+      "split": "evaluation",
+      "ref": "evaluation/nvidia.svg",
+      "file": "nvidia.svg",
+      "sha256": "5a7d8491e42d335210691072118ed3a17b056e0c98882903af6b2133cb07ddeb"
+    },
+    {
+      "name": "Javascript (JS)",
+      "id": "javascript",
+      "family": "javascript",
+      "split": "evaluation",
+      "ref": "evaluation/javascript.svg",
+      "file": "javascript.svg",
+      "sha256": "3691c27420530e56cddac9c22f158744df1ccc124305553dc7adf88d4c3da5ef"
+    },
+    {
+      "name": "Cloudinary",
+      "id": "cloudinary",
+      "family": "cloudinary",
+      "split": "evaluation",
+      "ref": "evaluation/cloudinary.svg",
+      "file": "cloudinary.svg",
+      "sha256": "a486119620ce8e6481bcf303045153a81d6d801c80824e5c1ba37d19738033f6"
+    },
+    {
+      "name": "elementary OS",
+      "id": "elementary",
+      "family": "elementary",
+      "split": "evaluation",
+      "ref": "evaluation/elementary.svg",
+      "file": "elementary.svg",
+      "sha256": "9a77683fbab74509708105fca795d4247a15f5327b1282f758a3a1a5132074a9"
+    },
+    {
+      "name": "Puppeteer",
+      "id": "puppeteer",
+      "family": "puppeteer",
+      "split": "evaluation",
+      "ref": "evaluation/puppeteer.svg",
+      "file": "puppeteer.svg",
+      "sha256": "62b367bf881fcaf3464a65cce8eba3f70a31f0e0784443dc87162bd1893257cb"
+    },
+    {
+      "name": "Renovate",
+      "id": "renovatebot",
+      "family": "renovatebot",
+      "split": "evaluation",
+      "ref": "evaluation/renovatebot.svg",
+      "file": "renovatebot.svg",
+      "sha256": "d96545516b873231361818dc0baa9151d6031a233c3e8c0cfcdc7d66493a7090"
+    },
+    {
+      "name": "Ghost",
+      "id": "ghost",
+      "family": "ghost",
+      "split": "evaluation",
+      "ref": "evaluation/ghost.svg",
+      "file": "ghost.svg",
+      "sha256": "f90397d89998e7113a77a5af66bbc2459f86d6e965555555874df59da4193287"
+    },
+    {
+      "name": "Mozilla",
+      "id": "mozilla",
+      "family": "mozilla",
+      "split": "evaluation",
+      "ref": "evaluation/mozilla.svg",
+      "file": "mozilla.svg",
+      "sha256": "9a747557017aa21f751802f19d4a102c48d9293a5d51b989413e19ddc331a317"
+    },
+    {
+      "name": "Wear OS",
+      "id": "wear-os",
+      "family": "wear",
+      "split": "evaluation",
+      "ref": "evaluation/wear-os.svg",
+      "file": "wearos.svg",
+      "sha256": "abcc8160dbe110ac76c63715e1be3d3f3e3620117cca98603abe2d5265775fdd"
+    },
+    {
+      "name": "Broadcom",
+      "id": "broadcom",
+      "family": "broadcom",
+      "split": "evaluation",
+      "ref": "evaluation/broadcom.svg",
+      "file": "broadcom.svg",
+      "sha256": "e1d8bdc577b71f09f33a8d5887081b91c88938442f34ac4c71842c983da059a6"
+    },
+    {
+      "name": "LanguageTool",
+      "id": "languagetool",
+      "family": "languagetool",
+      "split": "evaluation",
+      "ref": "evaluation/languagetool.svg",
+      "file": "languagetool.svg",
+      "sha256": "66d9da32d58fd49bb50d5e1a0d41c8f6ef9d48ec2ac516635f02f7972a605466"
+    },
+    {
+      "name": "Pyup",
+      "id": "pyup",
+      "family": "pyup",
+      "split": "evaluation",
+      "ref": "evaluation/pyup.svg",
+      "file": "pyup.svg",
+      "sha256": "d6a0d79645a88b2a035edb7986abf19cb657308055f3c44d8f269975a16beb72"
+    },
+    {
+      "name": "Heroku",
+      "id": "heroku",
+      "family": "heroku",
+      "split": "evaluation",
+      "ref": "evaluation/heroku.svg",
+      "file": "heroku.svg",
+      "sha256": "bc46d8c9ae4287942564227602de37b97d4bd30be7cd2f5be7a082ae877fbe30"
+    },
+    {
+      "name": "WayScript",
+      "id": "wayscript",
+      "family": "wayscript",
+      "split": "evaluation",
+      "ref": "evaluation/wayscript.svg",
+      "file": "wayscript.svg",
+      "sha256": "eca065900d42dbfa850ac31a0d14755b476619e515172a0eb23878c94da48434"
+    },
+    {
+      "name": "Vimeo",
+      "id": "vimeo",
+      "family": "vimeo",
+      "split": "evaluation",
+      "ref": "evaluation/vimeo.svg",
+      "file": "vimeo.svg",
+      "sha256": "5e14f4a4fa36e451bd3afb498247e1a4126b8fb7249557913356ad424e67ac2c"
+    },
+    {
+      "name": "Branch",
+      "id": "branch",
+      "family": "branch",
+      "split": "evaluation",
+      "ref": "evaluation/branch.svg",
+      "file": "branch.svg",
+      "sha256": "a55a1eaa9fd62f85420d7a399bacad097f97a7b20ca8c274ff2a244777be26cc"
+    },
+    {
+      "name": "MetaMask",
+      "id": "metamask",
+      "family": "metamask",
+      "split": "evaluation",
+      "ref": "evaluation/metamask.svg",
+      "file": "metamask.svg",
+      "sha256": "f5f462ef51922444762ac878f780235b0372b201b1aa6e762928f90acc8db6b1"
+    },
+    {
+      "name": "Conda",
+      "id": "conda",
+      "family": "conda",
+      "split": "evaluation",
+      "ref": "evaluation/conda.svg",
+      "file": "conda.svg",
+      "sha256": "49cb6e01bccd647a590d9f18002c15badcf551826a46453989a442ef08a269cb"
+    },
+    {
+      "name": "GeeTest",
+      "id": "geetest",
+      "family": "geetest",
+      "split": "evaluation",
+      "ref": "evaluation/geetest.svg",
+      "file": "geetest.svg",
+      "sha256": "ea8a1e4dcc637dd30418f4011b899fb3d9f620b0a245c770e3e3c28730e87fa2"
+    },
+    {
+      "name": "Pipefy",
+      "id": "pipefy",
+      "family": "pipefy",
+      "split": "evaluation",
+      "ref": "evaluation/pipefy.svg",
+      "file": "pipefy.svg",
+      "sha256": "d85007b0c449ecc9dfbb4e8464db33632dd9ebfa2623e360bedfa5f23418282a"
+    },
+    {
+      "name": "Wildfly",
+      "id": "wildfly",
+      "family": "wildfly",
+      "split": "evaluation",
+      "ref": "evaluation/wildfly.svg",
+      "file": "wildfly.svg",
+      "sha256": "21d38b744044602afa7e66c4efd279145c78b1f929a0ba2de21c934863960b63"
+    },
+    {
+      "name": "freedcamp",
+      "id": "freedcamp",
+      "family": "freedcamp",
+      "split": "evaluation",
+      "ref": "evaluation/freedcamp.svg",
+      "file": "freedcamp.svg",
+      "sha256": "4f7ebc44243a72f9b04fe4647d2c6adf52d078fbf205de44c33afee9f283246d"
+    },
+    {
+      "name": "Runway",
+      "id": "runway",
+      "family": "runway",
+      "split": "evaluation",
+      "ref": "evaluation/runway.svg",
+      "file": "runway.svg",
+      "sha256": "252bf7a3fef3e310eee362040e6cf8ff08a8ee471cd22874d81cb89a959d66b4"
+    },
+    {
+      "name": "Hono",
+      "id": "hono",
+      "family": "hono",
+      "split": "evaluation",
+      "ref": "evaluation/hono.svg",
+      "file": "hono.svg",
+      "sha256": "209d4609862afd47f1a24d85844b55ee16c30a2548f4ea5a39b758b067677fd6"
+    },
+    {
+      "name": "Eraser",
+      "id": "eraser",
+      "family": "eraser",
+      "split": "evaluation",
+      "ref": "evaluation/eraser.svg",
+      "file": "eraser.svg",
+      "sha256": "90e29b79a8b810b32c4d6924491a0061d906bf6c9dae11cca13892291ed264a0"
+    },
+    {
+      "name": "Compose Multiplatform",
+      "id": "compose-multiplatform",
+      "family": "compose",
+      "split": "evaluation",
+      "ref": "evaluation/compose-multiplatform.svg",
+      "file": "compose-multiplatform.svg",
+      "sha256": "02e90576cae5c37d3e95d8b0edbddf36130fd81964995af5d4727434fcd0e21a"
+    },
+    {
+      "name": "Tealium",
+      "id": "tealium",
+      "family": "tealium",
+      "split": "evaluation",
+      "ref": "evaluation/tealium.svg",
+      "file": "tealium.svg",
+      "sha256": "9707ab144d3eb3954717dcb164d42e8245802e44d26bac7fd9d99f4274ce7f6f"
+    },
+    {
+      "name": "Dojo Toolkit",
+      "id": "dojo-toolkit",
+      "family": "dojo",
+      "split": "evaluation",
+      "ref": "evaluation/dojo-toolkit.svg",
+      "file": "dojo-toolkit.svg",
+      "sha256": "56b8e7b7922f0fa0c3b9f8e210a1526c1b0ac4cddf1157139b75715b3c062bf8"
+    },
+    {
+      "name": "React",
+      "id": "react",
+      "family": "react",
+      "split": "evaluation",
+      "ref": "evaluation/react.svg",
+      "file": "react.svg",
+      "sha256": "5e92e61da8cd87975a92074a03541c37e9541ddde9a99dcbd0af0472035c78a5"
+    },
+    {
+      "name": "Akamai",
+      "id": "akamai",
+      "family": "akamai",
+      "split": "evaluation",
+      "ref": "evaluation/akamai.svg",
+      "file": "akamai.svg",
+      "sha256": "a6f44d7e8229a4c9ce213ddc45b966eed3a0384b99a61d7bc8e92aa37117b61a"
+    },
+    {
+      "name": "Derby",
+      "id": "derby",
+      "family": "derby",
+      "split": "evaluation",
+      "ref": "evaluation/derby.svg",
+      "file": "derby.svg",
+      "sha256": "79b194df006a61b43ca36dfdf37c9b5672f6e82c67cc9d174f384d2dfb0b4aa3"
+    },
+    {
+      "name": "Fresh",
+      "id": "fresh",
+      "family": "fresh",
+      "split": "evaluation",
+      "ref": "evaluation/fresh.svg",
+      "file": "fresh.svg",
+      "sha256": "adddc2f947bd83cae9fcf5c17bd7358525278c945cdda6a9dab6badbf546a208"
+    },
+    {
+      "name": "Mailjet",
+      "id": "mailjet",
+      "family": "mailjet",
+      "split": "evaluation",
+      "ref": "evaluation/mailjet.svg",
+      "file": "mailjet.svg",
+      "sha256": "8ab572c8320566e8c130ee64e73b30e9db417b994c3b7257f014a65013512d11"
+    },
+    {
+      "name": "Netwide Assembler (NASM)",
+      "id": "nasm",
+      "family": "nasm",
+      "split": "evaluation",
+      "ref": "evaluation/nasm.svg",
+      "file": "nasm.svg",
+      "sha256": "c5da4cd2167250205062c7206d49cbed04e7fddc0bb2b2c47bc50d65e2220130"
+    },
+    {
+      "name": "GNOME",
+      "id": "gnome",
+      "family": "gnome",
+      "split": "evaluation",
+      "ref": "evaluation/gnome.svg",
+      "file": "gnome.svg",
+      "sha256": "38d4ad4d5a9c1a8b86e3ebbfcfd9b8faed47768d6762a66b63abfa93888dff4a"
+    },
+    {
+      "name": "Couchbase",
+      "id": "couchbase",
+      "family": "couchbase",
+      "split": "evaluation",
+      "ref": "evaluation/couchbase.svg",
+      "file": "couchbase.svg",
+      "sha256": "52d98a17a8c3592698af6a854f3f053f8d04af40d2b5aaaa6508bb67738b121f"
+    },
+    {
+      "name": "PayPal",
+      "id": "paypal",
+      "family": "paypal",
+      "split": "evaluation",
+      "ref": "evaluation/paypal.svg",
+      "file": "paypal.svg",
+      "sha256": "e3937499c5be3fd0f65a0152277ba4f55701f2fa4ebcc74553f1552ca8ea5226"
+    },
+    {
+      "name": "Dimer",
+      "id": "dimer",
+      "family": "dimer",
+      "split": "evaluation",
+      "ref": "evaluation/dimer.svg",
+      "file": "dimer.svg",
+      "sha256": "1c9e52846eefc50d8de194a7d6b8e719e82351b76ce572f46a2617772b19bfcf"
+    },
+    {
+      "name": "Milligram",
+      "id": "milligram",
+      "family": "milligram",
+      "split": "evaluation",
+      "ref": "evaluation/milligram.svg",
+      "file": "milligram.svg",
+      "sha256": "dfd76712d584c2226deb2a6a9c3af01a92da3585cf54f034cb8a14484f43716a"
+    },
+    {
+      "name": "Embedly",
+      "id": "embedly",
+      "family": "embedly",
+      "split": "evaluation",
+      "ref": "evaluation/embedly.svg",
+      "file": "embedly.svg",
+      "sha256": "8ef8fb4dc2409df432097da055ca84adbf95a8e4d1fa115a6f46fca3b4effb45"
+    },
+    {
+      "name": "RedwoodJS",
+      "id": "redwoodjs",
+      "family": "redwoodjs",
+      "split": "evaluation",
+      "ref": "evaluation/redwoodjs.svg",
+      "file": "redwoodjs.svg",
+      "sha256": "f814d2eb3c0881f6275f21fbc594bb457f079f6573c6880306d3e7b5704f5d3f"
+    },
+    {
+      "name": "Appbase",
+      "id": "appbaseio",
+      "family": "appbaseio",
+      "split": "evaluation",
+      "ref": "evaluation/appbaseio.svg",
+      "file": "appbaseio.svg",
+      "sha256": "017a9af88a0bdbb1e8b3b3c33c5009b82ca242a86787056d70de3a888fe28a7a"
+    },
+    {
+      "name": "ngrok",
+      "id": "ngrok",
+      "family": "ngrok",
+      "split": "evaluation",
+      "ref": "evaluation/ngrok.svg",
+      "file": "ngrok.svg",
+      "sha256": "a1aca07971ac5be8ef45c6ce627776b82e48663537441050c112aaab8b4cd214"
+    },
+    {
+      "name": "Ollama",
+      "id": "ollama",
+      "family": "ollama",
+      "split": "evaluation",
+      "ref": "evaluation/ollama.svg",
+      "file": "ollama.svg",
+      "sha256": "6d0bcda8602140cc6a2838b8da225de32a3427e40131ded47f279596fc183c9d"
+    },
+    {
+      "name": "Xamarin",
+      "id": "xamarin",
+      "family": "xamarin",
+      "split": "evaluation",
+      "ref": "evaluation/xamarin.svg",
+      "file": "xamarin.svg",
+      "sha256": "11b3c7269a6c4c95949e81ee042286656146fcae3c8506c2632d05cca41c8760"
+    },
+    {
+      "name": "Protonet",
+      "id": "protonet",
+      "family": "protonet",
+      "split": "evaluation",
+      "ref": "evaluation/protonet.svg",
+      "file": "protonet.svg",
+      "sha256": "09cd4f41fcfd70c54622e01d66b0149995dbd44479b5a8d1952c974cfb84c67b"
+    },
+    {
+      "name": "Asana",
+      "id": "asana",
+      "family": "asana",
+      "split": "evaluation",
+      "ref": "evaluation/asana.svg",
+      "file": "asana.svg",
+      "sha256": "4aebfc0ddaa90eef717ce4635c6524eb6ace742d23f5105625d08d407897c0d6"
+    },
+    {
+      "name": "Mantine",
+      "id": "mantine",
+      "family": "mantine",
+      "split": "evaluation",
+      "ref": "evaluation/mantine.svg",
+      "file": "mantine.svg",
+      "sha256": "8a028e3cb07e0b175c1c9d24446534b58188ee2d343c321ee99d37c2fd8743a1"
+    },
+    {
+      "name": "Grove",
+      "id": "grove",
+      "family": "grove",
+      "split": "evaluation",
+      "ref": "evaluation/grove.svg",
+      "file": "grove.svg",
+      "sha256": "86831d60abc4b80f05203ad4d8022a9e5a5dca877ab2148cb77e52e1de7a87d1"
+    },
+    {
+      "name": "Square",
+      "id": "square",
+      "family": "square",
+      "split": "evaluation",
+      "ref": "evaluation/square.svg",
+      "file": "square.svg",
+      "sha256": "7616bed16238f5489c14421030e705a82558cd0a08c26044d79fe5a9c0cd077c"
+    },
+    {
+      "name": "TestLodge",
+      "id": "testlodge",
+      "family": "testlodge",
+      "split": "evaluation",
+      "ref": "evaluation/testlodge.svg",
+      "file": "testlodge.svg",
+      "sha256": "0bedfa3f63c7157a4425923eb3f248e22f700433b6ecfd2a2bdb5c1c15b3518c"
+    },
+    {
+      "name": "Memgraph",
+      "id": "memgraph",
+      "family": "memgraph",
+      "split": "evaluation",
+      "ref": "evaluation/memgraph.svg",
+      "file": "memgraph.svg",
+      "sha256": "580aea8436328c649bfcbaa4072bf4f2790c38feda7ed4ef0b4b52baef048d3f"
+    },
+    {
+      "name": "Envoy",
+      "id": "envoy",
+      "family": "envoy",
+      "split": "evaluation",
+      "ref": "evaluation/envoy.svg",
+      "file": "envoy.svg",
+      "sha256": "143de197aadd660521687cb62b4a118101335150a98d73c12d05b6f3b3e9286c"
+    },
+    {
+      "name": "codecademy",
+      "id": "codecademy",
+      "family": "codecademy",
+      "split": "evaluation",
+      "ref": "evaluation/codecademy.svg",
+      "file": "codecademy.svg",
+      "sha256": "16827752a6caf65581c4d477d7d5be5d6e7dd8f63834aada32c2d1887543aeef"
+    },
+    {
+      "name": "reCAPTCHA",
+      "id": "recaptcha",
+      "family": "recaptcha",
+      "split": "evaluation",
+      "ref": "evaluation/recaptcha.svg",
+      "file": "recaptcha.svg",
+      "sha256": "7e102c7b1dfc2c3628f7819e73594eaed55bf2afe7befe35435c3020b1c13f09"
+    },
+    {
+      "name": "Mailchimp",
+      "id": "mailchimp",
+      "family": "mailchimp",
+      "split": "evaluation",
+      "ref": "evaluation/mailchimp.svg",
+      "file": "mailchimp.svg",
+      "sha256": "f26181e04ffa7542c105ced53ab3f500621a6cc9eecd33246d7312f8aac301a2"
+    },
+    {
+      "name": "Mac OS",
+      "id": "macos",
+      "family": "macos",
+      "split": "evaluation",
+      "ref": "evaluation/macos.svg",
+      "file": "macOS.svg",
+      "sha256": "5d422e758e234fc01a26de88c51d07197be64a8b0be05e03519c69f926fd75ce"
+    },
+    {
+      "name": "CloudFlare",
+      "id": "cloudflare",
+      "family": "cloudflare",
+      "split": "evaluation",
+      "ref": "evaluation/cloudflare.svg",
+      "file": "cloudflare.svg",
+      "sha256": "2e46ced5dd7706e295cd6d9787f54743f33996c400b34ad7196a8b685f97a5e0"
+    },
+    {
+      "name": "Biome",
+      "id": "biomejs",
+      "family": "biomejs",
+      "split": "evaluation",
+      "ref": "evaluation/biomejs.svg",
+      "file": "biomejs.svg",
+      "sha256": "600157e307ebc31c80971ab422ec571536f613b4e13f7f8f9dd377916ee11005"
+    },
+    {
+      "name": "RocketChat",
+      "id": "rocket-chat",
+      "family": "rocket",
+      "split": "evaluation",
+      "ref": "evaluation/rocket-chat.svg",
+      "file": "rocket-chat.svg",
+      "sha256": "929e7e6cde9348738cc38341d51f81a0fdbd34c42a14655addbeccea6832852a"
+    },
+    {
+      "name": "AppWrite",
+      "id": "appwrite",
+      "family": "appwrite",
+      "split": "evaluation",
+      "ref": "evaluation/appwrite.svg",
+      "file": "appwrite.svg",
+      "sha256": "c29565afdb917a6f7e480c65d3e2fb97fa7f9943a92213676e6923049b6e810e"
+    },
+    {
+      "name": "Haskell",
+      "id": "haskell",
+      "family": "haskell",
+      "split": "evaluation",
+      "ref": "evaluation/haskell.svg",
+      "file": "haskell.svg",
+      "sha256": "664ef757600a01ed03d35e66706a5eac37b3e4506bd1c9ceaf4405dc0b63820c"
+    },
+    {
+      "name": "TensorFlow",
+      "id": "tensorflow",
+      "family": "tensorflow",
+      "split": "evaluation",
+      "ref": "evaluation/tensorflow.svg",
+      "file": "tensorflow.svg",
+      "sha256": "81df95935125341dfa6e98885a41409a7dc9f5473bdb56ab82a6ccf35e1c9a88"
+    },
+    {
+      "name": "Delighted",
+      "id": "delighted",
+      "family": "delighted",
+      "split": "evaluation",
+      "ref": "evaluation/delighted.svg",
+      "file": "delighted.svg",
+      "sha256": "d42957055512e4fc1c27c92d4ca3c5827b1685f3ad195888d7890f30cf51e328"
+    },
+    {
+      "name": "Flat UI",
+      "id": "flat-ui",
+      "family": "flat",
+      "split": "evaluation",
+      "ref": "evaluation/flat-ui.svg",
+      "file": "flat-ui.svg",
+      "sha256": "5558f03dfccacd7ba676ebb84e5dbccc63ffcd99f13463b5f39cac30a69bdafb"
+    },
+    {
+      "name": "Pandas",
+      "id": "pandas",
+      "family": "pandas",
+      "split": "evaluation",
+      "ref": "evaluation/pandas.svg",
+      "file": "pandas.svg",
+      "sha256": "b87328c076e221e0b3e4b1b63b30706576ea3628d01bb0577c137cde525cec27"
+    },
+    {
+      "name": "Railway",
+      "id": "railway",
+      "family": "railway",
+      "split": "evaluation",
+      "ref": "evaluation/railway.svg",
+      "file": "railway.svg",
+      "sha256": "e9dbca2a49dfae645d4634359c235228c2eeec3114cf5c3bc8f047e8554176ad"
+    },
+    {
+      "name": "Composio",
+      "id": "composio",
+      "family": "composio",
+      "split": "evaluation",
+      "ref": "evaluation/composio.svg",
+      "file": "composio.svg",
+      "sha256": "1677a6b3b62d931f2a3c55b95f07b976284a8194e513eaa9e37718ddc648c751"
+    },
+    {
+      "name": "Weights & Biases",
+      "id": "wandb",
+      "family": "wandb",
+      "split": "evaluation",
+      "ref": "evaluation/wandb.svg",
+      "file": "wandb.svg",
+      "sha256": "9c3e6861edb431f99faa58088bdc1a92f9ca11cd4b4b732c0ac0ef445f0a1e63"
+    },
+    {
+      "name": "CodeSee",
+      "id": "codesee",
+      "family": "codesee",
+      "split": "evaluation",
+      "ref": "evaluation/codesee.svg",
+      "file": "codesee.svg",
+      "sha256": "c00746baefd7063881a887197d2d76710fde7b35b3257aecc45f04dd0f1ad3f8"
+    },
+    {
+      "name": "100tb",
+      "id": "100tb",
+      "family": "100tb",
+      "split": "evaluation",
+      "ref": "evaluation/100tb.svg",
+      "file": "100tb.svg",
+      "sha256": "aea16b1dbcfb34983c875f9adfab68bf62e5e213fcb0cf3f2e7f9ba61dfd6292"
+    },
+    {
+      "name": "Zube",
+      "id": "zube",
+      "family": "zube",
+      "split": "evaluation",
+      "ref": "evaluation/zube.svg",
+      "file": "zube.svg",
+      "sha256": "dc8cdf71377c9a163ffd7286397fdd226a0ea5fa7ea9b8d2df89084120eaaf2a"
+    },
+    {
+      "name": "Matplotlib",
+      "id": "matplotlib",
+      "family": "matplotlib",
+      "split": "evaluation",
+      "ref": "evaluation/matplotlib.svg",
+      "file": "matplotlib.svg",
+      "sha256": "d439fea94b3bab3357adc388b8ded6b5ef5ee97e7e6b18b65f8d52f4ea901212"
+    },
+    {
+      "name": "Mattermost",
+      "id": "mattermost",
+      "family": "mattermost",
+      "split": "evaluation",
+      "ref": "evaluation/mattermost.svg",
+      "file": "mattermost.svg",
+      "sha256": "d631e61bd3a89759204095c17ba2da2d45775f5a49f692d0aa0019c5514b9fc6"
+    },
+    {
+      "name": "Susy",
+      "id": "susy",
+      "family": "susy",
+      "split": "evaluation",
+      "ref": "evaluation/susy.svg",
+      "file": "susy.svg",
+      "sha256": "b95d1f43ee18bde61335f94e5a50b399e48780e9443d230255e474adf6247f94"
+    },
+    {
+      "name": "Nim",
+      "id": "nim-lang",
+      "family": "nim",
+      "split": "evaluation",
+      "ref": "evaluation/nim-lang.svg",
+      "file": "nim-lang.svg",
+      "sha256": "39cf44231e9c4799594447b9873b5836eafe9479cd10095a8e63a4dc2ca83bdf"
+    },
+    {
+      "name": "Lexical",
+      "id": "lexical",
+      "family": "lexical",
+      "split": "evaluation",
+      "ref": "evaluation/lexical.svg",
+      "file": "lexical.svg",
+      "sha256": "dc7a0bbb07aa9af40b82642738732f6ad9ec0c0f044f14a5fe8c3d3c62704940"
+    },
+    {
+      "name": "LevelDB",
+      "id": "leveldb",
+      "family": "leveldb",
+      "split": "evaluation",
+      "ref": "evaluation/leveldb.svg",
+      "file": "leveldb.svg",
+      "sha256": "5f4d6df7ca8d72445693f7f8510f520c33386c7e2c60511c063d01f14e840414"
+    },
+    {
+      "name": "Rush",
+      "id": "rush",
+      "family": "rush",
+      "split": "evaluation",
+      "ref": "evaluation/rush.svg",
+      "file": "rush.svg",
+      "sha256": "b6aac8e1a91ab2cedd7e0b5f2ff3db900f3386ff3990dc9255465fd3e25848bb"
+    },
+    {
+      "name": "Truffle",
+      "id": "truffle",
+      "family": "truffle",
+      "split": "evaluation",
+      "ref": "evaluation/truffle.svg",
+      "file": "truffle.svg",
+      "sha256": "18832024ec1dc65f57a95e8320883a5ee54e4105eab1b6192c54bffc034fba57"
+    },
+    {
+      "name": "C++",
+      "id": "c-plusplus",
+      "family": "c",
+      "split": "evaluation",
+      "ref": "evaluation/c-plusplus.svg",
+      "file": "c-plusplus.svg",
+      "sha256": "df7d0036bcf1349a245d78073d0c8a9c72ca4e7392790a75fa2185aa016df29e"
+    },
+    {
+      "name": "Cline",
+      "id": "cline",
+      "family": "cline",
+      "split": "evaluation",
+      "ref": "evaluation/cline.svg",
+      "file": "cline.svg",
+      "sha256": "1eced75b2d02f3207c9cba5507a8bdd77ed6845f18864a4d2d81de8be3b0d8a1"
+    },
+    {
+      "name": "Marionette.js",
+      "id": "marionette",
+      "family": "marionette",
+      "split": "evaluation",
+      "ref": "evaluation/marionette.svg",
+      "file": "marionette.svg",
+      "sha256": "f2bc8b13260cf0e929b804a9e6d638872195797999a034f00ed09e3776abe19c"
+    },
+    {
+      "name": "Markdown",
+      "id": "markdown",
+      "family": "markdown",
+      "split": "evaluation",
+      "ref": "evaluation/markdown.svg",
+      "file": "markdown.svg",
+      "sha256": "5ec0af0ac1fe4d57bb55285d273f7c9f1e8ae853f78e25289aad382026b5751a"
+    },
+    {
+      "name": "Grav",
+      "id": "grav",
+      "family": "grav",
+      "split": "evaluation",
+      "ref": "evaluation/grav.svg",
+      "file": "grav.svg",
+      "sha256": "558225047797bb962a0f712208091ded343e658663f6870f7c36dce0246d88e9"
+    },
+    {
+      "name": "OpenZeppelin",
+      "id": "open-zeppelin",
+      "family": "open",
+      "split": "evaluation",
+      "ref": "evaluation/open-zeppelin.svg",
+      "file": "open-zeppelin.svg",
+      "sha256": "6bd7779a3d6c51e6af3e7bfc80188420f4690b9e793fee878fe4023137d9d672"
+    },
+    {
+      "name": "octoDNS",
+      "id": "octodns",
+      "family": "octodns",
+      "split": "evaluation",
+      "ref": "evaluation/octodns.svg",
+      "file": "octodns.svg",
+      "sha256": "27db4bf3d471ace0f9454d4be7ef68fa3cb1823419267fccfaaef35a24ca5e4d"
+    },
+    {
+      "name": "Dynatrace",
+      "id": "dynatrace",
+      "family": "dynatrace",
+      "split": "evaluation",
+      "ref": "evaluation/dynatrace.svg",
+      "file": "dynatrace.svg",
+      "sha256": "bfa64ec902236b97163300232130c96bb3a50bb634ef9b2e7acca301e8572174"
+    },
+    {
+      "name": "Spring",
+      "id": "spring",
+      "family": "spring",
+      "split": "evaluation",
+      "ref": "evaluation/spring.svg",
+      "file": "spring.svg",
+      "sha256": "bc6802b2a46fdaaf06f0fdfde51fb0bb40f69a9f277de86c91c16f65b443da02"
+    },
+    {
+      "name": "Godot",
+      "id": "godot",
+      "family": "godot",
+      "split": "evaluation",
+      "ref": "evaluation/godot.svg",
+      "file": "godot.svg",
+      "sha256": "31c4b33c4dda48024b2f8d6f777aa53154ccca3ad52b367f6d6d884d09770559"
+    },
+    {
+      "name": "Typescript",
+      "id": "typescript",
+      "family": "typescript",
+      "split": "evaluation",
+      "ref": "evaluation/typescript.svg",
+      "file": "typescript.svg",
+      "sha256": "18fdbd84ea8058ef6522dfb54222a1a16494326340aad7db629b710a409a7b2a"
+    },
+    {
+      "name": "esbuild",
+      "id": "esbuild",
+      "family": "esbuild",
+      "split": "evaluation",
+      "ref": "evaluation/esbuild.svg",
+      "file": "esbuild.svg",
+      "sha256": "34ae34aa60f40bd61619b69856edc15bb39fa5123a460dfceac7376efee6c8d8"
+    },
+    {
+      "name": "Skaffolder",
+      "id": "skaffolder",
+      "family": "skaffolder",
+      "split": "evaluation",
+      "ref": "evaluation/skaffolder.svg",
+      "file": "skaffolder.svg",
+      "sha256": "8a8e7ffab703e278875db7890fea1ca634e7ba559c0405fe2a14aa40ee5440d5"
+    },
+    {
+      "name": "OAuth",
+      "id": "oauth",
+      "family": "oauth",
+      "split": "evaluation",
+      "ref": "evaluation/oauth.svg",
+      "file": "oauth.svg",
+      "sha256": "53120af27ee79b4d522ad5231333f3ab32c998dcbd33d012ff302f05cf479f75"
+    },
+    {
+      "name": "JSS",
+      "id": "jss",
+      "family": "jss",
+      "split": "evaluation",
+      "ref": "evaluation/jss.svg",
+      "file": "jss.svg",
+      "sha256": "d48b3ca513294ef54162d75db00c0123dba9f50abbc1341b6e3502a567d95e24"
+    },
+    {
+      "name": "MySQL",
+      "id": "mysql",
+      "family": "mysql",
+      "split": "evaluation",
+      "ref": "evaluation/mysql.svg",
+      "file": "mysql.svg",
+      "sha256": "85641cac1823dc9cade9f85b48c485bff953b28af2e6068575ae723cd72af29f"
+    },
+    {
+      "name": "Open AI",
+      "id": "openai",
+      "family": "openai",
+      "split": "evaluation",
+      "ref": "evaluation/openai.svg",
+      "file": "openai.svg",
+      "sha256": "cbfbbb2caaf36e8ea74c1ef8a16d93274f8e666a6789c49079a36293949ac27a"
+    },
+    {
+      "name": "Perf Rocks",
+      "id": "perf-rocks",
+      "family": "perf",
+      "split": "evaluation",
+      "ref": "evaluation/perf-rocks.svg",
+      "file": "perf-rocks.svg",
+      "sha256": "508232faace10936883d07726e263d3689eac543806cdb9823278a858d481965"
+    },
+    {
+      "name": "Sysdig",
+      "id": "sysdig",
+      "family": "sysdig",
+      "split": "evaluation",
+      "ref": "evaluation/sysdig.svg",
+      "file": "sysdig.svg",
+      "sha256": "b22014be9ecf64eeb0560e35f15bd86c95a86934f5c744d79399ad0039312290"
+    },
+    {
+      "name": "Open GL",
+      "id": "opengl",
+      "family": "opengl",
+      "split": "evaluation",
+      "ref": "evaluation/opengl.svg",
+      "file": "opengl.svg",
+      "sha256": "3cd1afeab284dcdc89556b443e02414d05a39a54b256d6b8a63760f871e00594"
+    },
+    {
+      "name": "redux-saga",
+      "id": "redux-saga",
+      "family": "redux",
+      "split": "evaluation",
+      "ref": "evaluation/redux-saga.svg",
+      "file": "redux-saga.svg",
+      "sha256": "fb80b9a9407623dc543d8898e3e40f98570b60e16180356ede331674296ff8dd"
+    },
+    {
+      "name": "Logstash",
+      "id": "logstash",
+      "family": "logstash",
+      "split": "evaluation",
+      "ref": "evaluation/logstash.svg",
+      "file": "logstash.svg",
+      "sha256": "c282a3130c45dd6189c9212db0bc73630b5070315e83f0b92e902a3cefe22ac6"
+    },
+    {
+      "name": "Gulp",
+      "id": "gulp",
+      "family": "gulp",
+      "split": "evaluation",
+      "ref": "evaluation/gulp.svg",
+      "file": "gulp.svg",
+      "sha256": "845392d98c9abb74bef6d15ffca8f42206dbb0594acfc0cb753c38b7bc4a4617"
+    },
+    {
+      "name": "Builder",
+      "id": "builder-io",
+      "family": "builder",
+      "split": "evaluation",
+      "ref": "evaluation/builder-io.svg",
+      "file": "builder-io.svg",
+      "sha256": "5839ddfdf4fdfbbbd2976e82246fa734316fb03c942abfc5cbad57adba95deaf"
+    },
+    {
+      "name": "Qwik",
+      "id": "qwik",
+      "family": "qwik",
+      "split": "evaluation",
+      "ref": "evaluation/qwik.svg",
+      "file": "qwik.svg",
+      "sha256": "155c99bc4b68b92a35aed32a3a576ba0801af4160f9394796bc96be673b71b31"
+    },
+    {
+      "name": "Bazel",
+      "id": "bazel",
+      "family": "bazel",
+      "split": "evaluation",
+      "ref": "evaluation/bazel.svg",
+      "file": "bazel.svg",
+      "sha256": "b62cc2ded66a9e9ee0f316eebde2ed1b6cdbc37f46850bf760f61e3966ccd355"
+    },
+    {
+      "name": "Speaker Deck",
+      "id": "speakerdeck",
+      "family": "speakerdeck",
+      "split": "evaluation",
+      "ref": "evaluation/speakerdeck.svg",
+      "file": "speakerdeck.svg",
+      "sha256": "aa2ac8f27fc0e1a800c2920cbfe0e50153c44784b42a626863598f7d5ec7491d"
+    },
+    {
+      "name": "Anthropic",
+      "id": "anthropic",
+      "family": "anthropic",
+      "split": "evaluation",
+      "ref": "evaluation/anthropic.svg",
+      "file": "anthropic.svg",
+      "sha256": "20cb7f6611e7eb058425e1ee391429d0bf667ea2f3ff38992d5105c1e891ee8d"
+    },
+    {
+      "name": "Evergreen",
+      "id": "evergreen",
+      "family": "evergreen",
+      "split": "evaluation",
+      "ref": "evaluation/evergreen.svg",
+      "file": "evergreen.svg",
+      "sha256": "0c322a375b97b5e70c2029ab9574d94fed740599d2e36eb344eea3f4e7e08993"
+    },
+    {
+      "name": "Hexo",
+      "id": "hexo",
+      "family": "hexo",
+      "split": "evaluation",
+      "ref": "evaluation/hexo.svg",
+      "file": "hexo.svg",
+      "sha256": "10b60cda78af2ffc185587da329c269fa82c84c9182281d76fe4aa2e1594ec5e"
+    },
+    {
+      "name": "Vultr",
+      "id": "vultr",
+      "family": "vultr",
+      "split": "evaluation",
+      "ref": "evaluation/vultr.svg",
+      "file": "vultr.svg",
+      "sha256": "c9c99caabd4e4e663d290c0cd9872cd7f4ad12be9785bffb776574e1a03f3807"
+    },
+    {
+      "name": "Github",
+      "id": "github",
+      "family": "github",
+      "split": "evaluation",
+      "ref": "evaluation/github.svg",
+      "file": "github.svg",
+      "sha256": "8657379527b10a0949b37120d24a2c7bacc273c116ad1fc548771b213cc44b61"
+    },
+    {
+      "name": "Archlinux",
+      "id": "archlinux",
+      "family": "archlinux",
+      "split": "evaluation",
+      "ref": "evaluation/archlinux.svg",
+      "file": "archlinux.svg",
+      "sha256": "56ac456dc63b85a944c9bdc3147f2dc4cd76e87c82334461991be1fadec7cbb5"
+    },
+    {
+      "name": "Valkey",
+      "id": "valkey",
+      "family": "valkey",
+      "split": "evaluation",
+      "ref": "evaluation/valkey.svg",
+      "file": "valkey.svg",
+      "sha256": "b4da7314f7c16ffa7df7217dcb1e81457bb436fc31a2aa96ecc9075df5635239"
+    },
+    {
+      "name": "Rancher",
+      "id": "rancher",
+      "family": "rancher",
+      "split": "evaluation",
+      "ref": "evaluation/rancher.svg",
+      "file": "rancher.svg",
+      "sha256": "c045ef71be59897d1b18e62325d0fb675a23e33208f9978576b02da7a3a49dfa"
+    },
+    {
+      "name": "Launchrock",
+      "id": "launchrock",
+      "family": "launchrock",
+      "split": "evaluation",
+      "ref": "evaluation/launchrock.svg",
+      "file": "launchrock.svg",
+      "sha256": "410a568d6f29047e1e7cefdbfcb542fb26d6d5250974d9fb69e350807c50524a"
+    },
+    {
+      "name": "Keen IO",
+      "id": "keen",
+      "family": "keen",
+      "split": "evaluation",
+      "ref": "evaluation/keen.svg",
+      "file": "keen.svg",
+      "sha256": "d25e8e2c7a63f0e8f6db5a9884dcf81a3006462580d02f1087a484150e4b7efd"
+    },
+    {
+      "name": "OpenSearch",
+      "id": "opensearch",
+      "family": "opensearch",
+      "split": "evaluation",
+      "ref": "evaluation/opensearch.svg",
+      "file": "opensearch.svg",
+      "sha256": "a096fa63ca978f46c01984761fe60b9a374db09b58b83a9952b6e6e89bfcc992"
+    },
+    {
+      "name": "Firebase",
+      "id": "firebase",
+      "family": "firebase",
+      "split": "evaluation",
+      "ref": "evaluation/firebase.svg",
+      "file": "firebase.svg",
+      "sha256": "f2680f5c51817c50622351bd4e897f8640bd0970357dedfd695ce8d7196db22d"
+    },
+    {
+      "name": "HostGator",
+      "id": "hostgator",
+      "family": "hostgator",
+      "split": "evaluation",
+      "ref": "evaluation/hostgator.svg",
+      "file": "hostgator.svg",
+      "sha256": "998d6007117ac2967879e20ef723074ccf8eb299a3c80fdfb862128ce4824815"
+    },
+    {
+      "name": "osquery",
+      "id": "osquery",
+      "family": "osquery",
+      "split": "evaluation",
+      "ref": "evaluation/osquery.svg",
+      "file": "osquery.svg",
+      "sha256": "b5c6568a5002c85bd30d9559c11a4583e380f9c5cce885d6fdcdc9ddfb2f1163"
+    },
+    {
+      "name": "Mastercard",
+      "id": "mastercard",
+      "family": "mastercard",
+      "split": "evaluation",
+      "ref": "evaluation/mastercard.svg",
+      "file": "mastercard.svg",
+      "sha256": "27a5d0f730b7cf2ca65eafc1c4c970176d19af81b2051259481d4fe18ced1ea3"
+    },
+    {
+      "name": "WebTorrent",
+      "id": "webtorrent",
+      "family": "webtorrent",
+      "split": "evaluation",
+      "ref": "evaluation/webtorrent.svg",
+      "file": "webtorrent.svg",
+      "sha256": "368418466e15dfc716536674536ae362588d881d27cae724ba582a7ed1d2fb2e"
+    },
+    {
+      "name": "PostCSS",
+      "id": "postcss",
+      "family": "postcss",
+      "split": "evaluation",
+      "ref": "evaluation/postcss.svg",
+      "file": "postcss.svg",
+      "sha256": "78b716d3238847b518f7bea6018651c7cb09f3dae0bc5675fd92fae831be034e"
+    },
+    {
+      "name": "Lerna",
+      "id": "lerna",
+      "family": "lerna",
+      "split": "evaluation",
+      "ref": "evaluation/lerna.svg",
+      "file": "lerna.svg",
+      "sha256": "ab515991d9f4a54442b76b9e464ebfc76121bf686474353f6f6797a8a9c75e17"
+    },
+    {
+      "name": "daily.dev",
+      "id": "dailydev",
+      "family": "dailydev",
+      "split": "evaluation",
+      "ref": "evaluation/dailydev.svg",
+      "file": "dailydev.svg",
+      "sha256": "a6f7a964a004dbec08d5499d140f8ec154bc0f9e459ea4b613715ffa34561297"
+    },
+    {
+      "name": "Booqable",
+      "id": "booqable",
+      "family": "booqable",
+      "split": "evaluation",
+      "ref": "evaluation/booqable.svg",
+      "file": "booqable.svg",
+      "sha256": "c15d1bd36b569b93062560e042f113915168052e8e0523be038977c6f0d38497"
+    },
+    {
+      "name": "Vuetify",
+      "id": "vuetifyjs",
+      "family": "vuetifyjs",
+      "split": "evaluation",
+      "ref": "evaluation/vuetifyjs.svg",
+      "file": "vuetifyjs.svg",
+      "sha256": "6918cdf60a4ddae22848feef2cf1e5a0b5349d3776c569aecc7c4b7606f8cecb"
+    },
+    {
+      "name": "Browsersync",
+      "id": "browsersync",
+      "family": "browsersync",
+      "split": "evaluation",
+      "ref": "evaluation/browsersync.svg",
+      "file": "browsersync.svg",
+      "sha256": "5ef2f4d3d41841f069200dee6cf26b9e8fdfd9e7c70a3ccfd433d9ecdfbd1350"
+    },
+    {
+      "name": "Get Your Guide",
+      "id": "getyourguide",
+      "family": "getyourguide",
+      "split": "evaluation",
+      "ref": "evaluation/getyourguide.svg",
+      "file": "getyourguide.svg",
+      "sha256": "d3f1cbfc59449601c3b434adf48bb58ffe125b99e4a3062f2db555ac66a11b7e"
+    },
+    {
+      "name": "OpenAPI",
+      "id": "openapi",
+      "family": "openapi",
+      "split": "evaluation",
+      "ref": "evaluation/openapi.svg",
+      "file": "openapi.svg",
+      "sha256": "769fb3fd1bc22ee5194b9c80ebfa0d6bf18340420c8bbf3f4abe2f7977e36874"
+    },
+    {
+      "name": "Capacitor",
+      "id": "capacitorjs",
+      "family": "capacitorjs",
+      "split": "evaluation",
+      "ref": "evaluation/capacitorjs.svg",
+      "file": "capacitorjs.svg",
+      "sha256": "0ce2f99e7b92d019f9bbedfc4162a77d055b49275fa5693d6505330278a57c13"
+    },
+    {
+      "name": "Drools",
+      "id": "drools",
+      "family": "drools",
+      "split": "evaluation",
+      "ref": "evaluation/drools.svg",
+      "file": "drools.svg",
+      "sha256": "a5ef199ff7c2043372471575e498031b618ac0ed4b8e7da44df5f97e83e1cda8"
+    },
+    {
+      "name": "fal",
+      "id": "fal",
+      "family": "fal",
+      "split": "evaluation",
+      "ref": "evaluation/fal.svg",
+      "file": "fal.svg",
+      "sha256": "a547481ebc53420bb99d0c89bc79a9e428c5ccb378fd1350a8b2cd748342ffdb"
+    },
+    {
+      "name": "Pusher",
+      "id": "pusher",
+      "family": "pusher",
+      "split": "evaluation",
+      "ref": "evaluation/pusher.svg",
+      "file": "pusher.svg",
+      "sha256": "d71447711250a62d8f0fd59f16698f04ed02a4504b2cdf1baaa1d62efd114124"
+    },
+    {
+      "name": "Tauri",
+      "id": "tauri",
+      "family": "tauri",
+      "split": "evaluation",
+      "ref": "evaluation/tauri.svg",
+      "file": "tauri.svg",
+      "sha256": "77a71c729eab7ec3a507e32690a3df193480b0883f45408f111e78dc52532e36"
+    },
+    {
+      "name": "Zorin OS",
+      "id": "zorin-os",
+      "family": "zorin",
+      "split": "evaluation",
+      "ref": "evaluation/zorin-os.svg",
+      "file": "zorin-os.svg",
+      "sha256": "77c5ddc3fc072b54fb19fbc4676d29afae31da7b76b05749362cda450f693395"
+    },
+    {
+      "name": "Dropzone",
+      "id": "dropzone",
+      "family": "dropzone",
+      "split": "evaluation",
+      "ref": "evaluation/dropzone.svg",
+      "file": "dropzone.svg",
+      "sha256": "23eda13eb94ff340ba2733c04271022447db484b4d3ea84ed66ed2720cf5d35a"
+    },
+    {
+      "name": "FloydHub",
+      "id": "floydhub",
+      "family": "floydhub",
+      "split": "evaluation",
+      "ref": "evaluation/floydhub.svg",
+      "file": "floydhub.svg",
+      "sha256": "e5210b0f0a7f9e5228787c14b31c3b65544230cc2fce268cceda405361e2ff7a"
+    },
+    {
+      "name": "Codex",
+      "id": "codex",
+      "family": "codex",
+      "split": "evaluation",
+      "ref": "evaluation/codex.svg",
+      "file": "codex.svg",
+      "sha256": "b1378af095cdcbb5d3e314c2c49ff8f266b708acad7069725755adf4899ddbf6"
+    },
+    {
+      "name": "Gitlab",
+      "id": "gitlab",
+      "family": "gitlab",
+      "split": "evaluation",
+      "ref": "evaluation/gitlab.svg",
+      "file": "gitlab.svg",
+      "sha256": "a1ec38e6b339a6309bc2241895e2d2d0905cca25df04fc7ee95c0989637b69d1"
+    },
+    {
+      "name": "Codio",
+      "id": "codio",
+      "family": "codio",
+      "split": "evaluation",
+      "ref": "evaluation/codio.svg",
+      "file": "codio.svg",
+      "sha256": "d2bfaf4277b21786d9edc42a4084bedd651f769b56aedcf53a204d7c75948e95"
+    },
+    {
+      "name": "Mailgun",
+      "id": "mailgun",
+      "family": "mailgun",
+      "split": "evaluation",
+      "ref": "evaluation/mailgun.svg",
+      "file": "mailgun.svg",
+      "sha256": "995f6e35af907e384cf616cdb63d63b40050288235f150a01a7ba71e0c97fd78"
+    },
+    {
+      "name": "Prettier",
+      "id": "prettier",
+      "family": "prettier",
+      "split": "evaluation",
+      "ref": "evaluation/prettier.svg",
+      "file": "prettier.svg",
+      "sha256": "7a84c98cf3ec8d2ac1e57a5811a85784bec8872247d61b143c3605ea55df5c8a"
+    },
+    {
+      "name": "Micro",
+      "id": "micro",
+      "family": "micro",
+      "split": "evaluation",
+      "ref": "evaluation/micro.svg",
+      "file": "micro.svg",
+      "sha256": "1d2d56d39ca4b285578ca297927e3656dbabe922c14980256e0b70534cf4acff"
+    },
+    {
+      "name": "Lookback",
+      "id": "lookback",
+      "family": "lookback",
+      "split": "evaluation",
+      "ref": "evaluation/lookback.svg",
+      "file": "lookback.svg",
+      "sha256": "43ca155fd76c3b189777c3486479b6dbb623dd69631148d94148f2aeebb686f2"
+    },
+    {
+      "name": "Ganache",
+      "id": "ganache",
+      "family": "ganache",
+      "split": "evaluation",
+      "ref": "evaluation/ganache.svg",
+      "file": "ganache.svg",
+      "sha256": "e40997eb41a66906f7a3ff856b2b9e1f327ccf63151ca4948fe366d0fd1073af"
+    },
+    {
+      "name": "Blogger",
+      "id": "blogger",
+      "family": "blogger",
+      "split": "evaluation",
+      "ref": "evaluation/blogger.svg",
+      "file": "blogger.svg",
+      "sha256": "6261a619033fcfab2510528699352c74c8da9a1b6dad8a26819c9b32dcf4565d"
+    },
+    {
+      "name": "Adonis",
+      "id": "adonisjs",
+      "family": "adonisjs",
+      "split": "evaluation",
+      "ref": "evaluation/adonisjs.svg",
+      "file": "adonisjs.svg",
+      "sha256": "967df9f0fe09bf24322b440b18054d22202fb6397cc8f6c1e478ffde879c4e26"
+    },
+    {
+      "name": "AppSignal",
+      "id": "appsignal",
+      "family": "appsignal",
+      "split": "evaluation",
+      "ref": "evaluation/appsignal.svg",
+      "file": "appsignal.svg",
+      "sha256": "568b4a4fd8c739a5ead436364128bfdcbc6aa88aa0519173ba2eb635e5cf027c"
+    },
+    {
+      "name": "Go",
+      "id": "go",
+      "family": "go",
+      "split": "evaluation",
+      "ref": "evaluation/go.svg",
+      "file": "go.svg",
+      "sha256": "7e80db03188592d21b9bb436c8dcafe4811be1b2f3d84a34078eb7bccd6e7d43"
+    },
+    {
+      "name": "Waypoint",
+      "id": "waypoint",
+      "family": "waypoint",
+      "split": "evaluation",
+      "ref": "evaluation/waypoint.svg",
+      "file": "waypoint.svg",
+      "sha256": "5b2e4dfb577c83b9c89a664c6877ee7f3cadc4edae338b1415c4914ae287351d"
+    },
+    {
+      "name": "Hanami",
+      "id": "hanami",
+      "family": "hanami",
+      "split": "evaluation",
+      "ref": "evaluation/hanami.svg",
+      "file": "hanami.svg",
+      "sha256": "db2e0724075d244431241849e475091b661011c790c3821d1401885d680397bb"
+    },
+    {
+      "name": "Jina AI",
+      "id": "jina",
+      "family": "jina",
+      "split": "evaluation",
+      "ref": "evaluation/jina.svg",
+      "file": "jina.svg",
+      "sha256": "17e26e41fdb1c970b7c38001b61cff7fc5b4d3990e5053d53359e9be5dda1e66"
+    },
+    {
+      "name": "Wicket",
+      "id": "wicket",
+      "family": "wicket",
+      "split": "evaluation",
+      "ref": "evaluation/wicket.svg",
+      "file": "wicket.svg",
+      "sha256": "b3d290beb696560801c16f136f3ad8e2716bb040c330ea1a49121c8057b0b56b"
+    },
+    {
+      "name": "DreamHost",
+      "id": "dreamhost",
+      "family": "dreamhost",
+      "split": "evaluation",
+      "ref": "evaluation/dreamhost.svg",
+      "file": "dreamhost.svg",
+      "sha256": "3e81d994966a3be6961f87f9ce9c26fd70086feef21299afedc41f28706a9d94"
+    },
+    {
+      "name": "tumblr",
+      "id": "tumblr",
+      "family": "tumblr",
+      "split": "evaluation",
+      "ref": "evaluation/tumblr.svg",
+      "file": "tumblr.svg",
+      "sha256": "83e07978b3e05c417420b28d24a8518b7fedb4a8a53ea7b4f16c7a43406cf04c"
+    },
+    {
+      "name": "Clojure",
+      "id": "clojure",
+      "family": "clojure",
+      "split": "evaluation",
+      "ref": "evaluation/clojure.svg",
+      "file": "clojure.svg",
+      "sha256": "82c5fe82ca6a16e45f95ae493a07da31742a85476c11dedf9889451fa33f30fd"
+    },
+    {
+      "name": "geekbot",
+      "id": "geekbot",
+      "family": "geekbot",
+      "split": "evaluation",
+      "ref": "evaluation/geekbot.svg",
+      "file": "geekbot.svg",
+      "sha256": "7004c5596498edda9e49f9a835d0ce0a63c25fa20ae58f5f88065f1f3b066362"
+    },
+    {
+      "name": "SugarSS",
+      "id": "sugarss",
+      "family": "sugarss",
+      "split": "evaluation",
+      "ref": "evaluation/sugarss.svg",
+      "file": "sugarss.svg",
+      "sha256": "6199b90526ebd38e27292bb263fe67f1b427db74d3a5a70d4c0e80e3dde86b66"
+    },
+    {
+      "name": "Incident",
+      "id": "incident",
+      "family": "incident",
+      "split": "evaluation",
+      "ref": "evaluation/incident.svg",
+      "file": "incident.svg",
+      "sha256": "e5a6ba2934dc7e0b60d31f6b563d80aaad6530d36601517e905e456f64cabd93"
+    },
+    {
+      "name": "zeroheight",
+      "id": "zeroheight",
+      "family": "zeroheight",
+      "split": "evaluation",
+      "ref": "evaluation/zeroheight.svg",
+      "file": "zeroheight.svg",
+      "sha256": "6984e6f24ea99a47772b5bd6782c56f92f1e5a5069b02ef85659c5fe4e114fd1"
+    },
+    {
+      "name": "Taskade",
+      "id": "taskade",
+      "family": "taskade",
+      "split": "evaluation",
+      "ref": "evaluation/taskade.svg",
+      "file": "taskade.svg",
+      "sha256": "2c14f6e5974dbb067fce8725b7a34f2b154d664e9f40763329420e3e1c58e4a4"
+    },
+    {
+      "name": "NocoDB",
+      "id": "nocodb",
+      "family": "nocodb",
+      "split": "evaluation",
+      "ref": "evaluation/nocodb.svg",
+      "file": "nocodb.svg",
+      "sha256": "7dbccd48fcb12b1c0d175d04ac0f53a5c865639d4e196bdce8d854ee4ef376d6"
+    },
+    {
+      "name": "New Relic",
+      "id": "new-relic",
+      "family": "new",
+      "split": "evaluation",
+      "ref": "evaluation/new-relic.svg",
+      "file": "new-relic.svg",
+      "sha256": "8779f0a64c157d16de6aec3c86b1b879fe213df817677e7f81c5f59e323b51a1"
+    },
+    {
+      "name": "Vault",
+      "id": "vault",
+      "family": "vault",
+      "split": "evaluation",
+      "ref": "evaluation/vault.svg",
+      "file": "vault.svg",
+      "sha256": "3a8c3e06d6027b4229521633c70b95082880f3fbde1e28b4b33537d2f0b68470"
+    },
+    {
+      "name": "box",
+      "id": "box",
+      "family": "box",
+      "split": "evaluation",
+      "ref": "evaluation/box.svg",
+      "file": "box.svg",
+      "sha256": "b6bdb02ac6c6c9ace82f5f570f0165167c6782cad01e14124de3c9a56f24495a"
+    },
+    {
+      "name": "Bitrise",
+      "id": "bitrise",
+      "family": "bitrise",
+      "split": "evaluation",
+      "ref": "evaluation/bitrise.svg",
+      "file": "bitrise.svg",
+      "sha256": "3befb817b8ff154b31680e5276decddf6527dda44adb04c7b4a4d83c7653791a"
+    },
+    {
+      "name": "Yeoman",
+      "id": "yeoman",
+      "family": "yeoman",
+      "split": "evaluation",
+      "ref": "evaluation/yeoman.svg",
+      "file": "yeoman.svg",
+      "sha256": "f9d1969da5416442344250d76fed974babed82e2769900b44f06dc930c1b903d"
+    },
+    {
+      "name": "Lucene",
+      "id": "lucene",
+      "family": "lucene",
+      "split": "evaluation",
+      "ref": "evaluation/lucene.svg",
+      "file": "lucene.svg",
+      "sha256": "971e15200a2b765f56a723b8f6f012a06e9341af40779aab814be161b5606843"
+    },
+    {
+      "name": "Koa",
+      "id": "koa",
+      "family": "koa",
+      "split": "evaluation",
+      "ref": "evaluation/koa.svg",
+      "file": "koa.svg",
+      "sha256": "2910788fea87336d32f2fdff1ba928387ca0f88cb1aaa9b5467c7f995654391e"
+    },
+    {
+      "name": "Hibernate",
+      "id": "hibernate",
+      "family": "hibernate",
+      "split": "evaluation",
+      "ref": "evaluation/hibernate.svg",
+      "file": "hibernate.svg",
+      "sha256": "ad4a3e9d7e08ef6fab184dc07a8032fe8e3d1d27b837a4cc69ccc16c2becc550"
+    },
+    {
+      "name": "Mem0",
+      "id": "mem0",
+      "family": "mem0",
+      "split": "evaluation",
+      "ref": "evaluation/mem0.svg",
+      "file": "mem0.svg",
+      "sha256": "0b1c8b9cd926099611c7f6e529f4a431bcde8ed709fa99fbf11497ebe13d1b44"
+    },
+    {
+      "name": "SST",
+      "id": "sst",
+      "family": "sst",
+      "split": "evaluation",
+      "ref": "evaluation/sst.svg",
+      "file": "sst.svg",
+      "sha256": "b1f9fbba036381870302cfc8305059cc9fae9a3dc45623d5c39d09a0ae1db81d"
+    },
+    {
+      "name": "KDE",
+      "id": "kde",
+      "family": "kde",
+      "split": "evaluation",
+      "ref": "evaluation/kde.svg",
+      "file": "kde.svg",
+      "sha256": "fced76cf4dca0e6a75df8cbdf4d317894295d2874586b59c02ff9b31b825e4f3"
+    },
+    {
+      "name": "Handlebars",
+      "id": "handlebars",
+      "family": "handlebars",
+      "split": "evaluation",
+      "ref": "evaluation/handlebars.svg",
+      "file": "handlebars.svg",
+      "sha256": "d979d341506e305bfaf4f537916e98d1bb67de3a55b03b6886b45eaf7b006e84"
+    },
+    {
+      "name": "Tuple",
+      "id": "tuple",
+      "family": "tuple",
+      "split": "evaluation",
+      "ref": "evaluation/tuple.svg",
+      "file": "tuple.svg",
+      "sha256": "e8e2367dc2aca84b849c7b52edb23ae759995d7af950e13ed8ce3c44ef757f06"
+    },
+    {
+      "name": "Aider",
+      "id": "aider",
+      "family": "aider",
+      "split": "evaluation",
+      "ref": "evaluation/aider.svg",
+      "file": "aider.svg",
+      "sha256": "7158f1715bdbb9b3351f3c06f7e8fbfa67bab62573adcec96447aad2e7e0cb47"
+    },
+    {
+      "name": "Botanalytics",
+      "id": "botanalytics",
+      "family": "botanalytics",
+      "split": "evaluation",
+      "ref": "evaluation/botanalytics.svg",
+      "file": "botanalytics.svg",
+      "sha256": "ffb52ec5031c4802efad99170c02e20db8bcda9898cad8b150c58e9f263078d6"
+    },
+    {
+      "name": "webhooks",
+      "id": "webhooks",
+      "family": "webhooks",
+      "split": "evaluation",
+      "ref": "evaluation/webhooks.svg",
+      "file": "webhooks.svg",
+      "sha256": "885b182bff58453a8606e05fb1c31e02788ff7de86d0aaf68b7bc3a80c922bb1"
+    },
+    {
+      "name": "Mercurial",
+      "id": "mercurial",
+      "family": "mercurial",
+      "split": "evaluation",
+      "ref": "evaluation/mercurial.svg",
+      "file": "mercurial.svg",
+      "sha256": "29292be14fd938e2fb129be5e6156e16381feafdc03aa789ae25341e0c08e55a"
+    },
+    {
+      "name": "Aerogear",
+      "id": "aerogear",
+      "family": "aerogear",
+      "split": "evaluation",
+      "ref": "evaluation/aerogear.svg",
+      "file": "aerogear.svg",
+      "sha256": "4116cce99fdf0b41050f5207f2b67a17a0ed0dd7ae8fa6936fe05a026f24061c"
+    },
+    {
+      "name": "Highcharts",
+      "id": "highcharts",
+      "family": "highcharts",
+      "split": "evaluation",
+      "ref": "evaluation/highcharts.svg",
+      "file": "highcharts.svg",
+      "sha256": "35e872525f1afc98d8b4af15f2a862bffd0695d67c111d33f153c256adcb6b6d"
+    },
+    {
+      "name": "RocksDB",
+      "id": "rocksdb",
+      "family": "rocksdb",
+      "split": "evaluation",
+      "ref": "evaluation/rocksdb.svg",
+      "file": "rocksdb.svg",
+      "sha256": "3a393af0a125c3fa5b8252c8972cd37a55c1a7ff7d15905a8f697340a623f056"
+    },
+    {
+      "name": "Aha!",
+      "id": "aha",
+      "family": "aha",
+      "split": "evaluation",
+      "ref": "evaluation/aha.svg",
+      "file": "aha.svg",
+      "sha256": "5d45641865eda6fa8295d33200276c1c313f08534f27f1687f8967c108c151d2"
+    },
+    {
+      "name": "Prismic",
+      "id": "prismic",
+      "family": "prismic",
+      "split": "evaluation",
+      "ref": "evaluation/prismic.svg",
+      "file": "prismic.svg",
+      "sha256": "b610813e4f503dd75436842f6606e719119d563df7632d5c6e2a8fc92cdbf1ef"
+    },
+    {
+      "name": "ActiveCampaign",
+      "id": "active-campaign",
+      "family": "active",
+      "split": "evaluation",
+      "ref": "evaluation/active-campaign.svg",
+      "file": "active-campaign.svg",
+      "sha256": "c7c73b57a0861602b970a3f96c6d984958204724820ed27ec4428bc02c8247ad"
+    },
+    {
+      "name": "Java",
+      "id": "java",
+      "family": "java",
+      "split": "evaluation",
+      "ref": "evaluation/java.svg",
+      "file": "java.svg",
+      "sha256": "36ebe401ea64b8800b1c17cbf3c4cbc77c5cb6de3c4a787cfedbc39dd415078f"
+    },
+    {
+      "name": "Forest",
+      "id": "forest",
+      "family": "forest",
+      "split": "evaluation",
+      "ref": "evaluation/forest.svg",
+      "file": "forest.svg",
+      "sha256": "17cda9a280b75c9c93080d9dd525d9eb2ea8ac0f328292ee522536d47555b4eb"
+    },
+    {
+      "name": "Stitch",
+      "id": "stitch",
+      "family": "stitch",
+      "split": "evaluation",
+      "ref": "evaluation/stitch.svg",
+      "file": "stitch.svg",
+      "sha256": "440c56f066f6539ee9e56496c057f636b7fc26e3422ffc57b64b767e7e075d12"
+    },
+    {
+      "name": "Olark",
+      "id": "olark",
+      "family": "olark",
+      "split": "evaluation",
+      "ref": "evaluation/olark.svg",
+      "file": "olark.svg",
+      "sha256": "542e51ceeda5db4fcb650ff8d19ba2661e94c1fa24e2105a963334762dcec15b"
+    },
+    {
+      "name": "GitUp",
+      "id": "gitup",
+      "family": "gitup",
+      "split": "evaluation",
+      "ref": "evaluation/gitup.svg",
+      "file": "gitup.svg",
+      "sha256": "ef54b68193e4de6d749ed1471ca3c8127f28354547a4c50a8c712a2af5edeffd"
+    },
+    {
+      "name": "Typeform",
+      "id": "typeform",
+      "family": "typeform",
+      "split": "evaluation",
+      "ref": "evaluation/typeform.svg",
+      "file": "typeform.svg",
+      "sha256": "76a5f26d6be54695e70de8b6e89924325cdf43600aa0eafb4b19687bc9b75181"
+    },
+    {
+      "name": "WalkMe",
+      "id": "walkme",
+      "family": "walkme",
+      "split": "evaluation",
+      "ref": "evaluation/walkme.svg",
+      "file": "walkme.svg",
+      "sha256": "7b5ac2a07f8eba650444a307a0be4135f7987a6bf3a14a563df6d42e4ae8f13d"
+    },
+    {
+      "name": "slides",
+      "id": "slides",
+      "family": "slides",
+      "split": "evaluation",
+      "ref": "evaluation/slides.svg",
+      "file": "slides.svg",
+      "sha256": "d4eb6cbe80566389858faa63cd46bd02c1ca2eccbc221195470e570db03785cd"
+    },
+    {
+      "name": "Deno",
+      "id": "deno",
+      "family": "deno",
+      "split": "evaluation",
+      "ref": "evaluation/deno.svg",
+      "file": "deno.svg",
+      "sha256": "69903f52a3aa5deda4bfca912907b056aefc23bca5809fac855c97d381f59eb5"
+    },
+    {
+      "name": "Katalon",
+      "id": "katalon",
+      "family": "katalon",
+      "split": "evaluation",
+      "ref": "evaluation/katalon.svg",
+      "file": "katalon.svg",
+      "sha256": "44a5bbfb437fd85bb89e45e370ce6027e55b79ce97bb44edb80133e32d8b526e"
+    },
+    {
+      "name": "Envato",
+      "id": "envato",
+      "family": "envato",
+      "split": "evaluation",
+      "ref": "evaluation/envato.svg",
+      "file": "envato.svg",
+      "sha256": "aad20984329122a63f652f5c70bab731b94c66efea3c5821d8982e49e6fc68b0"
+    },
+    {
+      "name": "Twilio",
+      "id": "twilio",
+      "family": "twilio",
+      "split": "evaluation",
+      "ref": "evaluation/twilio.svg",
+      "file": "twilio.svg",
+      "sha256": "317d10101b48dde6bd620e7474f72ccc1e00d48c8290ee8ab18df0428b64b12b"
+    },
+    {
+      "name": "Recoil",
+      "id": "recoil",
+      "family": "recoil",
+      "split": "evaluation",
+      "ref": "evaluation/recoil.svg",
+      "file": "recoil.svg",
+      "sha256": "75eda6ebb8263d0358e22b9c7cfcfec44f9bdba2eb4db4f4b1426a6e0e2a1aca"
+    },
+    {
+      "name": "Subversion",
+      "id": "subversion",
+      "family": "subversion",
+      "split": "evaluation",
+      "ref": "evaluation/subversion.svg",
+      "file": "subversion.svg",
+      "sha256": "b698ee27a69b527e04031a83e1185151df2ddae6c1a75bbcca134e815db474de"
+    },
+    {
+      "name": "RuboCop",
+      "id": "rubocop",
+      "family": "rubocop",
+      "split": "evaluation",
+      "ref": "evaluation/rubocop.svg",
+      "file": "rubocop.svg",
+      "sha256": "6f4242af58f01f94e8acb8683ed7704a0e0dc7fa7bb405749c22ea8bd5e2814e"
+    },
+    {
+      "name": "Arduino",
+      "id": "arduino",
+      "family": "arduino",
+      "split": "evaluation",
+      "ref": "evaluation/arduino.svg",
+      "file": "arduino.svg",
+      "sha256": "bf2e4a6e6123cfd617ef67427761961100d336dc5cdecd4410fe9e513935c29d"
+    },
+    {
+      "name": "Proofy",
+      "id": "proofy",
+      "family": "proofy",
+      "split": "evaluation",
+      "ref": "evaluation/proofy.svg",
+      "file": "proofy.svg",
+      "sha256": "538b8b6c0682529bb3babe142cb8d212cc8ea314b87362e43a7327867736de05"
+    },
+    {
+      "name": "Nuxt",
+      "id": "nuxt",
+      "family": "nuxt",
+      "split": "evaluation",
+      "ref": "evaluation/nuxt.svg",
+      "file": "nuxt.svg",
+      "sha256": "c8a81fa02f4fe58b89c7fb72f437d54c5d6cfd9c44844d67aaaffecb90c9e1ca"
+    },
+    {
+      "name": "Dialogflow",
+      "id": "dialogflow",
+      "family": "dialogflow",
+      "split": "evaluation",
+      "ref": "evaluation/dialogflow.svg",
+      "file": "dialogflow.svg",
+      "sha256": "8d63a8c4fedb2477aff3aff9a9c54bbac95f736514c53861e3f113caa6026896"
+    },
+    {
+      "name": "WebdriverIO",
+      "id": "webdriverio",
+      "family": "webdriverio",
+      "split": "evaluation",
+      "ref": "evaluation/webdriverio.svg",
+      "file": "webdriverio.svg",
+      "sha256": "af156c01e2979d1ef8ca03af298a4554bdfd7bd35e02009946f7aff6d0d9a570"
+    },
+    {
+      "name": "Rax",
+      "id": "rax",
+      "family": "rax",
+      "split": "evaluation",
+      "ref": "evaluation/rax.svg",
+      "file": "rax.svg",
+      "sha256": "982fc155d5baa7a27267c26805c0e3b62aded6fb1b3f079bbb1ef7f899e222e3"
+    },
+    {
+      "name": "Discourse",
+      "id": "discourse",
+      "family": "discourse",
+      "split": "evaluation",
+      "ref": "evaluation/discourse.svg",
+      "file": "discourse.svg",
+      "sha256": "6e381e989a2952ad77a1b3614fe6d14da603b5d8564aa193249d9f433e4a0027"
+    },
+    {
+      "name": "Hume",
+      "id": "hume",
+      "family": "hume",
+      "split": "evaluation",
+      "ref": "evaluation/hume.svg",
+      "file": "hume.svg",
+      "sha256": "e181c494f026427b755d63ce524bb6ecbf60712177f125850450d46bc36d1a5c"
+    },
+    {
+      "name": "Braze",
+      "id": "braze",
+      "family": "braze",
+      "split": "evaluation",
+      "ref": "evaluation/braze.svg",
+      "file": "braze.svg",
+      "sha256": "374f08199a14dded93d3b88c815207a02237066cf30cc329ee66ad669ebfe657"
+    },
+    {
+      "name": "Apollo",
+      "id": "apollostack",
+      "family": "apollostack",
+      "split": "evaluation",
+      "ref": "evaluation/apollostack.svg",
+      "file": "apollostack.svg",
+      "sha256": "359b7fa51273d88262f1cd381eff092ac3fd67a0445d196c07e0224a996674ab"
+    },
+    {
+      "name": "Driver.js",
+      "id": "driverjs",
+      "family": "driverjs",
+      "split": "evaluation",
+      "ref": "evaluation/driverjs.svg",
+      "file": "driverjs.svg",
+      "sha256": "5ab50f0faf1e0a009c5b5501b9000bb29ed8238fda81adf9dbb1e719824b396a"
+    },
+    {
+      "name": "Litmus",
+      "id": "litmus",
+      "family": "litmus",
+      "split": "evaluation",
+      "ref": "evaluation/litmus.svg",
+      "file": "litmus.svg",
+      "sha256": "d57b3180977ce84d64089d12be1069f78a869fda9ed89b8682e7592e46544ff5"
+    },
+    {
+      "name": "Julia",
+      "id": "julia",
+      "family": "julia",
+      "split": "evaluation",
+      "ref": "evaluation/julia.svg",
+      "file": "julia.svg",
+      "sha256": "8a7d4a93455acee51d7f5926a728cb62471bdac6a2ddcab7abfe7866611532a1"
+    },
+    {
+      "name": "Hookstate",
+      "id": "hookstate",
+      "family": "hookstate",
+      "split": "evaluation",
+      "ref": "evaluation/hookstate.svg",
+      "file": "hookstate.svg",
+      "sha256": "11b1705ea41e31b43d060414c59c90af573cef766cad7357c42c3553378ebea0"
+    },
+    {
+      "name": "Chroma",
+      "id": "chroma",
+      "family": "chroma",
+      "split": "evaluation",
+      "ref": "evaluation/chroma.svg",
+      "file": "chroma.svg",
+      "sha256": "81c1996432675e67fe11c391a6926c13935246aac9b42d97fea7ecfa884bcd02"
+    },
+    {
+      "name": "Neo4j",
+      "id": "neo4j",
+      "family": "neo4j",
+      "split": "evaluation",
+      "ref": "evaluation/neo4j.svg",
+      "file": "neo4j.svg",
+      "sha256": "20aaf1f255e89458b225736166057570ee22bdc31140066799059ab797e92834"
+    },
+    {
+      "name": "Assembla",
+      "id": "assembla",
+      "family": "assembla",
+      "split": "evaluation",
+      "ref": "evaluation/assembla.svg",
+      "file": "assembla.svg",
+      "sha256": "756c8d69c737e5516e7cb93c8b8691e5b164d74f7e2d91fcb5b49894d8f42daf"
+    },
+    {
+      "name": "V",
+      "id": "vlang",
+      "family": "vlang",
+      "split": "evaluation",
+      "ref": "evaluation/vlang.svg",
+      "file": "vlang.svg",
+      "sha256": "a9f0875e8b8682a2292ee133cd1e94ea0da7814c97861b4dd13a3480d1232b90"
+    },
+    {
+      "name": "Crystal",
+      "id": "crystal",
+      "family": "crystal",
+      "split": "evaluation",
+      "ref": "evaluation/crystal.svg",
+      "file": "crystal.svg",
+      "sha256": "b263912db9bdadde386c9cba2f5ea8afc342eafe4c6c4a013bd6b3796d026b13"
+    },
+    {
+      "name": "Qualcomm",
+      "id": "qualcomm",
+      "family": "qualcomm",
+      "split": "evaluation",
+      "ref": "evaluation/qualcomm.svg",
+      "file": "qualcomm.svg",
+      "sha256": "a9ff98757d5e6c0e179bd19b203a3768b080dd3058397fe7284c77c494485e09"
+    },
+    {
+      "name": "StyleX",
+      "id": "stylex",
+      "family": "stylex",
+      "split": "evaluation",
+      "ref": "evaluation/stylex.svg",
+      "file": "stylex.svg",
+      "sha256": "8baee03affcde627a53267e858a7fee3cf378846592432a51723a07794f5878c"
+    },
+    {
+      "name": "Bem",
+      "id": "bem",
+      "family": "bem",
+      "split": "evaluation",
+      "ref": "evaluation/bem.svg",
+      "file": "bem.svg",
+      "sha256": "a29308f380e4cde54ecaad62577f3c6637449dea880b22b74933fa06950b6549"
+    },
+    {
+      "name": "LinkedIn",
+      "id": "linkedin",
+      "family": "linkedin",
+      "split": "evaluation",
+      "ref": "evaluation/linkedin.svg",
+      "file": "linkedin.svg",
+      "sha256": "6235d95730278992ff6b8f464117a1af4a8b726f74fefb58fb3bfcc8f199f11b"
+    },
+    {
+      "name": "NHost",
+      "id": "nhost",
+      "family": "nhost",
+      "split": "evaluation",
+      "ref": "evaluation/nhost.svg",
+      "file": "nhost.svg",
+      "sha256": "0440818dc5779aa48eea7358bf2b30ac329653a91f5e8004e191cc46eb0ec766"
+    },
+    {
+      "name": "CoreWeave",
+      "id": "coreweave",
+      "family": "coreweave",
+      "split": "evaluation",
+      "ref": "evaluation/coreweave.svg",
+      "file": "coreweave.svg",
+      "sha256": "c91a81ab2b07698edccd698b9bccc701be36a44c4299299ff7c81593fe9c2a23"
+    },
+    {
+      "name": "Semaphore",
+      "id": "semaphore",
+      "family": "semaphore",
+      "split": "evaluation",
+      "ref": "evaluation/semaphore.svg",
+      "file": "semaphoreci.svg",
+      "sha256": "df8d7087c5e6f3d987cd59dad87c5c7cfdd318fba9bcbb6978eabfe93ee91f70"
+    },
+    {
+      "name": "Tidal",
+      "id": "tidal",
+      "family": "tidal",
+      "split": "evaluation",
+      "ref": "evaluation/tidal.svg",
+      "file": "tidal.svg",
+      "sha256": "4695933a293d27ba3d27f4cf9b312ec2a66f7ff53ea31ddcf19404d449f4be8e"
+    },
+    {
+      "name": "Dependabot",
+      "id": "dependabot",
+      "family": "dependabot",
+      "split": "evaluation",
+      "ref": "evaluation/dependabot.svg",
+      "file": "dependabot.svg",
+      "sha256": "baf5e8ed3bbe9a0f099ec4bc349ed1a7daf6096fbfd8366de8b8f0b78ef9e747"
+    },
+    {
+      "name": "runscope",
+      "id": "runscope",
+      "family": "runscope",
+      "split": "evaluation",
+      "ref": "evaluation/runscope.svg",
+      "file": "runscope.svg",
+      "sha256": "ce3b830f2d0a40b32c0bc61affee9d3a24fc466819e2a9f49105cdd65786ed84"
+    },
+    {
+      "name": "Nextflow",
+      "id": "nextflow",
+      "family": "nextflow",
+      "split": "evaluation",
+      "ref": "evaluation/nextflow.svg",
+      "file": "nextflow.svg",
+      "sha256": "92fb1e6d5597a24860f0cff97eb199c57a98773add91af517ff7ae83f8ef97b7"
+    },
+    {
+      "name": "Chromatic",
+      "id": "chromatic",
+      "family": "chromatic",
+      "split": "evaluation",
+      "ref": "evaluation/chromatic.svg",
+      "file": "chromatic.svg",
+      "sha256": "3f0cdc26fd54ff24df3e7fe6ff102e2e688aa98e6c82ee1fa91e92016aa85951"
+    },
+    {
+      "name": "ClojureScript",
+      "id": "cljs",
+      "family": "cljs",
+      "split": "evaluation",
+      "ref": "evaluation/cljs.svg",
+      "file": "cljs.svg",
+      "sha256": "bd8671df0b992f41774d0e4587601540ee1c543aeb21e4d54078d1ed020a9052"
+    },
+    {
+      "name": "Samsung",
+      "id": "samsung",
+      "family": "samsung",
+      "split": "evaluation",
+      "ref": "evaluation/samsung.svg",
+      "file": "samsung.svg",
+      "sha256": "a178eb6d3c7fcb588edcc652a8b3443e7f73e334ebfdbc4feb9f28a5bdf5b6cf"
+    },
+    {
+      "name": "Snaplet",
+      "id": "snaplet",
+      "family": "snaplet",
+      "split": "evaluation",
+      "ref": "evaluation/snaplet.svg",
+      "file": "snaplet.svg",
+      "sha256": "940f1cbd2653ca98bf43a0bbfbdf7bf17fee2842c753d5e4ad5ea7c5f38f5174"
+    },
+    {
+      "name": "App Center",
+      "id": "appcenter",
+      "family": "appcenter",
+      "split": "evaluation",
+      "ref": "evaluation/appcenter.svg",
+      "file": "appcenter.svg",
+      "sha256": "3dd1f7a7815b1a5807205c9bf0d0c37c3a350e11dfe2b5b4d240f65bf9e8626a"
+    },
+    {
+      "name": "FoundationDB",
+      "id": "foundationdb",
+      "family": "foundationdb",
+      "split": "evaluation",
+      "ref": "evaluation/foundationdb.svg",
+      "file": "foundationdb.svg",
+      "sha256": "3fc6633bc272a4855557b0ddd980ccba76ce2ab066234b55df42fc81c30c9ed9"
+    },
+    {
+      "name": "hapi",
+      "id": "hapi",
+      "family": "hapi",
+      "split": "evaluation",
+      "ref": "evaluation/hapi.svg",
+      "file": "hapi.svg",
+      "sha256": "f780cffd067869c47d2eb030a5172577735425a822489bc1ca22bc0e9fdd9987"
+    },
+    {
+      "name": "Framework7",
+      "id": "framework7",
+      "family": "framework7",
+      "split": "evaluation",
+      "ref": "evaluation/framework7.svg",
+      "file": "framework7.svg",
+      "sha256": "b8c37c775f7e4fb97e16038eadff3a884e0b7b92e0d1b447212ebf64f96fddb7"
+    },
+    {
+      "name": "LangChain",
+      "id": "langchain",
+      "family": "langchain",
+      "split": "evaluation",
+      "ref": "evaluation/langchain.svg",
+      "file": "langchain.svg",
+      "sha256": "0900925a758e13f9f8019fe09bc081089e87e014b211f6fe4803d21debda4cda"
+    },
+    {
+      "name": "Browserbase",
+      "id": "browserbase",
+      "family": "browserbase",
+      "split": "evaluation",
+      "ref": "evaluation/browserbase.svg",
+      "file": "browserbase.svg",
+      "sha256": "1f4d054ef355db5fd8a1fcad447f260c22517e6600300867849b04d46d6680f9"
+    },
+    {
+      "name": "Calibre",
+      "id": "calibre",
+      "family": "calibre",
+      "split": "evaluation",
+      "ref": "evaluation/calibre.svg",
+      "file": "calibre.svg",
+      "sha256": "d44074528038b03521211482b27a7a489c17994bd3958362a913309f2e2ad5ef"
+    },
+    {
+      "name": "feathersjs",
+      "id": "feathersjs",
+      "family": "feathersjs",
+      "split": "evaluation",
+      "ref": "evaluation/feathersjs.svg",
+      "file": "feathersjs.svg",
+      "sha256": "d033f11c62a4d7845cf924f18e7f405c4753681428a45ee3042e122cc8c32cf8"
+    },
+    {
+      "name": "Undertow",
+      "id": "undertow",
+      "family": "undertow",
+      "split": "evaluation",
+      "ref": "evaluation/undertow.svg",
+      "file": "undertow.svg",
+      "sha256": "122411582ec21c5d93c025725a59617999031e778b55077f5a3e9de9c878e78e"
+    },
+    {
+      "name": "TodoMVC",
+      "id": "todomvc",
+      "family": "todomvc",
+      "split": "evaluation",
+      "ref": "evaluation/todomvc.svg",
+      "file": "todomvc.svg",
+      "sha256": "5f47708a2cb3cbdd16c5646ac097489b5b4ca7eb38b39c6a3730fa51adb17d1a"
+    },
+    {
+      "name": "Parse",
+      "id": "parse",
+      "family": "parse",
+      "split": "evaluation",
+      "ref": "evaluation/parse.svg",
+      "file": "parse.svg",
+      "sha256": "330098bd8488a5692568ca6c21ab39eaed70f05211ce16cfadc27ae2fcd0e13e"
+    },
+    {
+      "name": "Cube",
+      "id": "cube",
+      "family": "cube",
+      "split": "evaluation",
+      "ref": "evaluation/cube.svg",
+      "file": "cube.svg",
+      "sha256": "58bbea6651d11089289448b682f3d09bb1d826d810abffe6b61de54cf9c84b13"
+    },
+    {
+      "name": "Flood IO",
+      "id": "floodio",
+      "family": "floodio",
+      "split": "evaluation",
+      "ref": "evaluation/floodio.svg",
+      "file": "floodio.svg",
+      "sha256": "ea6f26b03d853f4e4075ff0e29b5acb71fee467681f5c1aa948fa404907e9c29"
+    },
+    {
+      "name": "docker",
+      "id": "docker",
+      "family": "docker",
+      "split": "evaluation",
+      "ref": "evaluation/docker.svg",
+      "file": "docker.svg",
+      "sha256": "8b8884fe29c107861fa85f510276e5bf0da81c870f4d08436488b60b7956dfbd"
+    },
+    {
+      "name": "Bosun",
+      "id": "bosun",
+      "family": "bosun",
+      "split": "evaluation",
+      "ref": "evaluation/bosun.svg",
+      "file": "bosun.svg",
+      "sha256": "29ac5a2b8e4b059da29c721b049ac6cd8b5b8d6840a2cce32ea775307941e1f7"
+    },
+    {
+      "name": "Zulip",
+      "id": "zulip",
+      "family": "zulip",
+      "split": "evaluation",
+      "ref": "evaluation/zulip.svg",
+      "file": "zulip.svg",
+      "sha256": "1cc06cf1a37a8fbbdb983fdeca3af0551f41cc23b1be5a3d27f91a24363206f6"
+    },
+    {
+      "name": "Replit",
+      "id": "replit",
+      "family": "replit",
+      "split": "evaluation",
+      "ref": "evaluation/replit.svg",
+      "file": "replit.svg",
+      "sha256": "87cdd46205c96df7617066cba13d44370082c179e1dfcc7a00953915360eb97f"
+    },
+    {
+      "name": "VueUse",
+      "id": "vueuse",
+      "family": "vueuse",
+      "split": "evaluation",
+      "ref": "evaluation/vueuse.svg",
+      "file": "vueuse.svg",
+      "sha256": "58cfa5acfb2f7ba1bc0d61cd25568cd1d4f917f20cf42371796289c97c1d3890"
+    },
+    {
+      "name": "Amazon Connect",
+      "id": "amazon-connect",
+      "family": "amazon",
+      "split": "evaluation",
+      "ref": "evaluation/amazon-connect.svg",
+      "file": "amazon-connect.svg",
+      "sha256": "258f002bb0613a150748317930f918817a88bd70dda61d67700da0e171778014"
+    },
+    {
+      "name": "UnJS",
+      "id": "unjs",
+      "family": "unjs",
+      "split": "evaluation",
+      "ref": "evaluation/unjs.svg",
+      "file": "unjs.svg",
+      "sha256": "2879fd9460c78db1819c99fb96e01de33944a6a6c17680583091bc98da2f6bb0"
+    },
+    {
+      "name": "teamwork",
+      "id": "teamwork",
+      "family": "teamwork",
+      "split": "evaluation",
+      "ref": "evaluation/teamwork.svg",
+      "file": "teamwork.svg",
+      "sha256": "b102280d8089500c2eb973a72d613751a36fe0872b6ad59d401ab9961dc1842d"
+    },
+    {
+      "name": "Pydantic",
+      "id": "pydantic",
+      "family": "pydantic",
+      "split": "evaluation",
+      "ref": "evaluation/pydantic.svg",
+      "file": "pydantic.svg",
+      "sha256": "88f721515bcc976eefddfd61bb149b2a58885b0814176ca8d3ee3098d60aa87b"
+    },
+    {
+      "name": "Hugging Face",
+      "id": "hugging-face",
+      "family": "hugging",
+      "split": "evaluation",
+      "ref": "evaluation/hugging-face.svg",
+      "file": "hugging-face.svg",
+      "sha256": "d23bed7218994ddb9ad1fde409841ac7a5a647f88f8017b56ccd124ffe182d7b"
+    },
+    {
+      "name": "pagekite",
+      "id": "pagekite",
+      "family": "pagekite",
+      "split": "evaluation",
+      "ref": "evaluation/pagekite.svg",
+      "file": "pagekite.svg",
+      "sha256": "ac6431e969671b0bb76af4f1db796ac3986e2c25827ea28ce61a24079344dc2f"
+    },
+    {
+      "name": "Middleman",
+      "id": "middleman",
+      "family": "middleman",
+      "split": "evaluation",
+      "ref": "evaluation/middleman.svg",
+      "file": "middleman.svg",
+      "sha256": "f3efb8f93616314f7d16440d6058d3e618c402e96bdf53ae7ab5acf9b16f692e"
+    },
+    {
+      "name": "Emmet",
+      "id": "emmet",
+      "family": "emmet",
+      "split": "evaluation",
+      "ref": "evaluation/emmet.svg",
+      "file": "emmet.svg",
+      "sha256": "ffb43da935ed6ba51173a5e7d28de21bb92dbf0db0ad1fdf6ddf6007357fabcd"
+    },
+    {
+      "name": "UserVoice",
+      "id": "uservoice",
+      "family": "uservoice",
+      "split": "evaluation",
+      "ref": "evaluation/uservoice.svg",
+      "file": "uservoice.svg",
+      "sha256": "d75cc27590cea9d8a25272f3403513f61f17f81d2f1d51717d881dbdad8043e6"
+    },
+    {
+      "name": "TOML",
+      "id": "toml",
+      "family": "toml",
+      "split": "evaluation",
+      "ref": "evaluation/toml.svg",
+      "file": "toml.svg",
+      "sha256": "965c5bb3da6b9c7a5301d214f1b78c664f05e7d41bdb509a7df0a958ce8b4aef"
+    },
+    {
+      "name": "TYPO3",
+      "id": "typo3",
+      "family": "typo3",
+      "split": "evaluation",
+      "ref": "evaluation/typo3.svg",
+      "file": "typo3.svg",
+      "sha256": "bedb296a442d1911cd3d7e841ccf1bf7a14627ee6538e969b37da6e5a460d82a"
+    },
+    {
+      "name": "Coda",
+      "id": "coda",
+      "family": "coda",
+      "split": "evaluation",
+      "ref": "evaluation/coda.svg",
+      "file": "coda.svg",
+      "sha256": "28bc64f2c3113dcb4b50bc00ae3e621b3ce789541ca3bae2f2084208e9be4e3e"
+    },
+    {
+      "name": "Spotify",
+      "id": "spotify",
+      "family": "spotify",
+      "split": "evaluation",
+      "ref": "evaluation/spotify.svg",
+      "file": "spotify.svg",
+      "sha256": "f4a501e7037aedd43176627cb916520a722b545a9711c60c3d0960a4a2075066"
+    },
+    {
+      "name": "iOS",
+      "id": "ios",
+      "family": "ios",
+      "split": "evaluation",
+      "ref": "evaluation/ios.svg",
+      "file": "ios.svg",
+      "sha256": "d2349676520196724ac0005a19acbf0d104c8955964af0420aae6b411a8c6a89"
+    },
+    {
+      "name": "Stytch",
+      "id": "stytch",
+      "family": "stytch",
+      "split": "evaluation",
+      "ref": "evaluation/stytch.svg",
+      "file": "stytch.svg",
+      "sha256": "d5f2f248b875c2a4f8029e440cb2c8df8630c8e56bd52674220c747c4f765456"
+    },
+    {
+      "name": "InfluxDB",
+      "id": "influxdb",
+      "family": "influxdb",
+      "split": "evaluation",
+      "ref": "evaluation/influxdb.svg",
+      "file": "influxdata-icon.svg",
+      "sha256": "a76c1444b5a1b2f4a5ef32cfd539e16f5bd42210fc326125940cd80a0f7916a6"
+    },
+    {
+      "name": "Drone",
+      "id": "drone",
+      "family": "drone",
+      "split": "evaluation",
+      "ref": "evaluation/drone.svg",
+      "file": "drone.svg",
+      "sha256": "72c5346378d7948d8fea94dfb5f56c383aa61541f95ee8ead800e7e48e72104b"
+    },
+    {
+      "name": "Perl",
+      "id": "perl",
+      "family": "perl",
+      "split": "evaluation",
+      "ref": "evaluation/perl.svg",
+      "file": "perl.svg",
+      "sha256": "5c30864d918c64eea2e8652528c3f4329b99608216d225dbc31568b9b0df95b4"
+    },
+    {
+      "name": "XWiki",
+      "id": "xwiki",
+      "family": "xwiki",
+      "split": "evaluation",
+      "ref": "evaluation/xwiki.svg",
+      "file": "xwiki.svg",
+      "sha256": "e3c8349370ce74a326d21f4752738cb9ff7ba8c4a4cf614cea20331ac4132d54"
+    },
+    {
+      "name": "Mapzen",
+      "id": "mapzen",
+      "family": "mapzen",
+      "split": "evaluation",
+      "ref": "evaluation/mapzen.svg",
+      "file": "mapzen.svg",
+      "sha256": "8c81adbb23b499aad4badeb18ad5a89124934182595c3188cec5be876220c903"
+    },
+    {
+      "name": "FreeBSD",
+      "id": "freebsd",
+      "family": "freebsd",
+      "split": "evaluation",
+      "ref": "evaluation/freebsd.svg",
+      "file": "freebsd.svg",
+      "sha256": "9fd2a5dd10efde521c50377c9a089cb167adc33d0e7297e11070c7cec9324155"
+    },
+    {
+      "name": "OXC",
+      "id": "oxc",
+      "family": "oxc",
+      "split": "evaluation",
+      "ref": "evaluation/oxc.svg",
+      "file": "oxc.svg",
+      "sha256": "1078702106e03e87dc989c6a63062d0325ee7e7422a1f2a614de1c03d565b515"
+    },
+    {
+      "name": "MobX",
+      "id": "mobx",
+      "family": "mobx",
+      "split": "evaluation",
+      "ref": "evaluation/mobx.svg",
+      "file": "mobx.svg",
+      "sha256": "9d723c9582a27c51edeeffc6af400384345b40d7765ceba732593351d7ab678b"
+    },
+    {
+      "name": "Swimm",
+      "id": "swimm",
+      "family": "swimm",
+      "split": "evaluation",
+      "ref": "evaluation/swimm.svg",
+      "file": "swimm.svg",
+      "sha256": "a0e98c2fbe429327b4c1bee6348a0e196f559a59427a6a7dfa886b813435860e"
+    },
+    {
+      "name": "Awesome",
+      "id": "awesome",
+      "family": "awesome",
+      "split": "evaluation",
+      "ref": "evaluation/awesome.svg",
+      "file": "awesome.svg",
+      "sha256": "82fceac3a6bb8c8cd76d5582c75a413b76375389b315905350931351bc4af612"
+    },
+    {
+      "name": "F#",
+      "id": "fsharp",
+      "family": "fsharp",
+      "split": "evaluation",
+      "ref": "evaluation/fsharp.svg",
+      "file": "fsharp.svg",
+      "sha256": "07462d92376d1a22e9b4597e7a30d84206eab3cebeeda463240f756f18bf41fc"
+    },
+    {
+      "name": "YCombinator",
+      "id": "ycombinator",
+      "family": "ycombinator",
+      "split": "evaluation",
+      "ref": "evaluation/ycombinator.svg",
+      "file": "ycombinator.svg",
+      "sha256": "7356d19403ea0c0231b9939c7c7a4f2931745cf074603fc8372b76634d6312ea"
+    }
+  ]
+}
