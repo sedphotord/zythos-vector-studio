@@ -174,7 +174,7 @@ export function preferReducedInk(
             newInk = depth(after, i);
           for (let k = 0; k < 2; k++) {
             const level = k === 0 ? 80 : 150;
-            if (oldInk >= level === newInk >= level) continue;
+            if ((oldInk >= level) === (newInk >= level)) continue;
             if (target >= level && newInk < level) lost[k]++;
             if (target < level && newInk >= level) added[k]++;
           }
